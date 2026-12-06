@@ -16,7 +16,7 @@ releases.
 
 ## Requirements
 
-- Swift 6.3+
+- Swift 6.4+
 
 Numerics Extended is written in Swift and avoids platform-specific APIs where possible.
 
