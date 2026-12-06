@@ -9,8 +9,8 @@ same scripts. The report shows which source code was exercised; it does not esta
 
 ## Requirements
 
-Use Swift 6.4 or later; CI runs on `macos-latest`. Run commands from the repository root. Package resolution needs network
-access when dependencies are not cached.
+Use Swift 6.4 or later. CI runs on `macos-latest` and explicitly installs Swift 6.4. Run commands from the repository
+root. Package resolution needs network access when dependencies are not cached.
 
 ## Continuous Integration
 

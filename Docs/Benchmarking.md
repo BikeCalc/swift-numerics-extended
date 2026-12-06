@@ -21,9 +21,9 @@ assigned back to `wrappedValue`. Initial operand construction is not included in
 
 ## Requirements
 
-Use Swift 6.4 or later and run commands from the repository root in a Git checkout. CI uses `macos-latest`. Comparisons need
-an available baseline revision and network access for uncached dependencies. Measure both revisions on the same machine
-with a release build to reduce environmental differences.
+Use Swift 6.4 or later and run commands from the repository root in a Git checkout. CI runs on `macos-latest` and
+explicitly installs Swift 6.4. Comparisons need an available baseline revision and network access for uncached
+dependencies. Measure both revisions on the same machine with a release build to reduce environmental differences.
 
 ## Continuous Integration
 
