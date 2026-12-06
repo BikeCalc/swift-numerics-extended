@@ -9,7 +9,8 @@ without publishing it. Generated files stay under `.build/` and are not committe
 
 ## Requirements
 
-Use Swift 6.3 or later with DocC available; CI builds on `macos-latest`. Run commands from the repository root.
+Use Swift 6.4 or later with DocC available. CI runs on `macos-latest` and explicitly installs Swift 6.4. Run commands
+from the repository root.
 
 Package resolution needs network access when dependencies are not cached. Publishing requires GitHub Pages configured
 for GitHub Actions; local generation does not require deployment permissions.
