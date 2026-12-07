@@ -138,6 +138,7 @@ fileprivate struct DocumentationBuilder {
             "--enable-experimental-combined-documentation",
             "--target", "CoreNumericOperators",
             "--target", "CoreNumericProtocols",
+            "--target", "DecimalAnnexIntegration",
             "--target", "ExperimentalNumericConstants",
             "--target", "ExperimentalNumericProtocols",
             "--target", "ExperimentalNumericTypes",

@@ -1,6 +1,15 @@
 {
-  "originHash" : "df3cfc14b8d7150831c0a82759a6f1baba1aaaea8d8fe108500535c54cfc0633",
+  "originHash" : "74bede9946046de7d4faef3d5f4fbe774a01eb393f389a49c73d9c5094453562",
   "pins" : [
+    {
+      "identity" : "decimalannex",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/xwu/DecimalAnnex.git",
+      "state" : {
+        "revision" : "ba525a9c8ee10b5cf99be40544889f1e3de070b5",
+        "version" : "0.3.0"
+      }
+    },
     {
       "identity" : "swift-argument-parser",
       "kind" : "remoteSourceControl",

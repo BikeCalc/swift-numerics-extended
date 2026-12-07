@@ -28,6 +28,11 @@ let package: Package = .init(
         .package(
             url: "https://github.com/swiftlang/swift-format.git",
             from: "603.0.0"
+        ),
+        .package(
+            url: "https://github.com/xwu/DecimalAnnex.git",
+            exact: "0.3.0",
+            traits: []
         )
     ],
     targets: [
@@ -78,6 +83,17 @@ let package: Package = .init(
             ]
         ),
         .target(
+            name: "DecimalAnnexIntegration",
+            dependencies: [
+                "CoreNumericProtocols",
+                "StandardNumericProtocols",
+                .product(
+                    name: "DecimalCore",
+                    package: "DecimalAnnex"
+                )
+            ]
+        ),
+        .target(
             name: "ExperimentalNumericConstants"
         ),
         .target(
@@ -101,6 +117,7 @@ let package: Package = .init(
             dependencies: [
                 "CoreNumericOperators",
                 "CoreNumericProtocols",
+                "DecimalAnnexIntegration",
                 "ExperimentalNumericConstants",
                 "ExperimentalNumericProtocols",
                 "ExperimentalNumericTypes",
@@ -113,6 +130,10 @@ let package: Package = .init(
             name: "NumericsIntegration",
             dependencies: [
                 "CoreNumericProtocols",
+                .product(
+                    name: "DecimalCore",
+                    package: "DecimalAnnex"
+                ),
                 .product(
                     name: "Numerics",
                     package: "swift-numerics"
