@@ -1,13 +1,13 @@
 {
-  "originHash" : "74bede9946046de7d4faef3d5f4fbe774a01eb393f389a49c73d9c5094453562",
+  "originHash" : "fe1070961254c1e3353a5495701c4acd78edac28412135ae41e378f18ac4e1e2",
   "pins" : [
     {
       "identity" : "decimalannex",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xwu/DecimalAnnex.git",
       "state" : {
-        "revision" : "ba525a9c8ee10b5cf99be40544889f1e3de070b5",
-        "version" : "0.3.0"
+        "revision" : "55866eae86c845f11de85b8ef31de8840739bde3",
+        "version" : "0.5.1"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftlang/swift-cmark.git",
       "state" : {
-        "revision" : "924936d0427cb25a61169739a7660230bffa6ea6",
-        "version" : "0.8.0"
+        "revision" : "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+        "version" : "0.9.0"
       }
     },
     {
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftlang/swift-markdown.git",
       "state" : {
-        "revision" : "3c6f9523da3a1ec2fd829673e472d95b8097a3b8",
-        "version" : "0.8.0"
+        "revision" : "25cb61d3482054b09ae76ca4f281b1bfe7fe5a43",
+        "version" : "0.9.0"
       }
     },
     {

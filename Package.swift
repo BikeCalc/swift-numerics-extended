@@ -31,7 +31,7 @@ let package: Package = .init(
         ),
         .package(
             url: "https://github.com/xwu/DecimalAnnex.git",
-            exact: "0.3.0",
+            exact: "0.5.1",
             traits: []
         )
     ],
