@@ -83,17 +83,6 @@ let package: Package = .init(
             ]
         ),
         .target(
-            name: "DecimalAnnexIntegration",
-            dependencies: [
-                "CoreNumericProtocols",
-                "StandardNumericProtocols",
-                .product(
-                    name: "DecimalCore",
-                    package: "DecimalAnnex"
-                )
-            ]
-        ),
-        .target(
             name: "ExperimentalNumericConstants"
         ),
         .target(
@@ -113,14 +102,25 @@ let package: Package = .init(
             ]
         ),
         .target(
+            name: "ExternalNumericTypes",
+            dependencies: [
+                "CoreNumericProtocols",
+                "StandardNumericProtocols",
+                .product(
+                    name: "DecimalCore",
+                    package: "DecimalAnnex"
+                )
+            ]
+        ),
+        .target(
             name: "NumericsExtended",
             dependencies: [
                 "CoreNumericOperators",
                 "CoreNumericProtocols",
-                "DecimalAnnexIntegration",
                 "ExperimentalNumericConstants",
                 "ExperimentalNumericProtocols",
                 "ExperimentalNumericTypes",
+                "ExternalNumericTypes",
                 "NumericsIntegration",
                 "StandardNumericProtocols",
                 "StandardNumericTypes"

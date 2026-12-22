@@ -38,39 +38,41 @@ those architectural boundaries internally.
 
 ```text
                                                    +-------------------------------+
-                                                   |        NumericsExtended       |
+                                                   |       NumericsExtended        |
                                                    +-------------------------------+
                                                                    |
-                                 +---------------------------------+---------------------------------+
-                                 |                                 |                                 |
-                                 v                                 v                                 v
-                 +-------------------------------+ +-------------------------------+ +-------------------------------+
-                 |    ExperimentalNumericTypes   | |  ExperimentalNumericConstants | |      NumericsIntegration      |
-                 +-------------------------------+ +-------------------------------+ +-------------------------------+
-                                 |                                                                   |
-                +---------------------------------+                                                  |
-                |                                 |                                                  |
-                v                                 v                                                  |
-+-------------------------------+ +-------------------------------+                                  |
-|      StandardNumericTypes     | |  ExperimentalNumericProtocols |                                  |
-+-------------------------------+ +-------------------------------+                                  |
-                |                                 |                                                  |
-                v                                 |                                                  |
-+-------------------------------+                 |                                                  |
-|    StandardNumericProtocols   |                 |                                                  |
-+-------------------------------+                 |                                                  |
-                |                                 |                                                  |
-                +---------------------------------+<-------------------------------------------------+
-                                                  |
-                                                  v
-                                  +-------------------------------+
-                                  |      CoreNumericProtocols     |
-                                  +-------------------------------+
-                                                  |
-                                                  v
-                                  +-------------------------------+
-                                  |      CoreNumericOperators     |
-                                  +-------------------------------+
+                +---------------------------------+---------------------------------+---------------------------------+
+                |                                 |                                 |                                 |
+                v                                 v                                 v                                 v
++-------------------------------+ +-------------------------------+ +-------------------------------+ +-------------------------------+
+|     ExternalNumericTypes      | |   ExperimentalNumericTypes    | | ExperimentalNumericConstants  | |      NumericsIntegration      |
++-------------------------------+ +-------------------------------+ +-------------------------------+ +-------------------------------+
+                |                                 |                                                                   |
+                |                                 +---------------------------------+                                 |
+                |                                 |                                 |                                 |
+                |                                 v                                 v                                 |
+                |                 +-------------------------------+ +-------------------------------+                 |
+                |                 |     StandardNumericTypes      | | ExperimentalNumericProtocols  |                 |
+                |                 +-------------------------------+ +-------------------------------+                 |
+                |                                 |                                 |                                 |
+                +-------------------------------->+                                 |                                 |
+                                                  |                                 |                                 |
+                                                  v                                 |                                 |
+                                  +-------------------------------+                 |                                 |
+                                  |   StandardNumericProtocols    |                 |                                 |
+                                  +-------------------------------+                 |                                 |
+                                                  |                                 |                                 |
+                                                  +-------------------------------->+<--------------------------------+
+                                                                                    |
+                                                                                    v
+                                                                    +-------------------------------+
+                                                                    |     CoreNumericProtocols      |
+                                                                    +-------------------------------+
+                                                                                    |
+                                                                                    v
+                                                                    +-------------------------------+
+                                                                    |     CoreNumericOperators      |
+                                                                    +-------------------------------+
 ```
 
 Follow each arrow from a target to one of its direct dependencies. Some direct edges are omitted to keep the
@@ -81,6 +83,7 @@ authoritative definitions.
 ## Numerics Integration
 
 `NumericsIntegration` connects Swift Numerics types to the protocols in `CoreNumericProtocols`. It depends on that
-target and the external `Numerics` product. `NumericsExtended` depends on and re-exports `NumericsIntegration`.
+target and the external `Numerics` and `DecimalCore` products. `NumericsExtended` depends on and re-exports
+`NumericsIntegration`.
 
 See <doc:NumericsIntegration> for setup, supported capabilities, and behavior.
