@@ -1,13 +1,13 @@
 {
-  "originHash" : "fe1070961254c1e3353a5495701c4acd78edac28412135ae41e378f18ac4e1e2",
+  "originHash" : "8565ed8b226158e8ecc9293bf78548102e30eaf355926fe94aee191d9f37861d",
   "pins" : [
     {
       "identity" : "decimalannex",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xwu/DecimalAnnex.git",
       "state" : {
-        "revision" : "55866eae86c845f11de85b8ef31de8840739bde3",
-        "version" : "0.5.1"
+        "revision" : "bb4fad66974c0dce97eca27b7aa8ad4c4a842937",
+        "version" : "0.5.2"
       }
     },
     {
