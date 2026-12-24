@@ -78,12 +78,11 @@ internal struct ComplexAddableTests {
 
     @Test(
         "Addition is commutative",
-        arguments: Self.additionArguments
+        arguments: Self.additionArguments.map { ($0.0, $0.1) }
     )
     internal func additionIsCommutative(
         augend: Complex<Double>,
-        addend: Complex<Double>,
-        sum _: Complex<Double>
+        addend: Complex<Double>
     ) {
         let result: Complex<Double> = augend + addend
         #expect(result == addend + augend)

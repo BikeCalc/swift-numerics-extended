@@ -123,12 +123,11 @@ internal struct RomanMultipliableTests {
 extension RomanMultipliableTests {
     @Test(
         "Multiplication is commutative",
-        arguments: Self.multiplicationArguments
+        arguments: Self.multiplicationArguments.map { ($0.0, $0.1) }
     )
     internal func multiplicationIsCommutative(
         multiplicand: Roman,
-        multiplier: Roman.Multiplier,
-        product _: Roman
+        multiplier: Roman.Multiplier
     ) {
         let result: Roman = multiplicand * multiplier
         #expect(result == multiplier * multiplicand)

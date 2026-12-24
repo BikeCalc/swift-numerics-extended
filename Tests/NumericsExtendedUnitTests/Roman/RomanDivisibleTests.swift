@@ -188,12 +188,11 @@ internal struct RomanDivisibleTests {
 extension RomanDivisibleTests {
     @Test(
         "Division is not commutative",
-        arguments: Self.divisionArguments
+        arguments: Self.divisionArguments.map { ($0.0, $0.1) }
     )
     internal func divisionIsNotCommutative(
         dividend: Roman,
-        divisor: Roman.Divisor,
-        quotient _: Roman
+        divisor: Roman.Divisor
     ) {
         let result: Roman = dividend / divisor
         #expect(result != divisor / dividend)
