@@ -102,3 +102,13 @@ extension DoubleHashableTests {
         #expect(Set([lhs, rhs]).count == 1)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleHashableTests {
+    @Test("Signaling NaN values remain distinct hash keys")
+    internal func signalingNaNValuesRemainDistinctHashKeys() {
+        let value: Double = .signalingNaN
+        #expect(Set([value, value]).count == 2)
+    }
+}

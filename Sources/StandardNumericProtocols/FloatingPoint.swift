@@ -208,6 +208,9 @@ where Self: Raisable, Self.Exponent: BinaryInteger, Self.Power == Self {
         case 0:
             return 1
         case 1:
+            // Treat the first power as the identity operation, preserving the base's representation.
+            // Replacing a signaling NaN with .nan here would discard its signaling state and may lose
+            // its payload. Multiplying by one can also change that state if the compiler emits a multiply.
             return lhs
         default:
             var result: Self = lhs

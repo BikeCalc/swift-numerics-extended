@@ -184,3 +184,24 @@ extension DoubleTruncatableTests {
         #expect(result.sign == .plus)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleTruncatableTests {
+    @Test(
+        "Truncating signaling NaN returns NaN",
+        arguments: [
+            (.signalingNaN, .init(0)),
+            (.signalingNaN, .init(2))
+        ] as Array<(Double, Double.DecimalPlace)>
+    )
+    internal func truncatingSignalingNaNReturnsNaN(
+        value: Double,
+        decimalPlace: Double.DecimalPlace
+    ) {
+        let result: Double = value.truncated(to: decimalPlace)
+        #expect(result.isNaN == true)
+        // TODO: Expect true once the BinaryFloatingPoint guard returns nonfinite inputs unchanged.
+        #expect(result.isSignalingNaN == false)
+    }
+}

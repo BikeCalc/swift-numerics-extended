@@ -359,6 +359,50 @@ extension DoubleComparableTests {
     }
 }
 
+// MARK: - Signaling NaN
+
+extension DoubleComparableTests {
+    @Test("Signaling NaN is outside ordered bounds")
+    internal func signalingNaNIsOutsideOrderedBounds() {
+        let firstResult: Bool = Double.signalingNaN.isWithin(1.0 ... 2.0)
+        #expect(firstResult == false)
+        let secondResult: Bool = Double.signalingNaN.isWithin(1.0, 2.0)
+        #expect(secondResult == false)
+        let isBetweenResult: Bool = Double.signalingNaN.isBetween(1.0, 2.0)
+        #expect(isBetweenResult == false)
+    }
+
+    @Test(
+        "Signaling NaN comparison follows floating-point rules",
+        arguments: [
+            (.signalingNaN, 1.0),
+            (1.0, .signalingNaN),
+            (.signalingNaN, .signalingNaN)
+        ] as Array<(Double, Double)>
+    )
+    internal func signalingNaNComparisonFollowsFloatingPointRules(
+        lhs: Double,
+        rhs: Double
+    ) {
+        let lessThanResult: Bool = lhs < rhs
+        #expect(lessThanResult == false)
+        let greaterThanResult: Bool = lhs > rhs
+        #expect(greaterThanResult == false)
+        let lessThanOrEqualResult: Bool = lhs <= rhs
+        #expect(lessThanOrEqualResult == false)
+        let greaterThanOrEqualResult: Bool = lhs >= rhs
+        #expect(greaterThanOrEqualResult == false)
+        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        #expect(isLessResult == false)
+        let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
+        #expect(isLessThanOrEqualResult == false)
+        let isGreaterResult: Bool = lhs.isGreater(than: rhs)
+        #expect(isGreaterResult == false)
+        let isGreaterThanOrEqualResult: Bool = lhs.isGreaterThanOrEqual(to: rhs)
+        #expect(isGreaterThanOrEqualResult == false)
+    }
+}
+
 extension DoubleComparableTests {
     private static func genericIsLess<Value>(
         _ lhs: Value,

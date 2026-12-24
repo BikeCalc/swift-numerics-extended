@@ -28,6 +28,15 @@ internal struct DoubleRepresentableByZeroTests {
     }
 }
 
+// MARK: - NaN
+
+extension DoubleRepresentableByZeroTests {
+    @Test("NaN is not zero")
+    internal func nanIsNotZero() {
+        #expect(Double.nan.isZero == false)
+    }
+}
+
 // MARK: - Negative Zero
 
 extension DoubleRepresentableByZeroTests {
@@ -45,5 +54,14 @@ extension DoubleRepresentableByZeroTests {
     internal func positiveZeroIsZero() {
         #expect(Double.zero.isZero == true)
         #expect(Double.zero.sign == .plus)
+    }
+}
+
+// MARK: - Signaling NaN
+
+extension DoubleRepresentableByZeroTests {
+    @Test("Signaling NaN is not zero")
+    internal func signalingNaNIsNotZero() {
+        #expect(Double.signalingNaN.isZero == false)
     }
 }

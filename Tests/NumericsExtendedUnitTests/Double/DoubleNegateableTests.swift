@@ -371,3 +371,42 @@ extension DoubleNegateableTests {
         #expect(mutatingResult.sign == .minus)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleNegateableTests {
+    @Test("Signaling NaN sign predicates follow floating-point rules")
+    internal func signalingNaNSignPredicatesFollowFloatingPointRules() {
+        #expect(Double.signalingNaN.isNegative == false)
+        #expect(Double.signalingNaN.isPositive == false)
+        #expect(Double.signalingNaN.isSigned == true)
+    }
+
+    @Test(
+        "Signaling NaN opposite follows floating-point rules",
+        arguments: [
+            .zero,
+            .negativeZero,
+            1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double>
+    )
+    internal func signalingNaNOppositeFollowsFloatingPointRules(other: Double) {
+        let firstResult: Bool = Double.signalingNaN.isOpposite(of: other)
+        #expect(firstResult == false)
+        let secondResult: Bool = other.isOpposite(of: .signalingNaN)
+        #expect(secondResult == false)
+    }
+
+    @Test("Negating signaling NaN returns signaling NaN")
+    internal func negatingSignalingNaNReturnsSignalingNaN() {
+        let operatorResult: Double = -Double.signalingNaN
+        let methodResult: Double = Double.signalingNaN.negating()
+        var mutatingResult: Double = Double.signalingNaN
+        mutatingResult.negate()
+        #expect(operatorResult.isSignalingNaN == true)
+        #expect(methodResult.isSignalingNaN == true)
+        #expect(mutatingResult.isSignalingNaN == true)
+    }
+}

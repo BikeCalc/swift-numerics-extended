@@ -11,6 +11,6 @@ public protocol RepresentableByNaN {
     /// A boolean value indicating whether this instance is not a number.
     var isNaN: Bool { get }
 
-    /// The not-a-number value.
+    /// The value representing a NaN (not a number).
     static var nan: Self { get }
 }
