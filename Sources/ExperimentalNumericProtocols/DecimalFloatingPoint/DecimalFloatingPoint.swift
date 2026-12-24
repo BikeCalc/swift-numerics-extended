@@ -22,6 +22,40 @@ extension DecimalFloatingPoint {
     public static var radix: Int {
         return 10
     }
+
+    /// Rounds to the requested decimal precision using the specified rule.
+    ///
+    /// - Parameters:
+    ///   - decimalPlace: The number of decimal places to retain.
+    ///   - rule: The rounding rule used when digits must be discarded.
+    /// - Returns: The rounded value, or this value when no adjustment is needed or it is nonfinite.
+    private func rounded<DecimalPlace>(
+        to decimalPlace: DecimalPlace,
+        rule: FloatingPointRoundingRule
+    ) -> Self
+    where DecimalPlace: UnsignedInteger {
+        // Bound the conversion by the smallest quantum supported by this format.
+        guard self.isFinite == true, decimalPlace < Self.maxDecimalPlaces else {
+            return self
+        }
+        let exponent: Self.Exponent = -.init(decimalPlace)
+
+        // Only discard digits. Padding with zeros could exceed the coefficient precision and produce NaN.
+        guard self.quantum.exponent < exponent else {
+            return self
+        }
+
+        // For example, two decimal places require a quantum of 10^-2 (0.01).
+        let precision: Self = .init(
+            sign: .plus,
+            exponent: exponent,
+            significand: 1
+        )
+        return self.quantized(
+            by: precision,
+            rounding: rule
+        )
+    }
 }
 
 // MARK: - Canonicalizable
@@ -47,6 +81,25 @@ extension DecimalFloatingPoint {
     /// - Returns: The simplified decimal representation of this value.
     public func canonicalized() -> Self {
         return self.simplified()
+    }
+}
+
+// MARK: - Roundable
+
+extension DecimalFloatingPoint
+where Self: Roundable, Self.DecimalPlace: UnsignedInteger {
+    /// Returns this value rounded to the specified number of decimal places, with ties away from zero.
+    ///
+    /// Values already representable at the requested precision retain their representation. Nonfinite values are
+    /// returned unchanged. This operation adjusts numeric precision rather than enforcing a printed scale.
+    ///
+    /// - Parameter decimalPlace: The number of decimal places to retain.
+    /// - Returns: The rounded value.
+    public func rounded(to decimalPlace: Self.DecimalPlace) -> Self {
+        return self.rounded(
+            to: decimalPlace,
+            rule: .toNearestOrAwayFromZero
+        )
     }
 }
 
@@ -92,6 +145,25 @@ extension DecimalFloatingPoint {
         return self.quantized(
             by: target,
             rounding: .towardZero
+        )
+    }
+}
+
+// MARK: - Truncatable
+
+extension DecimalFloatingPoint
+where Self: Truncatable, Self.DecimalPlace: UnsignedInteger {
+    /// Returns this value truncated to the specified number of decimal places, toward zero.
+    ///
+    /// Values already representable at the requested precision retain their representation. Nonfinite values are
+    /// returned unchanged. This operation adjusts numeric precision rather than enforcing a printed scale.
+    ///
+    /// - Parameter decimalPlace: The number of decimal places to retain.
+    /// - Returns: The truncated value.
+    public func truncated(to decimalPlace: Self.DecimalPlace) -> Self {
+        return self.rounded(
+            to: decimalPlace,
+            rule: .towardZero
         )
     }
 }

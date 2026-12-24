@@ -101,6 +101,13 @@ extension Decimal128: RepresentableByNaN {}
 @available(anyAppleOS 26.0, *)
 extension Decimal128: RepresentableByZero {}
 
+// MARK: - Roundable
+
+@available(anyAppleOS 26.0, *)
+extension Decimal128: Roundable {
+    public typealias DecimalPlace = UInt
+}
+
 // MARK: - Simplifiable
 
 @available(anyAppleOS 26.0, *)
@@ -114,3 +121,8 @@ extension Decimal128: Subtractable {
 
     public typealias Difference = Self
 }
+
+// MARK: - Truncatable
+
+@available(anyAppleOS 26.0, *)
+extension Decimal128: Truncatable {}
