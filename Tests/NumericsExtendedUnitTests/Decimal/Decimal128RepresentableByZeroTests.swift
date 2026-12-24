@@ -43,6 +43,17 @@ extension Decimal128RepresentableByZeroTests {
     }
 }
 
+// MARK: - Negative Infinity
+
+extension Decimal128RepresentableByZeroTests {
+    @Test("Negative infinity is not zero")
+    @available(anyAppleOS 26.0, *)
+    internal func negativeInfinityIsNotZero() {
+        let result: Bool = genericIsZero(Decimal128.negativeInfinity)
+        #expect(result == false)
+    }
+}
+
 // MARK: - Negative Zero
 
 extension Decimal128RepresentableByZeroTests {
@@ -52,6 +63,17 @@ extension Decimal128RepresentableByZeroTests {
         let result: Bool = genericIsZero(Decimal128.negativeZero)
         #expect(result == true)
         #expect(Decimal128.negativeZero.sign == .minus)
+    }
+}
+
+// MARK: - Positive Infinity
+
+extension Decimal128RepresentableByZeroTests {
+    @Test("Positive infinity is not zero")
+    @available(anyAppleOS 26.0, *)
+    internal func positiveInfinityIsNotZero() {
+        let result: Bool = genericIsZero(Decimal128.infinity)
+        #expect(result == false)
     }
 }
 

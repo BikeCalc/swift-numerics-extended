@@ -44,6 +44,15 @@ where Value: Comparable {
     return lhs.isLess(than: rhs)
 }
 
+// MARK: - DecimalFloatingPoint
+
+package func genericDecimalFormat<Value>(
+    _ type: Value.Type
+) -> (radix: Int, significandDigitCount: Int)
+where Value: DecimalFloatingPoint {
+    return (type.radix, type.significandDigitCount)
+}
+
 // MARK: - Divisible
 
 package func genericDivisionEqual<Value>(
