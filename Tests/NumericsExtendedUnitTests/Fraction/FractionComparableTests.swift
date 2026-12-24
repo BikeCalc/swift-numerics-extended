@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -14,7 +15,7 @@ import Testing
 internal struct FractionComparableTests {
     internal init() {}
 
-    private static let comparisonArguments: [(Fraction<Int>, Fraction<Int>, Bool, Bool, Bool, Bool)] = [
+    private static let comparisonArguments: Array<ComparisonArgument<Fraction<Int>>> = [
         (.init(1, 2), .init(1, 2), false, true, false, true),
         (.init(-1, 2), .init(-1, 2), false, true, false, true),
         (.init(1, 2), .init(2, 4), true, true, false, false),
@@ -40,15 +41,12 @@ internal struct FractionComparableTests {
 
     @Test(
         "Is less than",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isLess) }
     )
     internal func isLessThan(
         lhs: Fraction<Int>,
         rhs: Fraction<Int>,
-        isLessExpected: Bool,
-        isLessThanOrEqualExpected _: Bool,
-        isGreaterExpected _: Bool,
-        isGreaterThanOrEqualExpected _: Bool
+        isLessExpected: Bool
     ) {
         let lessThanResult: Bool = lhs < rhs
         #expect(lessThanResult == isLessExpected)
@@ -58,15 +56,12 @@ internal struct FractionComparableTests {
 
     @Test(
         "Is less than or equal",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isLessThanOrEqual) }
     )
     internal func isLessThanOrEqualTo(
         lhs: Fraction<Int>,
         rhs: Fraction<Int>,
-        isLessExpected _: Bool,
-        isLessThanOrEqualExpected: Bool,
-        isGreaterExpected _: Bool,
-        isGreaterThanOrEqualExpected _: Bool
+        isLessThanOrEqualExpected: Bool
     ) {
         let lessThanOrEqualResult: Bool = lhs <= rhs
         #expect(lessThanOrEqualResult == isLessThanOrEqualExpected)
@@ -76,15 +71,12 @@ internal struct FractionComparableTests {
 
     @Test(
         "Is greater than",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isGreater) }
     )
     internal func isGreaterThan(
         lhs: Fraction<Int>,
         rhs: Fraction<Int>,
-        isLessExpected _: Bool,
-        isLessThanOrEqualExpected _: Bool,
-        isGreaterExpected: Bool,
-        isGreaterThanOrEqualExpected _: Bool
+        isGreaterExpected: Bool
     ) {
         let greaterThanResult: Bool = lhs > rhs
         #expect(greaterThanResult == isGreaterExpected)
@@ -94,14 +86,11 @@ internal struct FractionComparableTests {
 
     @Test(
         "Is greater than or equal",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isGreaterThanOrEqual) }
     )
     internal func isGreaterThanOrEqualTo(
         lhs: Fraction<Int>,
         rhs: Fraction<Int>,
-        isLessExpected _: Bool,
-        isLessThanOrEqualExpected _: Bool,
-        isGreaterExpected _: Bool,
         isGreaterThanOrEqualExpected: Bool
     ) {
         let greaterThanOrEqualResult: Bool = lhs >= rhs

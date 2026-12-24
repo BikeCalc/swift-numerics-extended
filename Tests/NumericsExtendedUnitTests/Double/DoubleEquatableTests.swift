@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -33,7 +34,7 @@ internal struct DoubleEquatableTests {
         lhs: Double,
         rhs: Double
     ) {
-        let isEqualResult: Bool = Self.genericIsEqual(lhs, rhs)
+        let isEqualResult: Bool = genericIsEqual(lhs, rhs)
         #expect(isEqualResult == (lhs == rhs))
         let isUnequalResult: Bool = lhs.isUnequal(to: rhs)
         #expect(isUnequalResult == (lhs != rhs))
@@ -59,7 +60,7 @@ extension DoubleEquatableTests {
         #expect(equalityResult == false)
         let inequalityResult: Bool = lhs != rhs
         #expect(inequalityResult == true)
-        let isEqualResult: Bool = Self.genericIsEqual(lhs, rhs)
+        let isEqualResult: Bool = genericIsEqual(lhs, rhs)
         #expect(isEqualResult == false)
         let isUnequalResult: Bool = lhs.isUnequal(to: rhs)
         #expect(isUnequalResult == true)
@@ -85,7 +86,7 @@ extension DoubleEquatableTests {
         #expect(equalityResult == expected)
         let inequalityResult: Bool = lhs != rhs
         #expect(inequalityResult == !expected)
-        let isEqualResult: Bool = Self.genericIsEqual(lhs, rhs)
+        let isEqualResult: Bool = genericIsEqual(lhs, rhs)
         #expect(isEqualResult == expected)
         let isUnequalResult: Bool = lhs.isUnequal(to: rhs)
         #expect(isUnequalResult == !expected)
@@ -112,7 +113,7 @@ extension DoubleEquatableTests {
         #expect(equalityResult == expected)
         let inequalityResult: Bool = lhs != rhs
         #expect(inequalityResult == !expected)
-        let isEqualResult: Bool = Self.genericIsEqual(lhs, rhs)
+        let isEqualResult: Bool = genericIsEqual(lhs, rhs)
         #expect(isEqualResult == expected)
         let isUnequalResult: Bool = lhs.isUnequal(to: rhs)
         #expect(isUnequalResult == !expected)
@@ -138,7 +139,7 @@ extension DoubleEquatableTests {
         #expect(equalityResult == expected)
         let inequalityResult: Bool = lhs != rhs
         #expect(inequalityResult == !expected)
-        let isEqualResult: Bool = Self.genericIsEqual(lhs, rhs)
+        let isEqualResult: Bool = genericIsEqual(lhs, rhs)
         #expect(isEqualResult == expected)
         let isUnequalResult: Bool = lhs.isUnequal(to: rhs)
         #expect(isUnequalResult == !expected)
@@ -165,7 +166,7 @@ extension DoubleEquatableTests {
         #expect(equalityResult == expected)
         let inequalityResult: Bool = lhs != rhs
         #expect(inequalityResult == !expected)
-        let isEqualResult: Bool = Self.genericIsEqual(lhs, rhs)
+        let isEqualResult: Bool = genericIsEqual(lhs, rhs)
         #expect(isEqualResult == expected)
         let isUnequalResult: Bool = lhs.isUnequal(to: rhs)
         #expect(isUnequalResult == !expected)
@@ -191,19 +192,9 @@ extension DoubleEquatableTests {
         #expect(equalityResult == false)
         let inequalityResult: Bool = lhs != rhs
         #expect(inequalityResult == true)
-        let isEqualResult: Bool = Self.genericIsEqual(lhs, rhs)
+        let isEqualResult: Bool = genericIsEqual(lhs, rhs)
         #expect(isEqualResult == false)
         let isUnequalResult: Bool = lhs.isUnequal(to: rhs)
         #expect(isUnequalResult == true)
-    }
-}
-
-extension DoubleEquatableTests {
-    private static func genericIsEqual<Value>(
-        _ lhs: Value,
-        _ rhs: Value
-    ) -> Bool
-    where Value: Equatable {
-        return lhs.isEqual(to: rhs)
     }
 }

@@ -8,6 +8,7 @@
 
 import Numerics
 import NumericsExtended
+import NumericsExtendedTestSupport
 import Testing
 
 @Suite("Complex Negateable Tests")
@@ -20,6 +21,18 @@ internal struct ComplexNegateableTests {
         (.init(0.5, 1.5), .init(-0.5, -1.5)),
         (.init(-0.5, -1.5), .init(0.5, 1.5))
     ]
+
+    @Test(
+        "Negation succeeds",
+        arguments: Self.negationArguments
+    )
+    internal func negationSucceeds(
+        value: Complex<Double>,
+        negation: Complex<Double>
+    ) {
+        let result: Complex<Double> = -value
+        #expect(result == negation)
+    }
 
     @Test(
         "Negating succeeds",
@@ -42,7 +55,7 @@ internal struct ComplexNegateableTests {
         negation: Complex<Double>
     ) {
         var result: Complex<Double> = value
-        result.negate()
+        genericNegate(&result)
         #expect(result == negation)
     }
 
@@ -70,5 +83,14 @@ internal struct ComplexNegateableTests {
     ) {
         let result: Bool = value.isOpposite(of: other)
         #expect(result == expected)
+    }
+
+    @Test(
+        "Negating twice preserves value",
+        arguments: Self.negationArguments.map { $0.0 }
+    )
+    internal func negatingTwicePreservesValue(value: Complex<Double>) {
+        let result: Complex<Double> = value.negating().negating()
+        #expect(result == value)
     }
 }

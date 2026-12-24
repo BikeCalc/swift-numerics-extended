@@ -129,12 +129,11 @@ internal struct FractionMultipliableTests {
 extension FractionMultipliableTests {
     @Test(
         "Multiplication is commutative",
-        arguments: Self.multiplicationArguments
+        arguments: Self.multiplicationArguments.map { ($0.0, $0.1) }
     )
     internal func multiplicationIsCommutative(
         multiplicand: Fraction<Int>,
-        multiplier: Fraction<Int>.Multiplier,
-        product _: Fraction<Int>
+        multiplier: Fraction<Int>.Multiplier
     ) {
         let result: Fraction<Int> = multiplicand * multiplier
         #expect(result == multiplier * multiplicand)

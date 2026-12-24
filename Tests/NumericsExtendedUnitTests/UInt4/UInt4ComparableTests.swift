@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -14,7 +15,7 @@ import Testing
 internal struct UInt4ComparableTests {
     internal init() {}
 
-    private static let comparisonArguments: Array<(UInt4, UInt4, Bool, Bool, Bool, Bool)> = [
+    private static let comparisonArguments: Array<ComparisonArgument<UInt4>> = [
         (1, 1, false, true, false, true),
         (2, 3, true, true, false, false),
         (3, 2, false, false, true, true)
@@ -30,15 +31,12 @@ internal struct UInt4ComparableTests {
 
     @Test(
         "Is less than",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isLess) }
     )
     internal func isLessThan(
         lhs: UInt4,
         rhs: UInt4,
-        isLessExpected: Bool,
-        isLessThanOrEqualExpected _: Bool,
-        isGreaterExpected _: Bool,
-        isGreaterThanOrEqualExpected _: Bool
+        isLessExpected: Bool
     ) {
         let lessThanResult: Bool = lhs < rhs
         #expect(lessThanResult == isLessExpected)
@@ -48,15 +46,12 @@ internal struct UInt4ComparableTests {
 
     @Test(
         "Is less than or equal",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isLessThanOrEqual) }
     )
     internal func isLessThanOrEqualTo(
         lhs: UInt4,
         rhs: UInt4,
-        isLessExpected _: Bool,
-        isLessThanOrEqualExpected: Bool,
-        isGreaterExpected _: Bool,
-        isGreaterThanOrEqualExpected _: Bool
+        isLessThanOrEqualExpected: Bool
     ) {
         let lessThanOrEqualResult: Bool = lhs <= rhs
         #expect(lessThanOrEqualResult == isLessThanOrEqualExpected)
@@ -66,15 +61,12 @@ internal struct UInt4ComparableTests {
 
     @Test(
         "Is greater than",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isGreater) }
     )
     internal func isGreaterThan(
         lhs: UInt4,
         rhs: UInt4,
-        isLessExpected _: Bool,
-        isLessThanOrEqualExpected _: Bool,
-        isGreaterExpected: Bool,
-        isGreaterThanOrEqualExpected _: Bool
+        isGreaterExpected: Bool
     ) {
         let greaterThanResult: Bool = lhs > rhs
         #expect(greaterThanResult == isGreaterExpected)
@@ -84,14 +76,11 @@ internal struct UInt4ComparableTests {
 
     @Test(
         "Is greater than or equal",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isGreaterThanOrEqual) }
     )
     internal func isGreaterThanOrEqualTo(
         lhs: UInt4,
         rhs: UInt4,
-        isLessExpected _: Bool,
-        isLessThanOrEqualExpected _: Bool,
-        isGreaterExpected _: Bool,
         isGreaterThanOrEqualExpected: Bool
     ) {
         let greaterThanOrEqualResult: Bool = lhs >= rhs

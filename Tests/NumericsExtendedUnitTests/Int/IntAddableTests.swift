@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -44,7 +45,7 @@ internal struct IntAddableTests {
         sum: Int
     ) {
         var result: Int = augend
-        result += addend
+        genericAdditionEqual(&result, addend)
         #expect(result == sum)
     }
 
@@ -79,12 +80,11 @@ internal struct IntAddableTests {
 extension IntAddableTests {
     @Test(
         "Addition is commutative",
-        arguments: Self.additionArguments
+        arguments: Self.additionArguments.map { ($0.0, $0.1) }
     )
     internal func additionIsCommutative(
         augend: Int,
-        addend: Int.Addend,
-        sum _: Int
+        addend: Int.Addend
     ) {
         let result: Int = augend + addend
         #expect(result == addend + augend)

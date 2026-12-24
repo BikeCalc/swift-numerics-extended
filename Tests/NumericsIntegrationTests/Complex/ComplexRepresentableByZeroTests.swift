@@ -8,20 +8,63 @@
 
 import Numerics
 import NumericsExtended
+import NumericsExtendedTestSupport
 import Testing
 
 @Suite("Complex RepresentableByZero Tests")
 internal struct ComplexRepresentableByZeroTests {
     internal init() {}
 
-    @Test("Zero is available through the protocol")
-    internal func zero() {
-        let result: Complex<Double> = Self.genericZero()
-        #expect(result == Complex<Double>(0, 0))
+    @Test(
+        "Nonzero values are not zero",
+        arguments: [
+            .init(1, 0),
+            .init(0, 1),
+            .init(-1, -1)
+        ] as Array<Complex<Double>>
+    )
+    internal func nonzeroValuesAreNotZero(value: Complex<Double>) {
+        let result: Bool = genericIsZero(value)
+        #expect(result == false)
     }
+}
 
-    private static func genericZero<Value>() -> Value
-    where Value: RepresentableByZero {
-        return .zero
+// MARK: - Infinity
+
+extension ComplexRepresentableByZeroTests {
+    @Test("Infinity is not zero")
+    internal func infinityIsNotZero() {
+        let result: Bool = genericIsZero(Complex<Double>.infinity)
+        #expect(result == false)
+    }
+}
+
+// MARK: - Negative Zero
+
+extension ComplexRepresentableByZeroTests {
+    @Test(
+        "Negative zero is zero",
+        arguments: [
+            .negativeZero,
+            .init(-0.0, 0.0),
+            .init(0.0, -0.0),
+            .init(-0.0, -0.0)
+        ] as Array<Complex<Double>>
+    )
+    internal func negativeZeroIsZero(value: Complex<Double>) {
+        let result: Bool = genericIsZero(value)
+        #expect(result == true)
+    }
+}
+
+// MARK: - Positive Zero
+
+extension ComplexRepresentableByZeroTests {
+    @Test("Positive zero is zero")
+    internal func positiveZeroIsZero() {
+        let value: Complex<Double> = genericZero()
+        #expect(value == Complex<Double>(0, 0))
+        let result: Bool = genericIsZero(value)
+        #expect(result == true)
     }
 }

@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -115,7 +116,7 @@ internal struct IntDivisibleTests {
         quotient: Int
     ) {
         var result: Int = dividend
-        result /= divisor
+        genericDivisionEqual(&result, divisor)
         #expect(result == quotient)
     }
 
@@ -142,7 +143,7 @@ internal struct IntDivisibleTests {
         remainder: Int
     ) {
         var result: Int = dividend
-        result %= divisor
+        genericRemainderEqual(&result, divisor)
         #expect(result == remainder)
     }
 
@@ -202,12 +203,11 @@ internal struct IntDivisibleTests {
 extension IntDivisibleTests {
     @Test(
         "Division is not commutative",
-        arguments: Self.divisionArguments
+        arguments: Self.divisionArguments.map { ($0.0, $0.1) }
     )
     internal func divisionIsNotCommutative(
         dividend: Int,
-        divisor: Int.Divisor,
-        quotient _: Int
+        divisor: Int.Divisor
     ) {
         let result: Int = dividend / divisor
         #expect(result != divisor / dividend)

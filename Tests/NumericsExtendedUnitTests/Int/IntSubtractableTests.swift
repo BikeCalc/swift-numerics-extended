@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -44,7 +45,7 @@ internal struct IntSubtractableTests {
         difference: Int
     ) {
         var result: Int = minuend
-        result -= subtrahend
+        genericSubtractionEqual(&result, subtrahend)
         #expect(result == difference)
     }
 
@@ -79,12 +80,11 @@ internal struct IntSubtractableTests {
 extension IntSubtractableTests {
     @Test(
         "Subtraction is not commutative",
-        arguments: Self.subtractionArguments
+        arguments: Self.subtractionArguments.map { ($0.0, $0.1) }
     )
     internal func subtractionIsNotCommutative(
         minuend: Int,
-        subtrahend: Int.Subtrahend,
-        difference _: Int
+        subtrahend: Int.Subtrahend
     ) {
         let result: Int = minuend - subtrahend
         #expect(result != subtrahend - minuend)

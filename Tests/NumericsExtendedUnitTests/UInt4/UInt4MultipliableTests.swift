@@ -123,12 +123,11 @@ internal struct UInt4MultipliableTests {
 extension UInt4MultipliableTests {
     @Test(
         "Multiplication is commutative",
-        arguments: Self.multiplicationArguments
+        arguments: Self.multiplicationArguments.map { ($0.0, $0.1) }
     )
     internal func multiplicationIsCommutative(
         multiplicand: UInt4,
-        multiplier: UInt4.Multiplier,
-        product _: UInt4
+        multiplier: UInt4.Multiplier
     ) {
         let result: UInt4 = multiplicand * multiplier
         #expect(result == multiplier * multiplicand)

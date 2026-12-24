@@ -8,6 +8,7 @@
 
 import Numerics
 import NumericsExtended
+import NumericsExtendedTestSupport
 import Testing
 
 @Suite("Double ApproximatelyEquatable Tests")
@@ -29,27 +30,13 @@ internal struct DoubleApproximatelyEquatableTests {
         relativeTolerance: Double,
         expected: Bool
     ) {
-        let result: Bool = Self.genericApproximatelyEqual(
+        let result: Bool = genericApproximatelyEqual(
             lhs,
             rhs,
             absoluteTolerance: absoluteTolerance,
             relativeTolerance: relativeTolerance
         )
         #expect(result == expected)
-    }
-
-    private static func genericApproximatelyEqual<Value>(
-        _ lhs: Value,
-        _ rhs: Value,
-        absoluteTolerance: Value.AbsoluteTolerance,
-        relativeTolerance: Value.RelativeTolerance
-    ) -> Bool
-    where Value: ApproximatelyEquatable {
-        return lhs.isApproximatelyEqual(
-            to: rhs,
-            absoluteTolerance: absoluteTolerance,
-            relativeTolerance: relativeTolerance
-        )
     }
 }
 
@@ -70,7 +57,7 @@ extension DoubleApproximatelyEquatableTests {
         absoluteTolerance: Double,
         relativeTolerance: Double
     ) {
-        let result: Bool = Self.genericApproximatelyEqual(
+        let result: Bool = genericApproximatelyEqual(
             lhs,
             rhs,
             absoluteTolerance: absoluteTolerance,
@@ -97,7 +84,7 @@ extension DoubleApproximatelyEquatableTests {
         absoluteTolerance: Double,
         relativeTolerance: Double
     ) {
-        let result: Bool = Self.genericApproximatelyEqual(
+        let result: Bool = genericApproximatelyEqual(
             lhs,
             rhs,
             absoluteTolerance: absoluteTolerance,

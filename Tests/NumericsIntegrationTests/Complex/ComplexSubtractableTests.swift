@@ -8,6 +8,7 @@
 
 import Numerics
 import NumericsExtended
+import NumericsExtendedTestSupport
 import Testing
 
 @Suite("Complex Subtractable Tests")
@@ -20,6 +21,33 @@ internal struct ComplexSubtractableTests {
         (.init(1.5, 3.5), .init(0.5, 1.5), .init(1, 2)),
         (.init(-1.5, -3.5), .init(0.5, -1.5), .init(-2, -2))
     ]
+
+    @Test(
+        "Subtraction succeeds",
+        arguments: Self.subtractionArguments
+    )
+    internal func subtractionSucceeds(
+        minuend: Complex<Double>,
+        subtrahend: Complex<Double>,
+        difference: Complex<Double>
+    ) {
+        let result: Complex<Double> = minuend - subtrahend
+        #expect(result == difference)
+    }
+
+    @Test(
+        "Subtraction equal succeeds",
+        arguments: Self.subtractionArguments
+    )
+    internal func subtractionEqualSucceeds(
+        minuend: Complex<Double>,
+        subtrahend: Complex<Double>,
+        difference: Complex<Double>
+    ) {
+        var result: Complex<Double> = minuend
+        genericSubtractionEqual(&result, subtrahend)
+        #expect(result == difference)
+    }
 
     @Test(
         "Subtracting succeeds",

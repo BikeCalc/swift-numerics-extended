@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -81,7 +82,7 @@ internal struct DoubleMultipliableTests {
         product: Double
     ) {
         var result: Double = multiplicand
-        result *= multiplier
+        genericMultiplicationEqual(&result, multiplier)
         #expect(result == product)
     }
 
@@ -141,12 +142,11 @@ internal struct DoubleMultipliableTests {
 extension DoubleMultipliableTests {
     @Test(
         "Multiplication is commutative",
-        arguments: Self.multiplicationArguments
+        arguments: Self.multiplicationArguments.map { ($0.0, $0.1) }
     )
     internal func multiplicationIsCommutative(
         multiplicand: Double,
-        multiplier: Double.Multiplier,
-        product _: Double
+        multiplier: Double.Multiplier
     ) {
         let result: Double = multiplicand * multiplier
         #expect(result == multiplier * multiplicand)

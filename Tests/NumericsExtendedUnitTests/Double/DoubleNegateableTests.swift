@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -71,7 +72,7 @@ internal struct DoubleNegateableTests {
         negation: Double
     ) {
         var result: Double = value
-        result.negate()
+        genericNegate(&result)
         #expect(result == negation)
     }
 
@@ -190,7 +191,7 @@ extension DoubleNegateableTests {
         let operatorResult: Double = -Double.nan
         let methodResult: Double = Double.nan.negating()
         var mutatingResult: Double = Double.nan
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult.isNaN == true)
         #expect(methodResult.isNaN == true)
         #expect(mutatingResult.isNaN == true)
@@ -227,7 +228,7 @@ extension DoubleNegateableTests {
         let operatorResult: Double = -Double.negativeInfinity
         let methodResult: Double = Double.negativeInfinity.negating()
         var mutatingResult: Double = Double.negativeInfinity
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult == .infinity)
         #expect(methodResult == .infinity)
         #expect(mutatingResult == .infinity)
@@ -264,7 +265,7 @@ extension DoubleNegateableTests {
         let operatorResult: Double = -Double.negativeZero
         let methodResult: Double = Double.negativeZero.negating()
         var mutatingResult: Double = Double.negativeZero
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult == .zero)
         #expect(operatorResult.sign == .plus)
         #expect(methodResult == .zero)
@@ -304,7 +305,7 @@ extension DoubleNegateableTests {
         let operatorResult: Double = -Double.infinity
         let methodResult: Double = Double.infinity.negating()
         var mutatingResult: Double = Double.infinity
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult == .negativeInfinity)
         #expect(methodResult == .negativeInfinity)
         #expect(mutatingResult == .negativeInfinity)
@@ -351,7 +352,7 @@ extension DoubleNegateableTests {
         let operatorResult: Double = -Double.zero
         let methodResult: Double = Double.zero.negating()
         var mutatingResult: Double = Double.zero
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult == .zero)
         #expect(operatorResult.sign == .minus)
         #expect(methodResult == .zero)
@@ -394,7 +395,7 @@ extension DoubleNegateableTests {
         let operatorResult: Double = -Double.signalingNaN
         let methodResult: Double = Double.signalingNaN.negating()
         var mutatingResult: Double = Double.signalingNaN
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult.isSignalingNaN == true)
         #expect(methodResult.isSignalingNaN == true)
         #expect(mutatingResult.isSignalingNaN == true)

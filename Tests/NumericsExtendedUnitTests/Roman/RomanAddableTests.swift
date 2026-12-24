@@ -77,12 +77,11 @@ internal struct RomanAddableTests {
 extension RomanAddableTests {
     @Test(
         "Addition is commutative",
-        arguments: Self.additionArguments
+        arguments: Self.additionArguments.map { ($0.0, $0.1) }
     )
     internal func additionIsCommutative(
         augend: Roman,
-        addend: Roman.Addend,
-        sum _: Roman
+        addend: Roman.Addend
     ) {
         let result: Roman = augend + addend
         #expect(result == addend + augend)

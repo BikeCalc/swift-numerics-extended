@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -31,7 +32,8 @@ internal struct DoubleInvertibleTests {
         dividend: Double,
         expected: Double.Reciprocal?
     ) {
-        #expect(dividend.reciprocal == expected)
+        let result: Double.Reciprocal? = genericReciprocal(dividend)
+        #expect(result == expected)
     }
 
     @Test(
@@ -63,7 +65,8 @@ extension DoubleInvertibleTests {
         ] as Array<Double>
     )
     internal func reciprocalOfGreatestFiniteMagnitudeReturnsNil(dividend: Double) {
-        #expect(dividend.reciprocal == nil)
+        let result: Double.Reciprocal? = genericReciprocal(dividend)
+        #expect(result == nil)
     }
 
     @Test(
@@ -89,7 +92,8 @@ extension DoubleInvertibleTests {
         ] as Array<Double>
     )
     internal func reciprocalOfLeastNonzeroMagnitudeReturnsNil(dividend: Double) {
-        #expect(dividend.reciprocal == nil)
+        let result: Double.Reciprocal? = genericReciprocal(dividend)
+        #expect(result == nil)
     }
 
     @Test(
@@ -109,7 +113,8 @@ extension DoubleInvertibleTests {
 extension DoubleInvertibleTests {
     @Test("Reciprocal of NaN returns NaN")
     internal func reciprocalOfNaNReturnsNaN() {
-        #expect(Double.nan.reciprocal?.isNaN == true)
+        let result: Double.Reciprocal? = genericReciprocal(Double.nan)
+        #expect(result?.isNaN == true)
     }
 
     @Test("NaN is invertible")
@@ -123,7 +128,7 @@ extension DoubleInvertibleTests {
 extension DoubleInvertibleTests {
     @Test("Reciprocal of negative infinity returns negative zero")
     internal func reciprocalOfNegativeInfinityReturnsNegativeZero() {
-        let result: Double.Reciprocal? = Double.negativeInfinity.reciprocal
+        let result: Double.Reciprocal? = genericReciprocal(Double.negativeInfinity)
         #expect(result == Double.zero)
         #expect(result?.sign == .minus)
     }
@@ -139,7 +144,8 @@ extension DoubleInvertibleTests {
 extension DoubleInvertibleTests {
     @Test("Reciprocal of negative zero returns negative infinity")
     internal func reciprocalOfNegativeZeroReturnsNegativeInfinity() {
-        #expect(Double.negativeZero.reciprocal == Double.negativeInfinity)
+        let result: Double.Reciprocal? = genericReciprocal(Double.negativeZero)
+        #expect(result == Double.negativeInfinity)
     }
 
     @Test("Negative zero is invertible")
@@ -153,7 +159,7 @@ extension DoubleInvertibleTests {
 extension DoubleInvertibleTests {
     @Test("Reciprocal of positive infinity returns positive zero")
     internal func reciprocalOfPositiveInfinityReturnsPositiveZero() {
-        let result: Double.Reciprocal? = Double.infinity.reciprocal
+        let result: Double.Reciprocal? = genericReciprocal(Double.infinity)
         #expect(result == Double.zero)
         #expect(result?.sign == .plus)
     }
@@ -169,7 +175,8 @@ extension DoubleInvertibleTests {
 extension DoubleInvertibleTests {
     @Test("Reciprocal of positive zero returns positive infinity")
     internal func reciprocalOfPositiveZeroReturnsPositiveInfinity() {
-        #expect(Double.zero.reciprocal == Double.infinity)
+        let result: Double.Reciprocal? = genericReciprocal(Double.zero)
+        #expect(result == Double.infinity)
     }
 
     @Test("Positive zero is invertible")
@@ -183,8 +190,9 @@ extension DoubleInvertibleTests {
 extension DoubleInvertibleTests {
     @Test("Reciprocal of signaling NaN returns NaN")
     internal func reciprocalOfSignalingNaNReturnsNaN() {
-        #expect(Double.signalingNaN.reciprocal?.isNaN == true)
-        #expect(Double.signalingNaN.reciprocal?.isSignalingNaN == false)
+        let result: Double.Reciprocal? = genericReciprocal(Double.signalingNaN)
+        #expect(result?.isNaN == true)
+        #expect(result?.isSignalingNaN == false)
     }
 
     @Test("Signaling NaN is invertible")

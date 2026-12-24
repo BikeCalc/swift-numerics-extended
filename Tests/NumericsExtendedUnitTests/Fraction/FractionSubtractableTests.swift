@@ -79,12 +79,11 @@ internal struct FractionSubtractableTests {
 extension FractionSubtractableTests {
     @Test(
         "Subtraction is not commutative",
-        arguments: Self.subtractionArguments
+        arguments: Self.subtractionArguments.map { ($0.0, $0.1) }
     )
     internal func subtractionIsNotCommutative(
         minuend: Fraction<Int>,
-        subtrahend: Fraction<Int>.Subtrahend,
-        difference _: Fraction<Int>
+        subtrahend: Fraction<Int>.Subtrahend
     ) {
         let result: Fraction<Int> = minuend - subtrahend
         #expect(result != subtrahend - minuend)

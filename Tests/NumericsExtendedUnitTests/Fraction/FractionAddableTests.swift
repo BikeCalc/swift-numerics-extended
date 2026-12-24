@@ -79,12 +79,11 @@ internal struct FractionAddableTests {
 extension FractionAddableTests {
     @Test(
         "Addition is commutative",
-        arguments: Self.additionArguments
+        arguments: Self.additionArguments.map { ($0.0, $0.1) }
     )
     internal func additionIsCommutative(
         augend: Fraction<Int>,
-        addend: Fraction<Int>.Addend,
-        sum _: Fraction<Int>
+        addend: Fraction<Int>.Addend
     ) {
         let result: Fraction<Int> = augend + addend
         #expect(result == addend + augend)

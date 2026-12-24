@@ -14,7 +14,8 @@ development and validation without becoming part of the public library product.
 ## Package Tooling
 
 The benchmarks plugin invokes the executable benchmark target, which depends on the public library. The linter plugin
-invokes Swift Format. The unit tests depend on the public library; the integration tests also depend on Swift Numerics.
+invokes Swift Format. Both test targets depend on the public library and share generic helpers through
+`NumericsExtendedTestSupport`. The integration tests also depend on Swift Numerics.
 
 ```text
 NumericsExtendedBenchmarksPlugin
@@ -24,11 +25,14 @@ NumericsExtendedBenchmarksPlugin
 NumericsExtendedLinterPlugin
 └─> invokes swift-format
 
-NumericsExtendedUnitTests
+NumericsExtendedTestSupport
 └─> depends on NumericsExtended
 
+NumericsExtendedUnitTests
+└─> depends on NumericsExtended and NumericsExtendedTestSupport
+
 NumericsIntegrationTests
-└─> depends on Numerics and NumericsExtended
+└─> depends on Numerics, NumericsExtended, and NumericsExtendedTestSupport
 ```
 
 ## Library Targets

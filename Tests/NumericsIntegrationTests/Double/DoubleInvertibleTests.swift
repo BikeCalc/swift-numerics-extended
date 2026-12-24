@@ -8,6 +8,7 @@
 
 import Numerics
 import NumericsExtended
+import NumericsExtendedTestSupport
 import Testing
 
 @Suite("Double Invertible Tests")
@@ -25,7 +26,7 @@ internal struct DoubleInvertibleTests {
         value: Double,
         expected: Double
     ) {
-        #expect(Self.genericReciprocal(value) == expected)
+        #expect(genericReciprocal(value) == expected)
     }
 
     @Test(
@@ -41,17 +42,7 @@ internal struct DoubleInvertibleTests {
         value: Double,
         expected: Bool
     ) {
-        #expect(Self.genericIsInvertible(value) == expected)
-    }
-
-    private static func genericReciprocal<Value>(_ value: Value) -> Value.Reciprocal?
-    where Value: Invertible {
-        return value.reciprocal
-    }
-
-    private static func genericIsInvertible<Value>(_ value: Value) -> Bool
-    where Value: Invertible {
-        return value.isInvertible
+        #expect(genericIsInvertible(value) == expected)
     }
 }
 
@@ -60,13 +51,13 @@ internal struct DoubleInvertibleTests {
 extension DoubleInvertibleTests {
     @Test("Reciprocal of NaN returns NaN")
     internal func reciprocalOfNaNReturnsNaN() {
-        let result: Double? = Self.genericReciprocal(Double.nan)
+        let result: Double? = genericReciprocal(Double.nan)
         #expect(result?.isNaN == true)
     }
 
     @Test("NaN is invertible")
     internal func nanIsInvertible() {
-        let result: Bool = Self.genericIsInvertible(Double.nan)
+        let result: Bool = genericIsInvertible(Double.nan)
         #expect(result == true)
     }
 }
@@ -76,14 +67,14 @@ extension DoubleInvertibleTests {
 extension DoubleInvertibleTests {
     @Test("Reciprocal of signaling NaN returns NaN")
     internal func reciprocalOfSignalingNaNReturnsNaN() {
-        let result: Double? = Self.genericReciprocal(Double.signalingNaN)
+        let result: Double? = genericReciprocal(Double.signalingNaN)
         #expect(result?.isNaN == true)
         #expect(result?.isSignalingNaN == false)
     }
 
     @Test("Signaling NaN is invertible")
     internal func signalingNaNIsInvertible() {
-        let result: Bool = Self.genericIsInvertible(Double.signalingNaN)
+        let result: Bool = genericIsInvertible(Double.signalingNaN)
         #expect(result == true)
     }
 }

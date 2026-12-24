@@ -77,12 +77,11 @@ internal struct UInt4AddableTests {
 extension UInt4AddableTests {
     @Test(
         "Addition is commutative",
-        arguments: Self.additionArguments
+        arguments: Self.additionArguments.map { ($0.0, $0.1) }
     )
     internal func additionIsCommutative(
         augend: UInt4,
-        addend: UInt4.Addend,
-        sum _: UInt4
+        addend: UInt4.Addend
     ) {
         let result: UInt4 = augend + addend
         #expect(result == addend + augend)

@@ -202,12 +202,11 @@ internal struct Int4DivisibleTests {
 extension Int4DivisibleTests {
     @Test(
         "Division is not commutative",
-        arguments: Self.divisionArguments
+        arguments: Self.divisionArguments.map { ($0.0, $0.1) }
     )
     internal func divisionIsNotCommutative(
         dividend: Int4,
-        divisor: Int4.Divisor,
-        quotient _: Int4
+        divisor: Int4.Divisor
     ) {
         let result: Int4 = dividend / divisor
         #expect(result != divisor / dividend)
