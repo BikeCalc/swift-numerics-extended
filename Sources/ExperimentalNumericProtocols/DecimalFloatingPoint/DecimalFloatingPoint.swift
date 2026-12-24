@@ -15,12 +15,26 @@ public protocol DecimalFloatingPoint: Canonicalizable, FloatingPoint, Quantizabl
     ///
     /// This count includes significant digits on both sides of the decimal point.
     static var significandDigitCount: Int { get }
+
+    /// The minimum number of fractional decimal digits needed to represent the significand exactly.
+    var significandWidth: Int { get }
 }
 
 extension DecimalFloatingPoint {
     /// The base used to represent decimal floating-point values.
     public static var radix: Int {
         return 10
+    }
+
+    /// The minimum number of fractional decimal digits needed to represent the significand exactly.
+    public var significandWidth: Int {
+        guard self.isFinite == true, self.isZero == false else {
+            return -1
+        }
+
+        // Normalize before removing trailing zeros so the original exponent cannot limit simplification.
+        let significand: Self = self.significand.simplified()
+        return -Int(significand.quantum.exponent)
     }
 
     /// Rounds to the requested decimal precision using the specified rule.

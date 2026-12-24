@@ -46,11 +46,25 @@ where Value: Comparable {
 
 // MARK: - DecimalFloatingPoint
 
-package func genericDecimalFormat<Value>(
+package func genericRadix<Value>(
     _ type: Value.Type
-) -> (radix: Int, significandDigitCount: Int)
+) -> Int
 where Value: DecimalFloatingPoint {
-    return (type.radix, type.significandDigitCount)
+    return type.radix
+}
+
+package func genericSignificandDigitCount<Value>(
+    _ type: Value.Type
+) -> Int
+where Value: DecimalFloatingPoint {
+    return type.significandDigitCount
+}
+
+package func genericSignificandWidth<Value>(
+    _ value: Value
+) -> Int
+where Value: DecimalFloatingPoint {
+    return value.significandWidth
 }
 
 // MARK: - Divisible
