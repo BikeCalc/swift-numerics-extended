@@ -250,6 +250,7 @@ extension Decimal128MultipliableTests {
             "0",
             "-0",
             "1",
+            "-1",
             "infinity",
             "-infinity"
         ] as Array<String>
@@ -593,6 +594,7 @@ extension Decimal128MultipliableTests {
             "0",
             "-0",
             "1",
+            "-1",
             "infinity",
             "-infinity"
         ] as Array<String>

@@ -117,6 +117,7 @@ extension DoubleSubtractableTests {
             .zero,
             .negativeZero,
             1.0,
+            -1.0,
             .infinity,
             .negativeInfinity
         ] as Array<Double.Subtrahend>
@@ -276,6 +277,7 @@ extension DoubleSubtractableTests {
             .zero,
             .negativeZero,
             1.0,
+            -1.0,
             .infinity,
             .negativeInfinity
         ] as Array<Double.Subtrahend>

@@ -214,6 +214,7 @@ extension DoubleMultipliableTests {
             .zero,
             .negativeZero,
             1.0,
+            -1.0,
             .infinity,
             .negativeInfinity
         ] as Array<Double.Multiplier>
@@ -520,6 +521,7 @@ extension DoubleMultipliableTests {
             .zero,
             .negativeZero,
             1.0,
+            -1.0,
             .infinity,
             .negativeInfinity
         ] as Array<Double.Multiplier>

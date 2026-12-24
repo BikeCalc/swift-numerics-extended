@@ -117,6 +117,7 @@ extension DoubleAddableTests {
             .zero,
             .negativeZero,
             1.0,
+            -1.0,
             .infinity,
             .negativeInfinity
         ] as Array<Double.Addend>
@@ -271,6 +272,7 @@ extension DoubleAddableTests {
             .zero,
             .negativeZero,
             1.0,
+            -1.0,
             .infinity,
             .negativeInfinity
         ] as Array<Double.Addend>
