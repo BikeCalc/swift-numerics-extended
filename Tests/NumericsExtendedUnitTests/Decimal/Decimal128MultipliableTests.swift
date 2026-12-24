@@ -166,13 +166,12 @@ internal struct Decimal128MultipliableTests {
 extension Decimal128MultipliableTests {
     @Test(
         "Multiplication is commutative",
-        arguments: Self.multiplicationArguments
+        arguments: Self.multiplicationArguments.map { ($0.0, $0.1) }
     )
     @available(anyAppleOS 26.0, *)
     internal func multiplicationIsCommutative(
         multiplicand: String,
-        multiplier: String,
-        product _: String
+        multiplier: String
     ) throws {
         let multiplicand: Decimal128 = try #require(Decimal128(multiplicand))
         let multiplier: Decimal128.Multiplier = try #require(Decimal128(multiplier))

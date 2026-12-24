@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -14,7 +15,7 @@ import Testing
 internal struct Decimal128ComparableTests {
     internal init() {}
 
-    private static let comparisonArguments: Array<(String, String, Bool, Bool, Bool, Bool)> = [
+    private static let comparisonArguments: Array<ComparisonArgument<String>> = [
         ("1", "1", false, true, false, true),
         ("-1", "-1", false, true, false, true),
         ("2", "3", true, true, false, false),
@@ -52,16 +53,13 @@ internal struct Decimal128ComparableTests {
 
     @Test(
         "Is less than",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isLess) }
     )
     @available(anyAppleOS 26.0, *)
     internal func isLessThan(
         lhs: String,
         rhs: String,
-        isLessExpected: Bool,
-        isLessThanOrEqualExpected _: Bool,
-        isGreaterExpected _: Bool,
-        isGreaterThanOrEqualExpected _: Bool
+        isLessExpected: Bool
     ) throws {
         let lhs: Decimal128 = try #require(Decimal128(lhs))
         let rhs: Decimal128 = try #require(Decimal128(rhs))
@@ -73,16 +71,13 @@ internal struct Decimal128ComparableTests {
 
     @Test(
         "Is less than or equal",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isLessThanOrEqual) }
     )
     @available(anyAppleOS 26.0, *)
     internal func isLessThanOrEqualTo(
         lhs: String,
         rhs: String,
-        isLessExpected _: Bool,
-        isLessThanOrEqualExpected: Bool,
-        isGreaterExpected _: Bool,
-        isGreaterThanOrEqualExpected _: Bool
+        isLessThanOrEqualExpected: Bool
     ) throws {
         let lhs: Decimal128 = try #require(Decimal128(lhs))
         let rhs: Decimal128 = try #require(Decimal128(rhs))
@@ -94,16 +89,13 @@ internal struct Decimal128ComparableTests {
 
     @Test(
         "Is greater than",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isGreater) }
     )
     @available(anyAppleOS 26.0, *)
     internal func isGreaterThan(
         lhs: String,
         rhs: String,
-        isLessExpected _: Bool,
-        isLessThanOrEqualExpected _: Bool,
-        isGreaterExpected: Bool,
-        isGreaterThanOrEqualExpected _: Bool
+        isGreaterExpected: Bool
     ) throws {
         let lhs: Decimal128 = try #require(Decimal128(lhs))
         let rhs: Decimal128 = try #require(Decimal128(rhs))
@@ -115,15 +107,12 @@ internal struct Decimal128ComparableTests {
 
     @Test(
         "Is greater than or equal",
-        arguments: Self.comparisonArguments
+        arguments: Self.comparisonArguments.map { ($0.lhs, $0.rhs, $0.isGreaterThanOrEqual) }
     )
     @available(anyAppleOS 26.0, *)
     internal func isGreaterThanOrEqualTo(
         lhs: String,
         rhs: String,
-        isLessExpected _: Bool,
-        isLessThanOrEqualExpected _: Bool,
-        isGreaterExpected _: Bool,
         isGreaterThanOrEqualExpected: Bool
     ) throws {
         let lhs: Decimal128 = try #require(Decimal128(lhs))

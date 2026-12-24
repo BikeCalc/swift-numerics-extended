@@ -99,13 +99,12 @@ internal struct Decimal128SubtractableTests {
 extension Decimal128SubtractableTests {
     @Test(
         "Subtraction is not commutative",
-        arguments: Self.subtractionArguments
+        arguments: Self.subtractionArguments.map { ($0.0, $0.1) }
     )
     @available(anyAppleOS 26.0, *)
     internal func subtractionIsNotCommutative(
         minuend: String,
-        subtrahend: String,
-        difference _: String
+        subtrahend: String
     ) throws {
         let minuend: Decimal128 = try #require(Decimal128(minuend))
         let subtrahend: Decimal128.Subtrahend = try #require(Decimal128(subtrahend))

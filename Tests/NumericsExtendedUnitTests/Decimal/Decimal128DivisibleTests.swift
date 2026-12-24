@@ -238,13 +238,12 @@ internal struct Decimal128DivisibleTests {
 extension Decimal128DivisibleTests {
     @Test(
         "Division is not commutative",
-        arguments: Self.divisionArguments
+        arguments: Self.divisionArguments.map { ($0.0, $0.1) }
     )
     @available(anyAppleOS 26.0, *)
     internal func divisionIsNotCommutative(
         dividend: String,
-        divisor: String,
-        quotient _: String
+        divisor: String
     ) throws {
         let dividend: Decimal128 = try #require(Decimal128(dividend))
         let divisor: Decimal128.Divisor = try #require(Decimal128(divisor))

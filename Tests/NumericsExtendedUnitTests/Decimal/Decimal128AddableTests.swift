@@ -99,13 +99,12 @@ internal struct Decimal128AddableTests {
 extension Decimal128AddableTests {
     @Test(
         "Addition is commutative",
-        arguments: Self.additionArguments
+        arguments: Self.additionArguments.map { ($0.0, $0.1) }
     )
     @available(anyAppleOS 26.0, *)
     internal func additionIsCommutative(
         augend: String,
-        addend: String,
-        sum _: String
+        addend: String
     ) throws {
         let augend: Decimal128 = try #require(Decimal128(augend))
         let addend: Decimal128.Addend = try #require(Decimal128(addend))
