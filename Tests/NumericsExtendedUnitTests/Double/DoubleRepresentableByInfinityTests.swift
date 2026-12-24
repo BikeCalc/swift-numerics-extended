@@ -83,3 +83,13 @@ extension DoubleRepresentableByInfinityTests {
         #expect(Double.zero.isInfinite == false)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleRepresentableByInfinityTests {
+    @Test("Signaling NaN is neither finite nor infinite")
+    internal func signalingNaNIsNeitherFiniteNorInfinite() {
+        #expect(Double.signalingNaN.isFinite == false)
+        #expect(Double.signalingNaN.isInfinite == false)
+    }
+}

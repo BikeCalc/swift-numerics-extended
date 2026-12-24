@@ -59,3 +59,12 @@ extension DoubleRepresentableByNaNTests {
         #expect(Double.zero.isNaN == false)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleRepresentableByNaNTests {
+    @Test("Signaling NaN is NaN")
+    internal func signalingNaNIsNaN() {
+        #expect(Double.signalingNaN.isNaN == true)
+    }
+}

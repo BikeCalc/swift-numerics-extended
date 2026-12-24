@@ -18,8 +18,8 @@ internal struct DoubleRepresentableBySignalingNaNTests {
 // MARK: - NaN
 
 extension DoubleRepresentableBySignalingNaNTests {
-    @Test("Quiet NaN is not a signaling NaN")
-    internal func quietNaNIsNotSignalingNaN() {
+    @Test("NaN is not a signaling NaN")
+    internal func nanIsNotSignalingNaN() {
         #expect(Double.nan.isSignalingNaN == false)
     }
 }

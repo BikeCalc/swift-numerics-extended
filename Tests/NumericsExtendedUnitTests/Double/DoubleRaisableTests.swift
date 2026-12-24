@@ -607,3 +607,48 @@ extension DoubleRaisableTests {
         #expect(result == power)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleRaisableTests {
+    @Test("Signaling NaN power predicate follows floating-point rules")
+    internal func signalingNaNPowerPredicateFollowsFloatingPointRules() {
+        let firstResult: Bool = 1.0.isPower(of: Double.signalingNaN)
+        #expect(firstResult == true)
+        let secondResult: Bool = 2.0.isPower(of: Double.signalingNaN)
+        #expect(secondResult == false)
+        let thirdResult: Bool = Double.signalingNaN.isPower(of: 2.0)
+        #expect(thirdResult == false)
+    }
+
+    @Test(
+        "Signaling NaN raised to nonzero exponent returns NaN",
+        arguments: [
+            (.signalingNaN, 1),
+            (.signalingNaN, 2),
+            (.signalingNaN, -1)
+        ] as Array<(Double, Double.Exponent)>
+    )
+    internal func signalingNaNRaisedToNonzeroExponentReturnsNaN(
+        base: Double,
+        exponent: Double.Exponent
+    ) {
+        let result: Double = base ** exponent
+        #expect(result.isNaN == true)
+
+        // An exponent of 1 returns the base unchanged, preserving its signaling state.
+        #expect(result.isSignalingNaN == (exponent == 1))
+    }
+
+    @Test("Signaling NaN raised to positive zero returns one")
+    internal func signalingNaNRaisedToPositiveZeroReturnsOne() {
+        let result: Double = Double.signalingNaN ** Double.Exponent.zero
+        #expect(result == 1.0)
+    }
+
+    @Test("Signaling NaN raised to negative zero returns one")
+    internal func signalingNaNRaisedToNegativeZeroReturnsOne() {
+        let result: Double = Double.signalingNaN ** Double.Exponent.negativeZero
+        #expect(result == 1.0)
+    }
+}

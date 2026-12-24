@@ -492,3 +492,58 @@ extension DoubleMultipliableTests {
         #expect(result.sign == product.sign)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleMultipliableTests {
+    @Test(
+        "Signaling NaN multiple predicate follows floating-point rules",
+        arguments: [
+            .zero,
+            .negativeZero,
+            2.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double>
+    )
+    internal func signalingNaNMultiplePredicateFollowsFloatingPointRules(other: Double) {
+        let firstResult: Bool = Double.signalingNaN.isMultiple(of: other)
+        #expect(firstResult == false)
+        let secondResult: Bool = other.isMultiple(of: .signalingNaN)
+        #expect(secondResult == false)
+    }
+
+    @Test(
+        "Multiplying signaling NaN returns NaN",
+        arguments: [
+            .signalingNaN,
+            .zero,
+            .negativeZero,
+            1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double.Multiplier>
+    )
+    internal func multiplyingSignalingNaNReturnsNaN(multiplier: Double.Multiplier) {
+        let result: Double = Double.signalingNaN * multiplier
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Multiplying by signaling NaN returns NaN",
+        arguments: [
+            .zero,
+            .negativeZero,
+            1.0,
+            -1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double>
+    )
+    internal func multiplyingBySignalingNaNReturnsNaN(multiplicand: Double) {
+        let result: Double = multiplicand * Double.signalingNaN
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+}
