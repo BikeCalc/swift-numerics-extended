@@ -7,9 +7,10 @@ A Swift package extending numeric protocols, standard numeric types, and experim
 ## Overview
 
 Numerics Extended provides a layered set of numeric protocols and utilities for Swift. It includes core numeric
-operators and protocols, extensions and conformances for standard numeric types, decimal floating-point support
-through DecimalAnnex's `Decimal128`, experimental numeric constants and protocols, and experimental types such as
-`Decimal128`, Fraction`, `Roman`, `Int4`, and `UInt4`.
+operators, core numeric protocols, extensions for standard library numeric protocols, standard numeric type
+conformances, and experimental numeric constants. Experimental numeric protocols include `DecimalFloatingPoint`,
+`Rational`, and `SymbolicInteger`. Experimental numeric types include
+`Decimal128`, `Fraction`, `Roman`, `Int4`, and `UInt4`.
 
 Experimental numeric types are included for exploration and documentation, and their APIs may evolve across major
 releases.

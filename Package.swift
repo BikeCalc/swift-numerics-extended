@@ -88,7 +88,8 @@ let package: Package = .init(
         .target(
             name: "ExperimentalNumericProtocols",
             dependencies: [
-                "CoreNumericProtocols"
+                "CoreNumericProtocols",
+                "StandardNumericProtocols"
             ]
         ),
         .target(
@@ -105,6 +106,7 @@ let package: Package = .init(
             name: "ExternalNumericTypes",
             dependencies: [
                 "CoreNumericProtocols",
+                "ExperimentalNumericProtocols",
                 "StandardNumericProtocols",
                 .product(
                     name: "DecimalCore",

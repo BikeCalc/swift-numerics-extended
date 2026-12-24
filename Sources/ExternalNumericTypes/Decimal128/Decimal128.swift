@@ -7,7 +7,7 @@
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
 import CoreNumericProtocols
-import DecimalCore
+import ExperimentalNumericProtocols
 import StandardNumericProtocols
 
 // MARK: - Addable
@@ -18,6 +18,11 @@ extension Decimal128: Addable {
 
     public typealias Sum = Self
 }
+
+// MARK: - DecimalFloatingPoint
+
+@available(anyAppleOS 26.0, *)
+extension Decimal128: DecimalFloatingPoint {}
 
 // MARK: - Decreasable
 
