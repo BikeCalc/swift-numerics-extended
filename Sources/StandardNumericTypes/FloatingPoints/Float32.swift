@@ -78,6 +78,10 @@ extension Float32: RepresentableByInfinity {}
 
 extension Float32: RepresentableByNaN {}
 
+// MARK: - RepresentableBySignalingNaN
+
+extension Float32: RepresentableBySignalingNaN {}
+
 // MARK: - RepresentableByZero
 
 extension Float32: RepresentableByZero {}

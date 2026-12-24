@@ -189,7 +189,7 @@ extension Rational {
 // MARK: - RepresentableByNaN
 
 extension Rational {
-    /// A boolean value indicating whether this value is not a number.
+    /// A boolean value indicating whether this instance is not a number.
     ///
     /// The representation `0/0` is NaN because division of zero by zero is indeterminate.
     public var isNaN: Bool {
@@ -197,7 +197,9 @@ extension Rational {
             && self.denominator == 0
     }
 
-    /// A not-a-number value, represented by `0/0`.
+    /// The value representing a NaN (not a number).
+    ///
+    /// The numerator and denominator are both zero (`0/0`).
     public static var nan: Self {
         return .init(0, 0)
     }
