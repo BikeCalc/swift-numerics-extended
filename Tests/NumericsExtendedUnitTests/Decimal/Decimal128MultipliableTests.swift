@@ -355,16 +355,7 @@ extension Decimal128MultipliableTests {
 extension Decimal128MultipliableTests {
     @Test(
         "Is multiple of negative zero returns false",
-        arguments: [
-            "2",
-            "3",
-            "-2",
-            "-3",
-            "0.5",
-            "1.5",
-            "-0.5",
-            "-1.5"
-        ] as Array<String>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     @available(anyAppleOS 26.0, *)
     internal func isMultipleOfNegativeZeroReturnsFalse(multiplicand: String) throws {
@@ -461,16 +452,7 @@ extension Decimal128MultipliableTests {
 extension Decimal128MultipliableTests {
     @Test(
         "Multiplying by positive one preserves multiplicand",
-        arguments: [
-            "2",
-            "3",
-            "-2",
-            "-3",
-            "0.5",
-            "1.5",
-            "-0.5",
-            "-1.5"
-        ] as Array<String>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     @available(anyAppleOS 26.0, *)
     internal func multiplyingByPositiveOnePreservesMultiplicand(multiplicand: String) throws {
@@ -485,16 +467,7 @@ extension Decimal128MultipliableTests {
 extension Decimal128MultipliableTests {
     @Test(
         "Is multiple of positive zero returns false",
-        arguments: [
-            "2",
-            "3",
-            "-2",
-            "-3",
-            "0.5",
-            "1.5",
-            "-0.5",
-            "-1.5"
-        ] as Array<String>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     @available(anyAppleOS 26.0, *)
     internal func isMultipleOfPositiveZeroReturnsFalse(multiplicand: String) throws {
@@ -505,16 +478,7 @@ extension Decimal128MultipliableTests {
 
     @Test(
         "Multiplying by positive zero returns positive or negative zero",
-        arguments: [
-            "2",
-            "3",
-            "-2",
-            "-3",
-            "0.5",
-            "1.5",
-            "-0.5",
-            "-1.5"
-        ] as Array<String>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     @available(anyAppleOS 26.0, *)
     internal func multiplyingByPositiveZeroReturnsPositiveOrNegativeZero(multiplicand: String) throws {

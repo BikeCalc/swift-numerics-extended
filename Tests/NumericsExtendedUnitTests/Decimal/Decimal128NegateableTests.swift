@@ -130,24 +130,12 @@ internal struct Decimal128NegateableTests {
 
     @Test(
         "Is signed",
-        arguments: [
-            ("1", true),
-            ("-1", true),
-            ("5", true),
-            ("-5", true),
-            ("0.5", true),
-            ("-0.5", true),
-            ("1.5", true),
-            ("-1.5", true)
-        ] as Array<(String, Bool)>
+        arguments: Self.negationArguments.map { $0.0 }
     )
     @available(anyAppleOS 26.0, *)
-    internal func isSigned(
-        value: String,
-        expected: Bool
-    ) throws {
+    internal func isSigned(value: String) throws {
         let value: Decimal128 = try #require(Decimal128(value))
-        #expect(value.isSigned == expected)
+        #expect(value.isSigned == true)
     }
 
     @Test(

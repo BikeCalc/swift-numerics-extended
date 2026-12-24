@@ -249,16 +249,7 @@ extension Decimal128SubtractableTests {
 extension Decimal128SubtractableTests {
     @Test(
         "Subtracting positive zero preserves minuend",
-        arguments: [
-            "3",
-            "5",
-            "-3",
-            "-5",
-            "1.5",
-            "3.5",
-            "-1.5",
-            "-3.5"
-        ] as Array<String>
+        arguments: Self.subtractionArguments.map { $0.0 }
     )
     @available(anyAppleOS 26.0, *)
     internal func subtractingPositiveZeroPreservesMinuend(minuend: String) throws {
@@ -290,16 +281,7 @@ extension Decimal128SubtractableTests {
 
     @Test(
         "Subtracting self returns positive zero",
-        arguments: [
-            "3",
-            "5",
-            "-3",
-            "-5",
-            "1.5",
-            "3.5",
-            "-1.5",
-            "-3.5"
-        ] as Array<String>
+        arguments: Self.subtractionArguments.map { $0.0 }
     )
     @available(anyAppleOS 26.0, *)
     internal func subtractingSelfReturnsPositiveZero(value: String) throws {

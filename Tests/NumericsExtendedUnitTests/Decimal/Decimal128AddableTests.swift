@@ -262,16 +262,7 @@ extension Decimal128AddableTests {
 
     @Test(
         "Adding positive zero preserves augend",
-        arguments: [
-            "2",
-            "3",
-            "-2",
-            "-3",
-            "0.5",
-            "1.5",
-            "-0.5",
-            "-1.5"
-        ] as Array<String>
+        arguments: Self.additionArguments.map { $0.0 }
     )
     @available(anyAppleOS 26.0, *)
     internal func addingPositiveZeroPreservesAugend(augend: String) throws {

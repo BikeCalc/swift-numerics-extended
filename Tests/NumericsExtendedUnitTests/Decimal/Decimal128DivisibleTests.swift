@@ -738,16 +738,7 @@ extension Decimal128DivisibleTests {
 extension Decimal128DivisibleTests {
     @Test(
         "Dividing by positive one preserves dividend",
-        arguments: [
-            "6",
-            "4",
-            "-6",
-            "-4",
-            "1.5",
-            "3.75",
-            "-1.5",
-            "-3.75"
-        ] as Array<String>
+        arguments: Self.halvingArguments.map { $0.0 }
     )
     @available(anyAppleOS 26.0, *)
     internal func dividingByPositiveOnePreservesDividend(dividend: String) throws {
