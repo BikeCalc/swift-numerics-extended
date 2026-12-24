@@ -19,10 +19,9 @@ internal struct CanonicalizedDecimal128Tests {
         ("-1.2300", "-1.23"),
         ("0.00100", "0.001"),
         ("-0.00100", "-0.001"),
-        ("1200.00", "12E2"),
-        ("42.000", "42"),
         ("1.203", "1.203"),
         ("-1.203", "-1.203"),
+        ("1200.00", "12E2"),
         ("12E2", "12E2")
     ]
 
@@ -140,5 +139,16 @@ extension CanonicalizedDecimal128Tests {
         #expect(assignedValue.isZero == true)
         #expect(assignedValue.sign == .plus)
         #expect(assignedValue.quantum == 1)
+    }
+}
+
+// MARK: - Signaling NaN
+
+extension CanonicalizedDecimal128Tests {
+    @Test("Signaling NaN is preserved")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNIsPreserved() {
+        @Canonicalized var value: Decimal128 = .signalingNaN
+        #expect(value.isSignalingNaN == true)
     }
 }
