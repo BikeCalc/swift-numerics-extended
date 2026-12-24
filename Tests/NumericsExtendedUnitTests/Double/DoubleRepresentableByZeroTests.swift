@@ -40,6 +40,16 @@ extension DoubleRepresentableByZeroTests {
     }
 }
 
+// MARK: - Negative Infinity
+
+extension DoubleRepresentableByZeroTests {
+    @Test("Negative infinity is not zero")
+    internal func negativeInfinityIsNotZero() {
+        let result: Bool = genericIsZero(Double.negativeInfinity)
+        #expect(result == false)
+    }
+}
+
 // MARK: - Negative Zero
 
 extension DoubleRepresentableByZeroTests {
@@ -48,6 +58,16 @@ extension DoubleRepresentableByZeroTests {
         let result: Bool = genericIsZero(Double.negativeZero)
         #expect(result == true)
         #expect(Double.negativeZero.sign == .minus)
+    }
+}
+
+// MARK: - Positive Infinity
+
+extension DoubleRepresentableByZeroTests {
+    @Test("Positive infinity is not zero")
+    internal func positiveInfinityIsNotZero() {
+        let result: Bool = genericIsZero(Double.infinity)
+        #expect(result == false)
     }
 }
 

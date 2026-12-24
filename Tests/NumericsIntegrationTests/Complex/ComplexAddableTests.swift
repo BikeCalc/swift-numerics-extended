@@ -8,6 +8,7 @@
 
 import Numerics
 import NumericsExtended
+import NumericsExtendedTestSupport
 import Testing
 
 @Suite("Complex Addable Tests")
@@ -20,6 +21,33 @@ internal struct ComplexAddableTests {
         (.init(0.5, 1.5), .init(1.5, 2.5), .init(2, 4)),
         (.init(-0.5, -1.5), .init(1.5, -2.5), .init(1, -4))
     ]
+
+    @Test(
+        "Addition succeeds",
+        arguments: Self.additionArguments
+    )
+    internal func additionSucceeds(
+        augend: Complex<Double>,
+        addend: Complex<Double>,
+        sum: Complex<Double>
+    ) {
+        let result: Complex<Double> = augend + addend
+        #expect(result == sum)
+    }
+
+    @Test(
+        "Addition equal succeeds",
+        arguments: Self.additionArguments
+    )
+    internal func additionEqualSucceeds(
+        augend: Complex<Double>,
+        addend: Complex<Double>,
+        sum: Complex<Double>
+    ) {
+        var result: Complex<Double> = augend
+        genericAdditionEqual(&result, addend)
+        #expect(result == sum)
+    }
 
     @Test(
         "Adding succeeds",
@@ -46,5 +74,18 @@ internal struct ComplexAddableTests {
         var result: Complex<Double> = augend
         try result.add(addend)
         #expect(result == sum)
+    }
+
+    @Test(
+        "Addition is commutative",
+        arguments: Self.additionArguments
+    )
+    internal func additionIsCommutative(
+        augend: Complex<Double>,
+        addend: Complex<Double>,
+        sum _: Complex<Double>
+    ) {
+        let result: Complex<Double> = augend + addend
+        #expect(result == addend + augend)
     }
 }
