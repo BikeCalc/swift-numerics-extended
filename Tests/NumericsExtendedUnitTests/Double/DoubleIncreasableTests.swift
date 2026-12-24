@@ -14,18 +14,20 @@ import Testing
 internal struct DoubleIncreasableTests {
     internal init() {}
 
+    private static let increaseArguments: Array<(Double, Double, Double)> = [
+        (10.0, 2.0, 10.2),
+        (20.0, 3.0, 20.6),
+        (-10.0, 2.0, -10.2),
+        (-20.0, 3.0, -20.6),
+        (0.5, 2.0, 0.51),
+        (1.5, 3.0, 1.545),
+        (-0.5, 2.0, -0.51),
+        (-1.5, 3.0, -1.545)
+    ]
+
     @Test(
         "Increasing by succeeds",
-        arguments: [
-            (10.0, 2.0, 10.2),
-            (20.0, 3.0, 20.6),
-            (-10.0, 2.0, -10.2),
-            (-20.0, 3.0, -20.6),
-            (0.5, 2.0, 0.51),
-            (1.5, 3.0, 1.545),
-            (-0.5, 2.0, -0.51),
-            (-1.5, 3.0, -1.545)
-        ] as Array<(Double, Double, Double)>
+        arguments: Self.increaseArguments
     )
     internal func increasingBySucceeds(
         value: Double,
@@ -33,6 +35,20 @@ internal struct DoubleIncreasableTests {
         expected: Double
     ) {
         let result: Double = value.increasing(by: percentage)
+        #expect(result == expected)
+    }
+
+    @Test(
+        "Increase by succeeds",
+        arguments: Self.increaseArguments
+    )
+    internal func increaseBySucceeds(
+        value: Double,
+        percentage: Double,
+        expected: Double
+    ) {
+        var result: Double = value
+        result.increase(by: percentage)
         #expect(result == expected)
     }
 }

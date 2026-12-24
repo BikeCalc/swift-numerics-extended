@@ -14,18 +14,20 @@ import Testing
 internal struct DoubleDecreasableTests {
     internal init() {}
 
+    private static let decreaseArguments: Array<(Double, Double, Double)> = [
+        (10.0, 2.0, 9.8),
+        (20.0, 3.0, 19.4),
+        (-10.0, 2.0, -9.8),
+        (-20.0, 3.0, -19.4),
+        (0.5, 2.0, 0.49),
+        (1.5, 3.0, 1.455),
+        (-0.5, 2.0, -0.49),
+        (-1.5, 3.0, -1.455)
+    ]
+
     @Test(
         "Decreasing by succeeds",
-        arguments: [
-            (10.0, 2.0, 9.8),
-            (20.0, 3.0, 19.4),
-            (-10.0, 2.0, -9.8),
-            (-20.0, 3.0, -19.4),
-            (0.5, 2.0, 0.49),
-            (1.5, 3.0, 1.455),
-            (-0.5, 2.0, -0.49),
-            (-1.5, 3.0, -1.455)
-        ] as Array<(Double, Double, Double)>
+        arguments: Self.decreaseArguments
     )
     internal func decreasingBySucceeds(
         value: Double,
@@ -33,6 +35,20 @@ internal struct DoubleDecreasableTests {
         expected: Double
     ) {
         let result: Double = value.decreasing(by: percentage)
+        #expect(result == expected)
+    }
+
+    @Test(
+        "Decrease by succeeds",
+        arguments: Self.decreaseArguments
+    )
+    internal func decreaseBySucceeds(
+        value: Double,
+        percentage: Double,
+        expected: Double
+    ) {
+        var result: Double = value
+        result.decrease(by: percentage)
         #expect(result == expected)
     }
 }
