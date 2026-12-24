@@ -8,6 +8,16 @@
 
 import NumericsExtended
 
+// MARK: - Addable
+
+package func genericAdditionEqual<Value>(
+    _ lhs: inout Value,
+    _ rhs: Value.Addend
+)
+where Value: Addable, Value.Sum == Value {
+    lhs += rhs
+}
+
 // MARK: - ApproximatelyEquatable
 
 package func genericApproximatelyEqual<Value>(
@@ -34,6 +44,24 @@ where Value: Comparable {
     return lhs.isLess(than: rhs)
 }
 
+// MARK: - Divisible
+
+package func genericDivisionEqual<Value>(
+    _ lhs: inout Value,
+    _ rhs: Value.Divisor
+)
+where Value: Divisible, Value.Quotient == Value {
+    lhs /= rhs
+}
+
+package func genericRemainderEqual<Value>(
+    _ lhs: inout Value,
+    _ rhs: Value.RemainderDivisor
+)
+where Value: Divisible, Value.Remainder == Value {
+    lhs %= rhs
+}
+
 // MARK: - Equatable
 
 package func genericIsEqual<Value>(
@@ -56,9 +84,41 @@ where Value: Invertible {
     return value.isInvertible
 }
 
+// MARK: - Multipliable
+
+package func genericMultiplicationEqual<Value>(
+    _ lhs: inout Value,
+    _ rhs: Value.Multiplier
+)
+where Value: Multipliable, Value.Product == Value {
+    lhs *= rhs
+}
+
+// MARK: - Negateable
+
+package func genericNegate<Value>(_ value: inout Value)
+where Value: Negateable {
+    value.negate()
+}
+
 // MARK: - RepresentableByZero
 
 package func genericZero<Value>() -> Value
 where Value: RepresentableByZero {
     return .zero
+}
+
+package func genericIsZero<Value>(_ value: Value) -> Bool
+where Value: Equatable, Value: RepresentableByZero {
+    return value.isZero
+}
+
+// MARK: - Subtractable
+
+package func genericSubtractionEqual<Value>(
+    _ lhs: inout Value,
+    _ rhs: Value.Subtrahend
+)
+where Value: Subtractable, Value.Difference == Value {
+    lhs -= rhs
 }

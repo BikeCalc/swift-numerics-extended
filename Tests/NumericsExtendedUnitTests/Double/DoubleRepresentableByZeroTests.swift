@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -24,7 +25,8 @@ internal struct DoubleRepresentableByZeroTests {
         ] as Array<Double>
     )
     internal func nonzeroValuesAreNotZero(value: Double) {
-        #expect(value.isZero == false)
+        let result: Bool = genericIsZero(value)
+        #expect(result == false)
     }
 }
 
@@ -33,7 +35,8 @@ internal struct DoubleRepresentableByZeroTests {
 extension DoubleRepresentableByZeroTests {
     @Test("NaN is not zero")
     internal func nanIsNotZero() {
-        #expect(Double.nan.isZero == false)
+        let result: Bool = genericIsZero(Double.nan)
+        #expect(result == false)
     }
 }
 
@@ -42,7 +45,8 @@ extension DoubleRepresentableByZeroTests {
 extension DoubleRepresentableByZeroTests {
     @Test("Negative zero is zero")
     internal func negativeZeroIsZero() {
-        #expect(Double.negativeZero.isZero == true)
+        let result: Bool = genericIsZero(Double.negativeZero)
+        #expect(result == true)
         #expect(Double.negativeZero.sign == .minus)
     }
 }
@@ -52,7 +56,8 @@ extension DoubleRepresentableByZeroTests {
 extension DoubleRepresentableByZeroTests {
     @Test("Positive zero is zero")
     internal func positiveZeroIsZero() {
-        #expect(Double.zero.isZero == true)
+        let result: Bool = genericIsZero(Double.zero)
+        #expect(result == true)
         #expect(Double.zero.sign == .plus)
     }
 }
@@ -62,6 +67,7 @@ extension DoubleRepresentableByZeroTests {
 extension DoubleRepresentableByZeroTests {
     @Test("Signaling NaN is not zero")
     internal func signalingNaNIsNotZero() {
-        #expect(Double.signalingNaN.isZero == false)
+        let result: Bool = genericIsZero(Double.signalingNaN)
+        #expect(result == false)
     }
 }

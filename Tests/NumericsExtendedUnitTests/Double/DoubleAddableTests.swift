@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -48,7 +49,7 @@ internal struct DoubleAddableTests {
         sum: Double
     ) {
         var result: Double = augend
-        result += addend
+        genericAdditionEqual(&result, addend)
         #expect(result == sum)
     }
 
