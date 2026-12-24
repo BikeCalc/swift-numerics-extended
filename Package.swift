@@ -133,16 +133,25 @@ let package: Package = .init(
                 "StandardNumericProtocols"
             ]
         ),
+        .target(
+            name: "NumericsExtendedTestSupport",
+            dependencies: [
+                "NumericsExtended"
+            ],
+            path: "Tests/NumericsExtendedTestSupport"
+        ),
         .testTarget(
             name: "NumericsExtendedUnitTests",
             dependencies: [
-                "NumericsExtended"
+                "NumericsExtended",
+                "NumericsExtendedTestSupport"
             ]
         ),
         .testTarget(
             name: "NumericsIntegrationTests",
             dependencies: [
                 "NumericsExtended",
+                "NumericsExtendedTestSupport",
                 .product(
                     name: "Numerics",
                     package: "swift-numerics"

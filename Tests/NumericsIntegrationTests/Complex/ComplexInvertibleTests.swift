@@ -8,6 +8,7 @@
 
 import Numerics
 import NumericsExtended
+import NumericsExtendedTestSupport
 import Testing
 
 @Suite("Complex Invertible Tests")
@@ -25,7 +26,7 @@ internal struct ComplexInvertibleTests {
         value: Complex<Double>,
         expected: Complex<Double>
     ) {
-        #expect(Self.genericReciprocal(value) == expected)
+        #expect(genericReciprocal(value) == expected)
     }
 
     @Test(
@@ -41,16 +42,6 @@ internal struct ComplexInvertibleTests {
         value: Complex<Double>,
         expected: Bool
     ) {
-        #expect(Self.genericIsInvertible(value) == expected)
-    }
-
-    private static func genericReciprocal<Value>(_ value: Value) -> Value.Reciprocal?
-    where Value: Invertible {
-        return value.reciprocal
-    }
-
-    private static func genericIsInvertible<Value>(_ value: Value) -> Bool
-    where Value: Invertible {
-        return value.isInvertible
+        #expect(genericIsInvertible(value) == expected)
     }
 }

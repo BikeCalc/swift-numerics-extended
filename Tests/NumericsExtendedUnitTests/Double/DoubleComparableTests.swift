@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -64,7 +65,7 @@ internal struct DoubleComparableTests {
     ) {
         let lessThanResult: Bool = lhs < rhs
         #expect(lessThanResult == isLessExpected)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == isLessExpected)
     }
 
@@ -196,7 +197,7 @@ extension DoubleComparableTests {
         #expect(lessThanOrEqualResult == false)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == false)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == false)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == false)
@@ -234,7 +235,7 @@ extension DoubleComparableTests {
         #expect(greaterThanResult == isGreaterExpected)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == isGreaterThanOrEqualExpected)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == isLessExpected)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == isLessThanOrEqualExpected)
@@ -272,7 +273,7 @@ extension DoubleComparableTests {
         #expect(greaterThanResult == isGreaterExpected)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == isGreaterThanOrEqualExpected)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == isLessExpected)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == isLessThanOrEqualExpected)
@@ -310,7 +311,7 @@ extension DoubleComparableTests {
         #expect(greaterThanResult == isGreaterExpected)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == isGreaterThanOrEqualExpected)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == isLessExpected)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == isLessThanOrEqualExpected)
@@ -348,7 +349,7 @@ extension DoubleComparableTests {
         #expect(greaterThanResult == isGreaterExpected)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == isGreaterThanOrEqualExpected)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == isLessExpected)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == isLessThanOrEqualExpected)
@@ -392,7 +393,7 @@ extension DoubleComparableTests {
         #expect(lessThanOrEqualResult == false)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == false)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == false)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == false)
@@ -400,15 +401,5 @@ extension DoubleComparableTests {
         #expect(isGreaterResult == false)
         let isGreaterThanOrEqualResult: Bool = lhs.isGreaterThanOrEqual(to: rhs)
         #expect(isGreaterThanOrEqualResult == false)
-    }
-}
-
-extension DoubleComparableTests {
-    private static func genericIsLess<Value>(
-        _ lhs: Value,
-        _ rhs: Value
-    ) -> Bool
-    where Value: Comparable {
-        return lhs.isLess(than: rhs)
     }
 }

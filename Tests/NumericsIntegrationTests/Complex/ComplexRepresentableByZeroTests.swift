@@ -8,6 +8,7 @@
 
 import Numerics
 import NumericsExtended
+import NumericsExtendedTestSupport
 import Testing
 
 @Suite("Complex RepresentableByZero Tests")
@@ -16,12 +17,7 @@ internal struct ComplexRepresentableByZeroTests {
 
     @Test("Zero is available through the protocol")
     internal func zero() {
-        let result: Complex<Double> = Self.genericZero()
+        let result: Complex<Double> = genericZero()
         #expect(result == Complex<Double>(0, 0))
-    }
-
-    private static func genericZero<Value>() -> Value
-    where Value: RepresentableByZero {
-        return .zero
     }
 }
