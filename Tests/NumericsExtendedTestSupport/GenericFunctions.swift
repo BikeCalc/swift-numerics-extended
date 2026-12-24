@@ -124,6 +124,33 @@ where Value: Negateable {
     value.negate()
 }
 
+// MARK: - Quantizable
+
+package func genericQuantized<Value>(
+    _ value: Value,
+    by other: Value
+) -> Value
+where Value: Quantizable {
+    return value.quantized(by: other)
+}
+
+package func genericQuantize<Value>(
+    _ value: inout Value,
+    by other: Value
+)
+where Value: Quantizable {
+    value.quantize(by: other)
+}
+
+package func genericQuantize<Value>(
+    _ value: inout Value,
+    by other: Value,
+    rounding rule: FloatingPointRoundingRule
+)
+where Value: Quantizable {
+    value.quantize(by: other, rounding: rule)
+}
+
 // MARK: - RepresentableByZero
 
 package func genericZero<Value>() -> Value
