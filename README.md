@@ -19,7 +19,7 @@ releases.
 
 - Swift 6.4+
 
-Numerics Extended is written in Swift and avoids platform-specific APIs where possible. 
+Numerics Extended is written in Swift and avoids platform-specific APIs where possible.
 Decimal128 functionality requires Apple OS 26 or later.
 
 ## Installation
