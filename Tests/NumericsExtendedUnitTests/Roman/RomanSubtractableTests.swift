@@ -99,10 +99,7 @@ extension RomanSubtractableTests {
 extension RomanSubtractableTests {
     @Test(
         "Subtracting positive zero preserves minuend",
-        arguments: [
-            3,
-            5
-        ] as Array<Roman>
+        arguments: Self.subtractionArguments.map { $0.0 }
     )
     internal func subtractingPositiveZeroPreservesMinuend(minuend: Roman) {
         let result: Roman = minuend - Roman.zero
@@ -111,10 +108,7 @@ extension RomanSubtractableTests {
 
     @Test(
         "Subtracting self returns positive zero",
-        arguments: [
-            3,
-            5
-        ] as Array<Roman>
+        arguments: Self.subtractionArguments.map { $0.0 }
     )
     internal func subtractingSelfReturnsPositiveZero(value: Roman) {
         let result: Roman = value - value

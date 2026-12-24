@@ -163,12 +163,7 @@ extension IntMultipliableTests {
 
     @Test(
         "Is multiple of negative one returns true",
-        arguments: [
-            2,
-            3,
-            -2,
-            -3
-        ] as Array<Int>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func isMultipleOfNegativeOneReturnsTrue(multiplicand: Int) {
         let result: Bool = multiplicand.isMultiple(of: -1)
@@ -187,12 +182,7 @@ extension IntMultipliableTests {
 
     @Test(
         "Is multiple of negative zero returns false",
-        arguments: [
-            2,
-            3,
-            -2,
-            -3
-        ] as Array<Int>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func isMultipleOfNegativeZeroReturnsFalse(multiplicand: Int) {
         let result: Bool = multiplicand.isMultiple(of: Int.negativeZero)
@@ -201,12 +191,7 @@ extension IntMultipliableTests {
 
     @Test(
         "Multiplying by negative zero returns negative zero",
-        arguments: [
-            2,
-            3,
-            -2,
-            -3
-        ] as Array<Int>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func multiplyingByNegativeZeroReturnsNegativeZero(multiplicand: Int) {
         let result: Int = multiplicand * Int.negativeZero
@@ -219,12 +204,7 @@ extension IntMultipliableTests {
 extension IntMultipliableTests {
     @Test(
         "Multiplying by positive one preserves multiplicand",
-        arguments: [
-            2,
-            3,
-            -2,
-            -3
-        ] as Array<Int>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func multiplyingByPositiveOnePreservesMultiplicand(multiplicand: Int) {
         let result: Int = multiplicand * 1
@@ -233,12 +213,7 @@ extension IntMultipliableTests {
 
     @Test(
         "Is multiple of positive one returns true",
-        arguments: [
-            2,
-            3,
-            -2,
-            -3
-        ] as Array<Int>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func isMultipleOfPositiveOneReturnsTrue(multiplicand: Int) {
         let result: Bool = multiplicand.isMultiple(of: 1)
@@ -257,12 +232,7 @@ extension IntMultipliableTests {
 
     @Test(
         "Is multiple of positive zero returns false",
-        arguments: [
-            2,
-            3,
-            -2,
-            -3
-        ] as Array<Int>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func isMultipleOfPositiveZeroReturnsFalse(multiplicand: Int) {
         let result: Bool = multiplicand.isMultiple(of: Int.zero)
@@ -271,12 +241,7 @@ extension IntMultipliableTests {
 
     @Test(
         "Multiplying by positive zero returns positive zero",
-        arguments: [
-            2,
-            3,
-            -2,
-            -3
-        ] as Array<Int>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func multiplyingByPositiveZeroReturnsPositiveZero(multiplicand: Int) {
         let result: Int = multiplicand * Int.zero

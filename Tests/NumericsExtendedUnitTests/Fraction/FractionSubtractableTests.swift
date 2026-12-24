@@ -207,12 +207,7 @@ extension FractionSubtractableTests {
 extension FractionSubtractableTests {
     @Test(
         "Subtracting positive zero preserves minuend",
-        arguments: [
-            .init(2, 3),
-            .init(3, 4),
-            .init(-2, 3),
-            .init(-3, 4)
-        ] as Array<Fraction<Int>>
+        arguments: Self.subtractionArguments.map { $0.0 }
     )
     internal func subtractingPositiveZeroPreservesMinuend(minuend: Fraction<Int>) {
         let result: Fraction<Int> = minuend - .zero
@@ -238,12 +233,7 @@ extension FractionSubtractableTests {
 
     @Test(
         "Subtracting self returns positive zero",
-        arguments: [
-            .init(2, 3),
-            .init(3, 4),
-            .init(-2, 3),
-            .init(-3, 4)
-        ] as Array<Fraction<Int>>
+        arguments: Self.subtractionArguments.map { $0.0 }
     )
     internal func subtractingSelfReturnsPositiveZero(value: Fraction<Int>) {
         let result: Fraction<Int> = value - value

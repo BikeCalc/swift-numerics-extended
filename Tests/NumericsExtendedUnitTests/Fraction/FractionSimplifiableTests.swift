@@ -27,22 +27,10 @@ internal struct FractionSimplifiableTests {
 
     @Test(
         "Is simplifiable",
-        arguments: [
-            (.init(2, 4), true),
-            (.init(-2, 4), true),
-            (.init(2, -4), true),
-            (.init(-2, -4), true),
-            (.init(1, 2), true),
-            (.init(-1, 2), true),
-            (.init(1, -2), true),
-            (.init(-1, -2), true)
-        ] as Array<(Fraction<Int>, Bool)>
+        arguments: Self.simplificationArguments.map { $0.0 }
     )
-    internal func isSimplifiable(
-        value: Fraction<Int>,
-        expected: Bool
-    ) {
-        #expect(value.isSimplifiable == expected)
+    internal func isSimplifiable(value: Fraction<Int>) {
+        #expect(value.isSimplifiable == true)
     }
 
     @Test(

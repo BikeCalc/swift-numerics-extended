@@ -140,10 +140,7 @@ extension UInt4MultipliableTests {
 extension UInt4MultipliableTests {
     @Test(
         "Multiplying by positive one preserves multiplicand",
-        arguments: [
-            2,
-            3
-        ] as Array<UInt4>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func multiplyingByPositiveOnePreservesMultiplicand(multiplicand: UInt4) {
         let result: UInt4 = multiplicand * 1
@@ -152,10 +149,7 @@ extension UInt4MultipliableTests {
 
     @Test(
         "Is multiple of positive one returns true",
-        arguments: [
-            2,
-            3
-        ] as Array<UInt4>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func isMultipleOfPositiveOneReturnsTrue(multiplicand: UInt4) {
         let result: Bool = multiplicand.isMultiple(of: 1)
@@ -174,10 +168,7 @@ extension UInt4MultipliableTests {
 
     @Test(
         "Is multiple of positive zero returns false",
-        arguments: [
-            2,
-            3
-        ] as Array<UInt4>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func isMultipleOfPositiveZeroReturnsFalse(multiplicand: UInt4) {
         let result: Bool = multiplicand.isMultiple(of: UInt4.zero)
@@ -186,10 +177,7 @@ extension UInt4MultipliableTests {
 
     @Test(
         "Multiplying by positive zero returns positive zero",
-        arguments: [
-            2,
-            3
-        ] as Array<UInt4>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func multiplyingByPositiveZeroReturnsPositiveZero(multiplicand: UInt4) {
         let result: UInt4 = multiplicand * UInt4.zero

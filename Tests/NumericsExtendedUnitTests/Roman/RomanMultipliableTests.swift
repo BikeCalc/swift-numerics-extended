@@ -140,10 +140,7 @@ extension RomanMultipliableTests {
 extension RomanMultipliableTests {
     @Test(
         "Multiplying by positive one preserves multiplicand",
-        arguments: [
-            2,
-            3
-        ] as Array<Roman>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func multiplyingByPositiveOnePreservesMultiplicand(multiplicand: Roman) {
         let result: Roman = multiplicand * 1
@@ -152,10 +149,7 @@ extension RomanMultipliableTests {
 
     @Test(
         "Is multiple of positive one returns true",
-        arguments: [
-            2,
-            3
-        ] as Array<Roman>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func isMultipleOfPositiveOneReturnsTrue(multiplicand: Roman) {
         let result: Bool = multiplicand.isMultiple(of: 1)
@@ -174,10 +168,7 @@ extension RomanMultipliableTests {
 
     @Test(
         "Is multiple of positive zero returns false",
-        arguments: [
-            2,
-            3
-        ] as Array<Roman>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func isMultipleOfPositiveZeroReturnsFalse(multiplicand: Roman) {
         let result: Bool = multiplicand.isMultiple(of: Roman.zero)
@@ -186,10 +177,7 @@ extension RomanMultipliableTests {
 
     @Test(
         "Multiplying by positive zero returns positive zero",
-        arguments: [
-            2,
-            3
-        ] as Array<Roman>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func multiplyingByPositiveZeroReturnsPositiveZero(multiplicand: Roman) {
         let result: Roman = multiplicand * Roman.zero

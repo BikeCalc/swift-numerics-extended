@@ -221,10 +221,7 @@ extension RomanDivisibleTests {
 extension RomanDivisibleTests {
     @Test(
         "Dividing by positive one preserves dividend",
-        arguments: [
-            6,
-            4
-        ] as Array<Roman>
+        arguments: Self.halvingArguments.map { $0.0 }
     )
     internal func dividingByPositiveOnePreservesDividend(dividend: Roman) {
         let result: Roman = dividend / 1
@@ -233,10 +230,7 @@ extension RomanDivisibleTests {
 
     @Test(
         "Remainder by positive one returns positive zero",
-        arguments: [
-            6,
-            4
-        ] as Array<Roman>
+        arguments: Self.halvingArguments.map { $0.0 }
     )
     internal func remainderByPositiveOneReturnsPositiveZero(dividend: Roman) {
         let result: Roman = dividend % 1
@@ -249,10 +243,7 @@ extension RomanDivisibleTests {
 extension RomanDivisibleTests {
     @Test(
         "Dividing positive zero by nonzero value returns positive zero",
-        arguments: [
-            2,
-            3
-        ] as Array<Roman.Divisor>
+        arguments: Self.divisionArguments.map { $0.1 }
     )
     internal func dividingPositiveZeroByNonzeroValueReturnsPositiveZero(divisor: Roman.Divisor) {
         let result: Roman = Roman.zero / divisor
@@ -261,10 +252,7 @@ extension RomanDivisibleTests {
 
     @Test(
         "Remainder by self returns positive zero",
-        arguments: [
-            6,
-            4
-        ] as Array<Roman>
+        arguments: Self.halvingArguments.map { $0.0 }
     )
     internal func remainderBySelfReturnsPositiveZero(value: Roman) {
         let result: Roman = value % value

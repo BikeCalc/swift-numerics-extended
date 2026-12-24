@@ -100,18 +100,10 @@ internal struct IntNegateableTests {
 
     @Test(
         "Is signed",
-        arguments: [
-            (1, true),
-            (-1, true),
-            (5, true),
-            (-5, true)
-        ] as Array<(Int, Bool)>
+        arguments: Self.negationArguments.map { $0.0 }
     )
-    internal func isSigned(
-        value: Int,
-        expected: Bool
-    ) {
-        #expect(value.isSigned == expected)
+    internal func isSigned(value: Int) {
+        #expect(value.isSigned == true)
     }
 
     @Test(
