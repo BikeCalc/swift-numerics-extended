@@ -54,3 +54,36 @@ internal struct DoubleInvertibleTests {
         return value.isInvertible
     }
 }
+
+// MARK: - NaN
+
+extension DoubleInvertibleTests {
+    @Test("Reciprocal of NaN returns NaN")
+    internal func reciprocalOfNaNReturnsNaN() {
+        let result: Double? = Self.genericReciprocal(Double.nan)
+        #expect(result?.isNaN == true)
+    }
+
+    @Test("NaN is invertible")
+    internal func nanIsInvertible() {
+        let result: Bool = Self.genericIsInvertible(Double.nan)
+        #expect(result == true)
+    }
+}
+
+// MARK: - Signaling NaN
+
+extension DoubleInvertibleTests {
+    @Test("Reciprocal of signaling NaN returns NaN")
+    internal func reciprocalOfSignalingNaNReturnsNaN() {
+        let result: Double? = Self.genericReciprocal(Double.signalingNaN)
+        #expect(result?.isNaN == true)
+        #expect(result?.isSignalingNaN == false)
+    }
+
+    @Test("Signaling NaN is invertible")
+    internal func signalingNaNIsInvertible() {
+        let result: Bool = Self.genericIsInvertible(Double.signalingNaN)
+        #expect(result == true)
+    }
+}

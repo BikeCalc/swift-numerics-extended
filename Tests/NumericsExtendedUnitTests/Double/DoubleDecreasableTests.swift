@@ -73,6 +73,34 @@ extension DoubleDecreasableTests {
     }
 }
 
+// MARK: - NaN
+
+extension DoubleDecreasableTests {
+    @Test(
+        "Decreasing by NaN returns NaN",
+        arguments: [
+            10.0,
+            -10.0
+        ] as Array<Double>
+    )
+    internal func decreasingByNaNReturnsNaN(value: Double) {
+        let result: Double = value.decreasing(by: Double.nan)
+        #expect(result.isNaN == true)
+    }
+
+    @Test(
+        "Decreasing NaN returns NaN",
+        arguments: [
+            2.0,
+            -2.0
+        ] as Array<Double>
+    )
+    internal func decreasingNaNReturnsNaN(percentage: Double) {
+        let result: Double = Double.nan.decreasing(by: percentage)
+        #expect(result.isNaN == true)
+    }
+}
+
 // MARK: - Negative Zero
 
 extension DoubleDecreasableTests {
@@ -147,5 +175,35 @@ extension DoubleDecreasableTests {
         let result: Double = Double.zero.decreasing(by: percentage)
         #expect(result == Double.zero)
         #expect(result.sign == .plus)
+    }
+}
+
+// MARK: - Signaling NaN
+
+extension DoubleDecreasableTests {
+    @Test(
+        "Decreasing by signaling NaN returns NaN",
+        arguments: [
+            10.0,
+            -10.0
+        ] as Array<Double>
+    )
+    internal func decreasingBySignalingNaNReturnsNaN(value: Double) {
+        let result: Double = value.decreasing(by: Double.signalingNaN)
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Decreasing signaling NaN returns NaN",
+        arguments: [
+            2.0,
+            -2.0
+        ] as Array<Double>
+    )
+    internal func decreasingSignalingNaNReturnsNaN(percentage: Double) {
+        let result: Double = Double.signalingNaN.decreasing(by: percentage)
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
     }
 }

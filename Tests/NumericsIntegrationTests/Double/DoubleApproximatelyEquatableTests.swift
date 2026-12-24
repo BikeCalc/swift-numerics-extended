@@ -52,3 +52,57 @@ internal struct DoubleApproximatelyEquatableTests {
         )
     }
 }
+
+// MARK: - NaN
+
+extension DoubleApproximatelyEquatableTests {
+    @Test(
+        "NaN is not approximately equal to any value",
+        arguments: [
+            (.nan, 1, 0, 0),
+            (1, .nan, 0, 0),
+            (.nan, .nan, 0, 0)
+        ] as Array<(Double, Double, Double, Double)>
+    )
+    internal func nanIsNotApproximatelyEqualToAnyValue(
+        lhs: Double,
+        rhs: Double,
+        absoluteTolerance: Double,
+        relativeTolerance: Double
+    ) {
+        let result: Bool = Self.genericApproximatelyEqual(
+            lhs,
+            rhs,
+            absoluteTolerance: absoluteTolerance,
+            relativeTolerance: relativeTolerance
+        )
+        #expect(result == false)
+    }
+}
+
+// MARK: - Signaling NaN
+
+extension DoubleApproximatelyEquatableTests {
+    @Test(
+        "Signaling NaN is not approximately equal to any value",
+        arguments: [
+            (.signalingNaN, 1, 0, 0),
+            (1, .signalingNaN, 0, 0),
+            (.signalingNaN, .signalingNaN, 0, 0)
+        ] as Array<(Double, Double, Double, Double)>
+    )
+    internal func signalingNaNIsNotApproximatelyEqualToAnyValue(
+        lhs: Double,
+        rhs: Double,
+        absoluteTolerance: Double,
+        relativeTolerance: Double
+    ) {
+        let result: Bool = Self.genericApproximatelyEqual(
+            lhs,
+            rhs,
+            absoluteTolerance: absoluteTolerance,
+            relativeTolerance: relativeTolerance
+        )
+        #expect(result == false)
+    }
+}
