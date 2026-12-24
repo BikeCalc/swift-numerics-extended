@@ -14,18 +14,20 @@ import Testing
 internal struct Decimal128IncreasableTests {
     internal init() {}
 
+    private static let increaseArguments: Array<(String, String, String)> = [
+        ("10", "2", "10.2"),
+        ("20", "3", "20.6"),
+        ("-10", "2", "-10.2"),
+        ("-20", "3", "-20.6"),
+        ("0.5", "2", "0.51"),
+        ("1.5", "3", "1.545"),
+        ("-0.5", "2", "-0.51"),
+        ("-1.5", "3", "-1.545")
+    ]
+
     @Test(
         "Increasing by succeeds",
-        arguments: [
-            ("10", "2", "10.2"),
-            ("20", "3", "20.6"),
-            ("-10", "2", "-10.2"),
-            ("-20", "3", "-20.6"),
-            ("0.5", "2", "0.51"),
-            ("1.5", "3", "1.545"),
-            ("-0.5", "2", "-0.51"),
-            ("-1.5", "3", "-1.545")
-        ] as Array<(String, String, String)>
+        arguments: Self.increaseArguments
     )
     @available(anyAppleOS 26.0, *)
     internal func increasingBySucceeds(
@@ -37,6 +39,24 @@ internal struct Decimal128IncreasableTests {
         let percentage: Decimal128 = try #require(Decimal128(percentage))
         let expected: Decimal128 = try #require(Decimal128(expected))
         let result: Decimal128 = value.increasing(by: percentage)
+        #expect(result == expected)
+    }
+
+    @Test(
+        "Increase by succeeds",
+        arguments: Self.increaseArguments
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func increaseBySucceeds(
+        value: String,
+        percentage: String,
+        expected: String
+    ) throws {
+        let value: Decimal128 = try #require(Decimal128(value))
+        let percentage: Decimal128 = try #require(Decimal128(percentage))
+        let expected: Decimal128 = try #require(Decimal128(expected))
+        var result: Decimal128 = value
+        result.increase(by: percentage)
         #expect(result == expected)
     }
 }
