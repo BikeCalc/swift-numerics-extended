@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -80,7 +81,7 @@ internal struct Decimal128NegateableTests {
         let value: Decimal128 = try #require(Decimal128(value))
         let negation: Decimal128 = try #require(Decimal128(negation))
         var result: Decimal128 = value
-        result.negate()
+        genericNegate(&result)
         #expect(result == negation)
     }
 
@@ -214,7 +215,7 @@ extension Decimal128NegateableTests {
         let operatorResult: Decimal128 = -Decimal128.nan
         let methodResult: Decimal128 = Decimal128.nan.negating()
         var mutatingResult: Decimal128 = Decimal128.nan
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult.isNaN == true)
         #expect(methodResult.isNaN == true)
         #expect(mutatingResult.isNaN == true)
@@ -255,7 +256,7 @@ extension Decimal128NegateableTests {
         let operatorResult: Decimal128 = -Decimal128.negativeInfinity
         let methodResult: Decimal128 = Decimal128.negativeInfinity.negating()
         var mutatingResult: Decimal128 = Decimal128.negativeInfinity
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult == .infinity)
         #expect(methodResult == .infinity)
         #expect(mutatingResult == .infinity)
@@ -296,7 +297,7 @@ extension Decimal128NegateableTests {
         let operatorResult: Decimal128 = -Decimal128.negativeZero
         let methodResult: Decimal128 = Decimal128.negativeZero.negating()
         var mutatingResult: Decimal128 = Decimal128.negativeZero
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult == .zero)
         #expect(operatorResult.sign == .plus)
         #expect(methodResult == .zero)
@@ -340,7 +341,7 @@ extension Decimal128NegateableTests {
         let operatorResult: Decimal128 = -Decimal128.infinity
         let methodResult: Decimal128 = Decimal128.infinity.negating()
         var mutatingResult: Decimal128 = Decimal128.infinity
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult == .negativeInfinity)
         #expect(methodResult == .negativeInfinity)
         #expect(mutatingResult == .negativeInfinity)
@@ -393,7 +394,7 @@ extension Decimal128NegateableTests {
         let operatorResult: Decimal128 = -Decimal128.zero
         let methodResult: Decimal128 = Decimal128.zero.negating()
         var mutatingResult: Decimal128 = Decimal128.zero
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult == .zero)
         #expect(operatorResult.sign == .minus)
         #expect(methodResult == .zero)
@@ -440,7 +441,7 @@ extension Decimal128NegateableTests {
         let operatorResult: Decimal128 = -Decimal128.signalingNaN
         let methodResult: Decimal128 = Decimal128.signalingNaN.negating()
         var mutatingResult: Decimal128 = Decimal128.signalingNaN
-        mutatingResult.negate()
+        genericNegate(&mutatingResult)
         #expect(operatorResult.isSignalingNaN == true)
         #expect(methodResult.isSignalingNaN == true)
         #expect(mutatingResult.isSignalingNaN == true)

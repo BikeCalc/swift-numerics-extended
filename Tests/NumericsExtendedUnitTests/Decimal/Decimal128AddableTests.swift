@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -56,7 +57,7 @@ internal struct Decimal128AddableTests {
         let addend: Decimal128.Addend = try #require(Decimal128(addend))
         let sum: Decimal128 = try #require(Decimal128(sum))
         var result: Decimal128 = augend
-        result += addend
+        genericAdditionEqual(&result, addend)
         #expect(result == sum)
     }
 

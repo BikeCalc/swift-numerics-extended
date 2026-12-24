@@ -8,6 +8,7 @@
 
 import Numerics
 import NumericsExtended
+import NumericsExtendedTestSupport
 import Testing
 
 @Suite("Decimal128 ApproximatelyEquatable Tests")
@@ -31,27 +32,13 @@ internal struct Decimal128ApproximatelyEquatableTests {
         relativeTolerance: String,
         expected: Bool
     ) throws {
-        let result: Bool = Self.genericApproximatelyEqual(
+        let result: Bool = genericApproximatelyEqual(
             try #require(Decimal128(lhs)),
             try #require(Decimal128(rhs)),
             absoluteTolerance: try #require(Decimal128(absoluteTolerance)),
             relativeTolerance: try #require(Decimal128(relativeTolerance))
         )
         #expect(result == expected)
-    }
-
-    private static func genericApproximatelyEqual<Value>(
-        _ lhs: Value,
-        _ rhs: Value,
-        absoluteTolerance: Value.AbsoluteTolerance,
-        relativeTolerance: Value.RelativeTolerance
-    ) -> Bool
-    where Value: ApproximatelyEquatable {
-        return lhs.isApproximatelyEqual(
-            to: rhs,
-            absoluteTolerance: absoluteTolerance,
-            relativeTolerance: relativeTolerance
-        )
     }
 }
 
@@ -73,7 +60,7 @@ extension Decimal128ApproximatelyEquatableTests {
         absoluteTolerance: String,
         relativeTolerance: String
     ) throws {
-        let result: Bool = Self.genericApproximatelyEqual(
+        let result: Bool = genericApproximatelyEqual(
             try #require(Decimal128(lhs)),
             try #require(Decimal128(rhs)),
             absoluteTolerance: try #require(Decimal128(absoluteTolerance)),
@@ -101,7 +88,7 @@ extension Decimal128ApproximatelyEquatableTests {
         absoluteTolerance: String,
         relativeTolerance: String
     ) throws {
-        let result: Bool = Self.genericApproximatelyEqual(
+        let result: Bool = genericApproximatelyEqual(
             try #require(Decimal128(lhs)),
             try #require(Decimal128(rhs)),
             absoluteTolerance: try #require(Decimal128(absoluteTolerance)),

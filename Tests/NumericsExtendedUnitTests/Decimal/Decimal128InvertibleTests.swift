@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -34,7 +35,8 @@ internal struct Decimal128InvertibleTests {
     ) throws {
         let dividend: Decimal128 = try #require(Decimal128(dividend))
         let expected: Decimal128.Reciprocal = try #require(Decimal128(expected))
-        #expect(dividend.reciprocal == expected)
+        let result: Decimal128.Reciprocal? = genericReciprocal(dividend)
+        #expect(result == expected)
     }
 
     @Test(
@@ -70,7 +72,8 @@ extension Decimal128InvertibleTests {
     @available(anyAppleOS 26.0, *)
     internal func reciprocalOfGreatestFiniteMagnitudeReturnsNil(sign: FloatingPointSign) {
         let dividend: Decimal128 = sign == .plus ? .greatestFiniteMagnitude : -.greatestFiniteMagnitude
-        #expect(dividend.reciprocal == nil)
+        let result: Decimal128.Reciprocal? = genericReciprocal(dividend)
+        #expect(result == nil)
     }
 
     @Test(
@@ -100,7 +103,8 @@ extension Decimal128InvertibleTests {
     @available(anyAppleOS 26.0, *)
     internal func reciprocalOfLeastNonzeroMagnitudeReturnsNil(sign: FloatingPointSign) {
         let dividend: Decimal128 = sign == .plus ? .leastNonzeroMagnitude : -.leastNonzeroMagnitude
-        #expect(dividend.reciprocal == nil)
+        let result: Decimal128.Reciprocal? = genericReciprocal(dividend)
+        #expect(result == nil)
     }
 
     @Test(
@@ -123,7 +127,8 @@ extension Decimal128InvertibleTests {
     @Test("Reciprocal of NaN returns NaN")
     @available(anyAppleOS 26.0, *)
     internal func reciprocalOfNaNReturnsNaN() {
-        #expect(Decimal128.nan.reciprocal?.isNaN == true)
+        let result: Decimal128.Reciprocal? = genericReciprocal(Decimal128.nan)
+        #expect(result?.isNaN == true)
     }
 
     @Test("NaN is invertible")
@@ -139,7 +144,7 @@ extension Decimal128InvertibleTests {
     @Test("Reciprocal of negative infinity returns negative zero")
     @available(anyAppleOS 26.0, *)
     internal func reciprocalOfNegativeInfinityReturnsNegativeZero() {
-        let result: Decimal128.Reciprocal? = Decimal128.negativeInfinity.reciprocal
+        let result: Decimal128.Reciprocal? = genericReciprocal(Decimal128.negativeInfinity)
         #expect(result == Decimal128.zero)
         #expect(result?.sign == .minus)
     }
@@ -157,7 +162,8 @@ extension Decimal128InvertibleTests {
     @Test("Reciprocal of negative zero returns negative infinity")
     @available(anyAppleOS 26.0, *)
     internal func reciprocalOfNegativeZeroReturnsNegativeInfinity() {
-        #expect(Decimal128.negativeZero.reciprocal == Decimal128.negativeInfinity)
+        let result: Decimal128.Reciprocal? = genericReciprocal(Decimal128.negativeZero)
+        #expect(result == Decimal128.negativeInfinity)
     }
 
     @Test("Negative zero is invertible")
@@ -173,7 +179,7 @@ extension Decimal128InvertibleTests {
     @Test("Reciprocal of positive infinity returns positive zero")
     @available(anyAppleOS 26.0, *)
     internal func reciprocalOfPositiveInfinityReturnsPositiveZero() {
-        let result: Decimal128.Reciprocal? = Decimal128.infinity.reciprocal
+        let result: Decimal128.Reciprocal? = genericReciprocal(Decimal128.infinity)
         #expect(result == Decimal128.zero)
         #expect(result?.sign == .plus)
     }
@@ -191,7 +197,8 @@ extension Decimal128InvertibleTests {
     @Test("Reciprocal of positive zero returns positive infinity")
     @available(anyAppleOS 26.0, *)
     internal func reciprocalOfPositiveZeroReturnsPositiveInfinity() {
-        #expect(Decimal128.zero.reciprocal == Decimal128.infinity)
+        let result: Decimal128.Reciprocal? = genericReciprocal(Decimal128.zero)
+        #expect(result == Decimal128.infinity)
     }
 
     @Test("Positive zero is invertible")
@@ -207,8 +214,9 @@ extension Decimal128InvertibleTests {
     @Test("Reciprocal of signaling NaN returns NaN")
     @available(anyAppleOS 26.0, *)
     internal func reciprocalOfSignalingNaNReturnsNaN() {
-        #expect(Decimal128.signalingNaN.reciprocal?.isNaN == true)
-        #expect(Decimal128.signalingNaN.reciprocal?.isSignalingNaN == false)
+        let result: Decimal128.Reciprocal? = genericReciprocal(Decimal128.signalingNaN)
+        #expect(result?.isNaN == true)
+        #expect(result?.isSignalingNaN == false)
     }
 
     @Test("Signaling NaN is invertible")

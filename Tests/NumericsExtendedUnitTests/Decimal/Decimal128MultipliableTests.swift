@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -92,7 +93,7 @@ internal struct Decimal128MultipliableTests {
         let multiplier: Decimal128.Multiplier = try #require(Decimal128(multiplier))
         let product: Decimal128 = try #require(Decimal128(product))
         var result: Decimal128 = multiplicand
-        result *= multiplier
+        genericMultiplicationEqual(&result, multiplier)
         #expect(result == product)
     }
 

@@ -6,6 +6,7 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import NumericsExtendedTestSupport
 import Testing
 
 @testable import NumericsExtended
@@ -56,7 +57,7 @@ internal struct Decimal128SubtractableTests {
         let subtrahend: Decimal128.Subtrahend = try #require(Decimal128(subtrahend))
         let difference: Decimal128 = try #require(Decimal128(difference))
         var result: Decimal128 = minuend
-        result -= subtrahend
+        genericSubtractionEqual(&result, subtrahend)
         #expect(result == difference)
     }
 

@@ -65,7 +65,7 @@ internal struct Decimal128ComparableTests {
         let rhs: Decimal128 = try #require(Decimal128(rhs))
         let lessThanResult: Bool = lhs < rhs
         #expect(lessThanResult == isLessExpected)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == isLessExpected)
     }
 
@@ -213,7 +213,7 @@ extension Decimal128ComparableTests {
         #expect(lessThanOrEqualResult == false)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == false)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == false)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == false)
@@ -254,7 +254,7 @@ extension Decimal128ComparableTests {
         #expect(greaterThanResult == isGreaterExpected)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == isGreaterThanOrEqualExpected)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == isLessExpected)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == isLessThanOrEqualExpected)
@@ -295,7 +295,7 @@ extension Decimal128ComparableTests {
         #expect(greaterThanResult == isGreaterExpected)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == isGreaterThanOrEqualExpected)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == isLessExpected)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == isLessThanOrEqualExpected)
@@ -336,7 +336,7 @@ extension Decimal128ComparableTests {
         #expect(greaterThanResult == isGreaterExpected)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == isGreaterThanOrEqualExpected)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == isLessExpected)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == isLessThanOrEqualExpected)
@@ -377,7 +377,7 @@ extension Decimal128ComparableTests {
         #expect(greaterThanResult == isGreaterExpected)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == isGreaterThanOrEqualExpected)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == isLessExpected)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == isLessThanOrEqualExpected)
@@ -425,7 +425,7 @@ extension Decimal128ComparableTests {
         #expect(lessThanOrEqualResult == false)
         let greaterThanOrEqualResult: Bool = lhs >= rhs
         #expect(greaterThanOrEqualResult == false)
-        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        let isLessResult: Bool = genericIsLess(lhs, rhs)
         #expect(isLessResult == false)
         let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
         #expect(isLessThanOrEqualResult == false)
@@ -433,15 +433,5 @@ extension Decimal128ComparableTests {
         #expect(isGreaterResult == false)
         let isGreaterThanOrEqualResult: Bool = lhs.isGreaterThanOrEqual(to: rhs)
         #expect(isGreaterThanOrEqualResult == false)
-    }
-}
-
-extension Decimal128ComparableTests {
-    private static func genericIsLess<Value>(
-        _ lhs: Value,
-        _ rhs: Value
-    ) -> Bool
-    where Value: Comparable {
-        return lhs.isLess(than: rhs)
     }
 }
