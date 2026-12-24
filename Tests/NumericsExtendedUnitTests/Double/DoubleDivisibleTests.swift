@@ -640,16 +640,7 @@ extension DoubleDivisibleTests {
 extension DoubleDivisibleTests {
     @Test(
         "Dividing by positive one preserves dividend",
-        arguments: [
-            6.0,
-            4.0,
-            -6.0,
-            -4.0,
-            1.5,
-            3.75,
-            -1.5,
-            -3.75
-        ] as Array<Double>
+        arguments: Self.halvingArguments.map { $0.0 }
     )
     internal func dividingByPositiveOnePreservesDividend(dividend: Double) {
         let result: Double = dividend / 1.0

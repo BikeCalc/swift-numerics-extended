@@ -48,12 +48,7 @@ internal struct ComplexNegateableTests {
 
     @Test(
         "Is signed",
-        arguments: [
-            .init(1, 5),
-            .init(-1, -5),
-            .init(0.5, 1.5),
-            .init(-0.5, -1.5)
-        ] as Array<Complex<Double>>
+        arguments: Self.negationArguments.map { $0.0 }
     )
     internal func isSigned(value: Complex<Double>) {
         #expect(value.isSigned == true)

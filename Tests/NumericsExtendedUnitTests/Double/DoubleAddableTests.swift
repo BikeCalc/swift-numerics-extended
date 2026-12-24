@@ -227,16 +227,7 @@ extension DoubleAddableTests {
 
     @Test(
         "Adding positive zero preserves augend",
-        arguments: [
-            2.0,
-            3.0,
-            -2.0,
-            -3.0,
-            0.5,
-            1.5,
-            -0.5,
-            -1.5
-        ] as Array<Double>
+        arguments: Self.additionArguments.map { $0.0 }
     )
     internal func addingPositiveZeroPreservesAugend(augend: Double) {
         let result: Double = augend + Double.zero

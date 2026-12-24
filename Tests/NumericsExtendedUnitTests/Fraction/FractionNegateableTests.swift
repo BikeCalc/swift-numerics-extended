@@ -101,18 +101,10 @@ internal struct FractionNegateableTests {
 
     @Test(
         "Is signed",
-        arguments: [
-            (.init(1, 2), true),
-            (.init(-1, 2), true),
-            (.init(5, 2), true),
-            (.init(-5, 2), true)
-        ] as Array<(Fraction<Int>, Bool)>
+        arguments: Self.negationArguments.map { $0.0 }
     )
-    internal func isSigned(
-        value: Fraction<Int>,
-        expected: Bool
-    ) {
-        #expect(value.isSigned == expected)
+    internal func isSigned(value: Fraction<Int>) {
+        #expect(value.isSigned == true)
     }
 
     @Test(

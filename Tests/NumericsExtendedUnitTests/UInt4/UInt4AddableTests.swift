@@ -94,10 +94,7 @@ extension UInt4AddableTests {
 extension UInt4AddableTests {
     @Test(
         "Adding positive zero preserves augend",
-        arguments: [
-            2,
-            3
-        ] as Array<UInt4>
+        arguments: Self.additionArguments.map { $0.0 }
     )
     internal func addingPositiveZeroPreservesAugend(augend: UInt4) {
         let result: UInt4 = augend + UInt4.zero

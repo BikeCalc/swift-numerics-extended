@@ -27,22 +27,10 @@ internal struct FractionNormalizableTests {
 
     @Test(
         "Is normalizable",
-        arguments: [
-            (.init(2, 4), true),
-            (.init(-2, 4), true),
-            (.init(2, -4), true),
-            (.init(-2, -4), true),
-            (.init(1, 2), true),
-            (.init(-1, 2), true),
-            (.init(1, -2), true),
-            (.init(-1, -2), true)
-        ] as Array<(Fraction<Int>, Bool)>
+        arguments: Self.normalizationArguments.map { $0.0 }
     )
-    internal func isNormalizable(
-        value: Fraction<Int>,
-        expected: Bool
-    ) {
-        #expect(value.isNormalizable == expected)
+    internal func isNormalizable(value: Fraction<Int>) {
+        #expect(value.isNormalizable == true)
     }
 
     @Test(

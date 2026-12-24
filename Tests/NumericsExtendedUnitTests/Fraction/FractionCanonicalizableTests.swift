@@ -27,22 +27,10 @@ internal struct FractionCanonicalizableTests {
 
     @Test(
         "Is canonicalizable",
-        arguments: [
-            (.init(2, 4), true),
-            (.init(-2, 4), true),
-            (.init(2, -4), true),
-            (.init(-2, -4), true),
-            (.init(1, 2), true),
-            (.init(-1, 2), true),
-            (.init(1, -2), true),
-            (.init(-1, -2), true)
-        ] as Array<(Fraction<Int>, Bool)>
+        arguments: Self.canonicalizationArguments.map { $0.0 }
     )
-    internal func isCanonicalizable(
-        value: Fraction<Int>,
-        expected: Bool
-    ) {
-        #expect(value.isCanonicalizable == expected)
+    internal func isCanonicalizable(value: Fraction<Int>) {
+        #expect(value.isCanonicalizable == true)
     }
 
     @Test(

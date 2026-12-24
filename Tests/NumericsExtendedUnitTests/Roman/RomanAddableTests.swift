@@ -94,10 +94,7 @@ extension RomanAddableTests {
 extension RomanAddableTests {
     @Test(
         "Adding positive zero preserves augend",
-        arguments: [
-            2,
-            3
-        ] as Array<Roman>
+        arguments: Self.additionArguments.map { $0.0 }
     )
     internal func addingPositiveZeroPreservesAugend(augend: Roman) {
         let result: Roman = augend + Roman.zero

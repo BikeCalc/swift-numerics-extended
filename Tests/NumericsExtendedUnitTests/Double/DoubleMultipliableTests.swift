@@ -307,16 +307,7 @@ extension DoubleMultipliableTests {
 extension DoubleMultipliableTests {
     @Test(
         "Is multiple of negative zero returns false",
-        arguments: [
-            2.0,
-            3.0,
-            -2.0,
-            -3.0,
-            0.5,
-            1.5,
-            -0.5,
-            -1.5
-        ] as Array<Double>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func isMultipleOfNegativeZeroReturnsFalse(multiplicand: Double) {
         let result: Bool = multiplicand.isMultiple(of: Double.negativeZero)
@@ -401,16 +392,7 @@ extension DoubleMultipliableTests {
 extension DoubleMultipliableTests {
     @Test(
         "Multiplying by positive one preserves multiplicand",
-        arguments: [
-            2.0,
-            3.0,
-            -2.0,
-            -3.0,
-            0.5,
-            1.5,
-            -0.5,
-            -1.5
-        ] as Array<Double>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func multiplyingByPositiveOnePreservesMultiplicand(multiplicand: Double) {
         let result: Double = multiplicand * 1.0
@@ -423,16 +405,7 @@ extension DoubleMultipliableTests {
 extension DoubleMultipliableTests {
     @Test(
         "Is multiple of positive zero returns false",
-        arguments: [
-            2.0,
-            3.0,
-            -2.0,
-            -3.0,
-            0.5,
-            1.5,
-            -0.5,
-            -1.5
-        ] as Array<Double>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func isMultipleOfPositiveZeroReturnsFalse(multiplicand: Double) {
         let result: Bool = multiplicand.isMultiple(of: Double.zero)
@@ -441,16 +414,7 @@ extension DoubleMultipliableTests {
 
     @Test(
         "Multiplying by positive zero returns positive or negative zero",
-        arguments: [
-            2.0,
-            3.0,
-            -2.0,
-            -3.0,
-            0.5,
-            1.5,
-            -0.5,
-            -1.5
-        ] as Array<Double>
+        arguments: Self.multiplicationArguments.map { $0.0 }
     )
     internal func multiplyingByPositiveZeroReturnsPositiveOrNegativeZero(multiplicand: Double) {
         let result: Double = multiplicand * Double.zero

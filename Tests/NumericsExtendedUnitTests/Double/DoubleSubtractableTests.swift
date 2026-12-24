@@ -213,16 +213,7 @@ extension DoubleSubtractableTests {
 extension DoubleSubtractableTests {
     @Test(
         "Subtracting positive zero preserves minuend",
-        arguments: [
-            3.0,
-            5.0,
-            -3.0,
-            -5.0,
-            1.5,
-            3.5,
-            -1.5,
-            -3.5
-        ] as Array<Double>
+        arguments: Self.subtractionArguments.map { $0.0 }
     )
     internal func subtractingPositiveZeroPreservesMinuend(minuend: Double) {
         let result: Double = minuend - Double.zero
@@ -249,16 +240,7 @@ extension DoubleSubtractableTests {
 
     @Test(
         "Subtracting self returns positive zero",
-        arguments: [
-            3.0,
-            5.0,
-            -3.0,
-            -5.0,
-            1.5,
-            3.5,
-            -1.5,
-            -3.5
-        ] as Array<Double>
+        arguments: Self.subtractionArguments.map { $0.0 }
     )
     internal func subtractingSelfReturnsPositiveZero(value: Double) {
         let result: Double = value - value

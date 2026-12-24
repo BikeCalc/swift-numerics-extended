@@ -96,12 +96,7 @@ extension Int4AddableTests {
 extension Int4AddableTests {
     @Test(
         "Adding negative zero preserves augend",
-        arguments: [
-            2,
-            3,
-            -2,
-            -3
-        ] as Array<Int4>
+        arguments: Self.additionArguments.map { $0.0 }
     )
     internal func addingNegativeZeroPreservesAugend(augend: Int4) {
         let result: Int4 = augend + Int4.negativeZero
@@ -131,12 +126,7 @@ extension Int4AddableTests {
 
     @Test(
         "Adding positive zero preserves augend",
-        arguments: [
-            2,
-            3,
-            -2,
-            -3
-        ] as Array<Int4>
+        arguments: Self.additionArguments.map { $0.0 }
     )
     internal func addingPositiveZeroPreservesAugend(augend: Int4) {
         let result: Int4 = augend + Int4.zero

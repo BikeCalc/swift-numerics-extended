@@ -99,10 +99,7 @@ extension UInt4SubtractableTests {
 extension UInt4SubtractableTests {
     @Test(
         "Subtracting positive zero preserves minuend",
-        arguments: [
-            3,
-            5
-        ] as Array<UInt4>
+        arguments: Self.subtractionArguments.map { $0.0 }
     )
     internal func subtractingPositiveZeroPreservesMinuend(minuend: UInt4) {
         let result: UInt4 = minuend - UInt4.zero
@@ -111,10 +108,7 @@ extension UInt4SubtractableTests {
 
     @Test(
         "Subtracting self returns positive zero",
-        arguments: [
-            3,
-            5
-        ] as Array<UInt4>
+        arguments: Self.subtractionArguments.map { $0.0 }
     )
     internal func subtractingSelfReturnsPositiveZero(value: UInt4) {
         let result: UInt4 = value - value

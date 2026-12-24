@@ -221,10 +221,7 @@ extension UInt4DivisibleTests {
 extension UInt4DivisibleTests {
     @Test(
         "Dividing by positive one preserves dividend",
-        arguments: [
-            6,
-            4
-        ] as Array<UInt4>
+        arguments: Self.halvingArguments.map { $0.0 }
     )
     internal func dividingByPositiveOnePreservesDividend(dividend: UInt4) {
         let result: UInt4 = dividend / 1
@@ -233,10 +230,7 @@ extension UInt4DivisibleTests {
 
     @Test(
         "Remainder by positive one returns positive zero",
-        arguments: [
-            6,
-            4
-        ] as Array<UInt4>
+        arguments: Self.halvingArguments.map { $0.0 }
     )
     internal func remainderByPositiveOneReturnsPositiveZero(dividend: UInt4) {
         let result: UInt4 = dividend % 1
@@ -249,10 +243,7 @@ extension UInt4DivisibleTests {
 extension UInt4DivisibleTests {
     @Test(
         "Dividing positive zero by nonzero value returns positive zero",
-        arguments: [
-            2,
-            3
-        ] as Array<UInt4.Divisor>
+        arguments: Self.divisionArguments.map { $0.1 }
     )
     internal func dividingPositiveZeroByNonzeroValueReturnsPositiveZero(divisor: UInt4.Divisor) {
         let result: UInt4 = UInt4.zero / divisor
@@ -261,10 +252,7 @@ extension UInt4DivisibleTests {
 
     @Test(
         "Remainder by self returns positive zero",
-        arguments: [
-            6,
-            4
-        ] as Array<UInt4>
+        arguments: Self.halvingArguments.map { $0.0 }
     )
     internal func remainderBySelfReturnsPositiveZero(value: UInt4) {
         let result: UInt4 = value % value
