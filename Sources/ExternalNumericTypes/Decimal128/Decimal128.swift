@@ -22,7 +22,9 @@ extension Decimal128: Addable {
 // MARK: - DecimalFloatingPoint
 
 @available(anyAppleOS 26.0, *)
-extension Decimal128: DecimalFloatingPoint {}
+extension Decimal128: DecimalFloatingPoint {
+    public static let significandDigitCount: Int = 34
+}
 
 // MARK: - Decreasable
 
@@ -98,6 +100,11 @@ extension Decimal128: RepresentableByNaN {}
 
 @available(anyAppleOS 26.0, *)
 extension Decimal128: RepresentableByZero {}
+
+// MARK: - Simplifiable
+
+@available(anyAppleOS 26.0, *)
+extension Decimal128: Simplifiable {}
 
 // MARK: - Subtractable
 

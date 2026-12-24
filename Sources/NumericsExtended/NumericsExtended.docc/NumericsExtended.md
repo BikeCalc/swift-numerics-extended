@@ -56,6 +56,7 @@ releases.
 ### Transformations
 
 - ``/CoreNumericProtocols/Canonicalizable``
+- ``/CoreNumericProtocols/Quantizable``
 - ``/CoreNumericProtocols/Roundable``
 - ``/CoreNumericProtocols/Truncatable``
 

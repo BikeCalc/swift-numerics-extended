@@ -9,10 +9,10 @@ signed-integer, and binary-integer hierarchies. Numerics Extended adds package-o
 `Decimal128` conforms to `DecimalFloatingPoint`, `Fraction<Int>` conforms to `Rational`, and `Roman` conforms to
 `SymbolicInteger`.
 
-`Fraction` also conditionally conforms to `SignedNumeric` when its `Term` conforms to `SignedInteger`. `Rational` and
-`SymbolicInteger` incorporate additional Core Numeric Protocol requirements, whereas standard-library protocols cannot
-be retroactively changed to refine those package protocols. Those orthogonal Core requirements therefore remain outside
-this refinement hierarchy.
+`Fraction` also conditionally conforms to `SignedNumeric` when its `Term` conforms to `SignedInteger`.
+`DecimalFloatingPoint`,`Rational` and `SymbolicInteger` incorporate additional Core Numeric Protocol requirements,
+whereas standard-library protocols cannot be retroactively changed to refine those package protocols. Those orthogonal
+Core requirements therefore remain outside this refinement hierarchy.
 
 The diagram shows how these groups of numeric types fit into the protocol hierarchy.
 

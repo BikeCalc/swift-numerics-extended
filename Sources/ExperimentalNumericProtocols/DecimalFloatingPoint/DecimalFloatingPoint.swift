@@ -10,65 +10,88 @@ import CoreNumericProtocols
 import StandardNumericProtocols
 
 /// A floating-point type that represents numbers in base ten.
-///
-/// Conforming types have a radix of 10. Equal values can have different quanta. For example, the last represented
-/// decimal place in 1.2 is a tenth, while the last represented decimal place in 1.20 is a hundredth.
-public protocol DecimalFloatingPoint: FloatingPoint {
-    /// The value of one unit in the last represented decimal place.
+public protocol DecimalFloatingPoint: Canonicalizable, FloatingPoint, Quantizable {
+    /// The maximum number of decimal digits in the significand of a finite value.
     ///
-    /// For finite values, the quantum is a positive power of ten, including for zero. The quantum of either
-    /// infinity is positive infinity, and the quantum of a NaN is NaN.
-    var quantum: Self { get }
-
-    /// Returns this value rounded to the quantum of another value.
-    ///
-    /// - Parameters:
-    ///   - other: The value that supplies the result's quantum.
-    ///   - rule: The rounding rule to apply when discarding digits.
-    /// - Returns: The quantized value, or NaN if the result cannot be represented at the requested quantum.
-    func quantized(
-        by other: Self,
-        rounding rule: FloatingPointRoundingRule
-    ) -> Self
-
-    /// Returns whether this value and another value have the same quantum.
-    ///
-    /// - Parameter other: The value to compare with this value.
-    /// - Returns: True for finite values with the same quantum, two infinities, or two NaNs.
-    func hasSameQuantum(as other: Self) -> Bool
+    /// This count includes significant digits on both sides of the decimal point.
+    static var significandDigitCount: Int { get }
 }
 
 extension DecimalFloatingPoint {
-    /// Returns this value rounded to the nearest value with the specified quantum, breaking ties to even.
+    /// The base used to represent decimal floating-point values.
+    public static var radix: Int {
+        return 10
+    }
+}
+
+// MARK: - Canonicalizable
+
+extension DecimalFloatingPoint {
+    /// A Boolean value indicating whether this value can be canonicalized, which is always true.
+    public var isCanonicalizable: Bool {
+        return self.isSimplifiable
+    }
+
+    /// A Boolean value indicating whether this value already has its simplest decimal representation.
     ///
-    /// - Parameter other: The value that supplies the result's quantum.
-    /// - Returns: The quantized value, or NaN if the result cannot be represented at the requested quantum.
-    public func quantized(by other: Self) -> Self {
+    /// This checks the decimal scale. Swift's `isCanonical` checks the floating-point encoding.
+    public var isCanonicalized: Bool {
+        return self.isSimplified
+    }
+
+    /// Returns this value with all removable trailing zeros discarded from the significand.
+    ///
+    /// For example, 1.2300 becomes 1.23 and 1200 becomes 12 × 10². Reduction stops at the largest
+    /// supported quantum. Zero keeps its sign and takes a quantum of one. Nonfinite values are unchanged.
+    ///
+    /// - Returns: The simplified decimal representation of this value.
+    public func canonicalized() -> Self {
+        return self.simplified()
+    }
+}
+
+// MARK: - Simplifiable
+
+extension DecimalFloatingPoint {
+    package var isSimplifiable: Bool {
+        return true
+    }
+
+    package var isSimplified: Bool {
+        return self.hasSameQuantum(as: self.simplified())
+    }
+
+    package func simplified() -> Self {
+        guard self.isFinite == true else {
+            return self
+        }
+        guard self.isZero == false else {
+            return .init(signOf: self, magnitudeOf: .zero)
+        }
+
+        // A nonzero coefficient must retain at least one digit, and the quantum must fit in the format.
+        let limit: Self.Exponent = Swift.min(self.exponent, Self.greatestFiniteMagnitude.quantum.exponent)
+        var exponent: Self.Exponent = self.quantum.exponent
+        var target: Self?
+
+        while exponent < limit {
+            exponent += 1
+            let unit: Self = .init(sign: .plus, exponent: exponent, significand: 1)
+
+            // Check divisibility before quantizing so removing a digit never signals inexact rounding.
+            guard self.truncatingRemainder(dividingBy: unit).isZero == true else {
+                break
+            }
+
+            target = unit
+        }
+
+        guard let target: Self else {
+            return self
+        }
         return self.quantized(
-            by: other,
-            rounding: .toNearestOrEven
-        )
-    }
-
-    /// Rounds this value to the nearest value with the specified quantum, breaking ties to even.
-    ///
-    /// - Parameter other: The value that supplies the result's quantum.
-    public mutating func quantize(by other: Self) {
-        self = self.quantized(by: other)
-    }
-
-    /// Rounds this value to the quantum of another value using the specified rounding rule.
-    ///
-    /// - Parameters:
-    ///   - other: The value that supplies the result's quantum.
-    ///   - rule: The rounding rule to apply when discarding digits.
-    public mutating func quantize(
-        by other: Self,
-        rounding rule: FloatingPointRoundingRule
-    ) {
-        self = self.quantized(
-            by: other,
-            rounding: rule
+            by: target,
+            rounding: .towardZero
         )
     }
 }
