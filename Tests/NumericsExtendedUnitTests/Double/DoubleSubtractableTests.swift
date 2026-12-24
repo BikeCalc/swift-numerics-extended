@@ -265,3 +265,41 @@ extension DoubleSubtractableTests {
         #expect(result.sign == .plus)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleSubtractableTests {
+    @Test(
+        "Subtracting from signaling NaN returns NaN",
+        arguments: [
+            .signalingNaN,
+            .zero,
+            .negativeZero,
+            1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double.Subtrahend>
+    )
+    internal func subtractingFromSignalingNaNReturnsNaN(subtrahend: Double.Subtrahend) {
+        let result: Double = Double.signalingNaN - subtrahend
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Subtracting signaling NaN returns NaN",
+        arguments: [
+            .zero,
+            .negativeZero,
+            1.0,
+            -1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double>
+    )
+    internal func subtractingSignalingNaNReturnsNaN(minuend: Double) {
+        let result: Double = minuend - Double.signalingNaN
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+}

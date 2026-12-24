@@ -260,3 +260,41 @@ extension DoubleAddableTests {
         #expect(result.sign == sum.sign)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleAddableTests {
+    @Test(
+        "Adding to signaling NaN returns NaN",
+        arguments: [
+            .signalingNaN,
+            .zero,
+            .negativeZero,
+            1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double.Addend>
+    )
+    internal func addingToSignalingNaNReturnsNaN(addend: Double.Addend) {
+        let result: Double = Double.signalingNaN + addend
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Adding signaling NaN returns NaN",
+        arguments: [
+            .zero,
+            .negativeZero,
+            1.0,
+            -1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double>
+    )
+    internal func addingSignalingNaNReturnsNaN(augend: Double) {
+        let result: Double = augend + Double.signalingNaN
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+}

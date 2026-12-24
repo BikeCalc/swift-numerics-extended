@@ -172,6 +172,32 @@ extension DoubleEquatableTests {
     }
 }
 
+// MARK: - Signaling NaN
+
+extension DoubleEquatableTests {
+    @Test(
+        "Signaling NaN equality follows floating-point rules",
+        arguments: [
+            (.signalingNaN, .signalingNaN),
+            (.signalingNaN, 1.0),
+            (1.0, .signalingNaN)
+        ] as Array<(Double, Double)>
+    )
+    internal func signalingNaNEqualityFollowsFloatingPointRules(
+        lhs: Double,
+        rhs: Double
+    ) {
+        let equalityResult: Bool = lhs == rhs
+        #expect(equalityResult == false)
+        let inequalityResult: Bool = lhs != rhs
+        #expect(inequalityResult == true)
+        let isEqualResult: Bool = Self.genericIsEqual(lhs, rhs)
+        #expect(isEqualResult == false)
+        let isUnequalResult: Bool = lhs.isUnequal(to: rhs)
+        #expect(isUnequalResult == true)
+    }
+}
+
 extension DoubleEquatableTests {
     private static func genericIsEqual<Value>(
         _ lhs: Value,

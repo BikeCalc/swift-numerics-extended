@@ -177,3 +177,18 @@ extension DoubleInvertibleTests {
         #expect(Double.zero.isInvertible == true)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleInvertibleTests {
+    @Test("Reciprocal of signaling NaN returns NaN")
+    internal func reciprocalOfSignalingNaNReturnsNaN() {
+        #expect(Double.signalingNaN.reciprocal?.isNaN == true)
+        #expect(Double.signalingNaN.reciprocal?.isSignalingNaN == false)
+    }
+
+    @Test("Signaling NaN is invertible")
+    internal func signalingNaNIsInvertible() {
+        #expect(Double.signalingNaN.isInvertible == true)
+    }
+}

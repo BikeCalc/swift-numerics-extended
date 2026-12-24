@@ -52,6 +52,7 @@ releases.
 - ``/CoreNumericProtocols/RepresentableByMax``
 - ``/CoreNumericProtocols/RepresentableByInfinity``
 - ``/CoreNumericProtocols/RepresentableByNaN``
+- ``/CoreNumericProtocols/RepresentableBySignalingNaN``
 
 ### Transformations
 

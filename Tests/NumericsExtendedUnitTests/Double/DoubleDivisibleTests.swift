@@ -743,3 +743,94 @@ extension DoubleDivisibleTests {
         #expect(result == quotient)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension DoubleDivisibleTests {
+    @Test(
+        "Signaling NaN divisibility follows floating-point rules",
+        arguments: [
+            .zero,
+            .negativeZero,
+            2.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double>
+    )
+    internal func signalingNaNDivisibilityFollowsFloatingPointRules(other: Double) {
+        let isDivisibleResult: Bool = Double.signalingNaN.isDivisible(by: other)
+        #expect(isDivisibleResult == false)
+        let isFactorResult: Bool = Double.signalingNaN.isFactor(of: other)
+        #expect(isFactorResult == false)
+    }
+
+    @Test(
+        "Dividing signaling NaN returns NaN",
+        arguments: [
+            .signalingNaN,
+            .zero,
+            .negativeZero,
+            1.0,
+            -1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double.Divisor>
+    )
+    internal func dividingSignalingNaNReturnsNaN(divisor: Double.Divisor) {
+        let result: Double = Double.signalingNaN / divisor
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Dividing by signaling NaN returns NaN",
+        arguments: [
+            .zero,
+            .negativeZero,
+            1.0,
+            -1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double>
+    )
+    internal func dividingBySignalingNaNReturnsNaN(dividend: Double) {
+        let result: Double = dividend / Double.signalingNaN
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Remainder of signaling NaN returns NaN",
+        arguments: [
+            .signalingNaN,
+            .zero,
+            .negativeZero,
+            1.0,
+            -1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double.RemainderDivisor>
+    )
+    internal func remainderOfSignalingNaNReturnsNaN(divisor: Double.RemainderDivisor) {
+        let result: Double = Double.signalingNaN % divisor
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Remainder by signaling NaN returns NaN",
+        arguments: [
+            .zero,
+            .negativeZero,
+            1.0,
+            -1.0,
+            .infinity,
+            .negativeInfinity
+        ] as Array<Double>
+    )
+    internal func remainderBySignalingNaNReturnsNaN(dividend: Double) {
+        let result: Double = dividend % Double.signalingNaN
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+}
