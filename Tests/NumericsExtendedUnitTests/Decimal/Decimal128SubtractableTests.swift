@@ -308,3 +308,45 @@ extension Decimal128SubtractableTests {
         #expect(result.sign == .plus)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension Decimal128SubtractableTests {
+    @Test(
+        "Subtracting from signaling NaN returns NaN",
+        arguments: [
+            "snan",
+            "0",
+            "-0",
+            "1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func subtractingFromSignalingNaNReturnsNaN(subtrahend: String) throws {
+        let subtrahend: Decimal128.Subtrahend = try #require(Decimal128(subtrahend))
+        let result: Decimal128 = Decimal128.signalingNaN - subtrahend
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Subtracting signaling NaN returns NaN",
+        arguments: [
+            "0",
+            "-0",
+            "1",
+            "-1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func subtractingSignalingNaNReturnsNaN(minuend: String) throws {
+        let minuend: Decimal128 = try #require(Decimal128(minuend))
+        let result: Decimal128 = minuend - Decimal128.signalingNaN
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+}

@@ -563,3 +563,64 @@ extension Decimal128MultipliableTests {
         #expect(result.sign == product.sign)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension Decimal128MultipliableTests {
+    @Test(
+        "Signaling NaN multiple predicate follows floating-point rules",
+        arguments: [
+            "0",
+            "-0",
+            "2",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNMultiplePredicateFollowsFloatingPointRules(other: String) throws {
+        let other: Decimal128 = try #require(Decimal128(other))
+        let firstResult: Bool = Decimal128.signalingNaN.isMultiple(of: other)
+        #expect(firstResult == false)
+        let secondResult: Bool = other.isMultiple(of: .signalingNaN)
+        #expect(secondResult == false)
+    }
+
+    @Test(
+        "Multiplying signaling NaN returns NaN",
+        arguments: [
+            "snan",
+            "0",
+            "-0",
+            "1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func multiplyingSignalingNaNReturnsNaN(multiplier: String) throws {
+        let multiplier: Decimal128.Multiplier = try #require(Decimal128(multiplier))
+        let result: Decimal128 = Decimal128.signalingNaN * multiplier
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Multiplying by signaling NaN returns NaN",
+        arguments: [
+            "0",
+            "-0",
+            "1",
+            "-1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func multiplyingBySignalingNaNReturnsNaN(multiplicand: String) throws {
+        let multiplicand: Decimal128 = try #require(Decimal128(multiplicand))
+        let result: Decimal128 = multiplicand * Decimal128.signalingNaN
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+}

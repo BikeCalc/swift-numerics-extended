@@ -855,3 +855,104 @@ extension Decimal128DivisibleTests {
         #expect(result == quotient)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension Decimal128DivisibleTests {
+    @Test(
+        "Signaling NaN divisibility follows floating-point rules",
+        arguments: [
+            "0",
+            "-0",
+            "2",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNDivisibilityFollowsFloatingPointRules(other: String) throws {
+        let other: Decimal128 = try #require(Decimal128(other))
+        let isDivisibleResult: Bool = Decimal128.signalingNaN.isDivisible(by: other)
+        #expect(isDivisibleResult == false)
+        let isFactorResult: Bool = Decimal128.signalingNaN.isFactor(of: other)
+        #expect(isFactorResult == false)
+    }
+
+    @Test(
+        "Dividing signaling NaN returns NaN",
+        arguments: [
+            "snan",
+            "0",
+            "-0",
+            "1",
+            "-1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func dividingSignalingNaNReturnsNaN(divisor: String) throws {
+        let divisor: Decimal128.Divisor = try #require(Decimal128(divisor))
+        let result: Decimal128 = Decimal128.signalingNaN / divisor
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Dividing by signaling NaN returns NaN",
+        arguments: [
+            "0",
+            "-0",
+            "1",
+            "-1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func dividingBySignalingNaNReturnsNaN(dividend: String) throws {
+        let dividend: Decimal128 = try #require(Decimal128(dividend))
+        let result: Decimal128 = dividend / Decimal128.signalingNaN
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Remainder of signaling NaN returns NaN",
+        arguments: [
+            "snan",
+            "0",
+            "-0",
+            "1",
+            "-1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func remainderOfSignalingNaNReturnsNaN(divisor: String) throws {
+        let divisor: Decimal128.RemainderDivisor = try #require(Decimal128(divisor))
+        let result: Decimal128 = Decimal128.signalingNaN % divisor
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Remainder by signaling NaN returns NaN",
+        arguments: [
+            "0",
+            "-0",
+            "1",
+            "-1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func remainderBySignalingNaNReturnsNaN(dividend: String) throws {
+        let dividend: Decimal128 = try #require(Decimal128(dividend))
+        let result: Decimal128 = dividend % Decimal128.signalingNaN
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+}

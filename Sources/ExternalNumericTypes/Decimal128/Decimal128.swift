@@ -96,6 +96,11 @@ extension Decimal128: RepresentableByInfinity {}
 @available(anyAppleOS 26.0, *)
 extension Decimal128: RepresentableByNaN {}
 
+// MARK: - RepresentableBySignalingNaN
+
+@available(anyAppleOS 26.0, *)
+extension Decimal128: RepresentableBySignalingNaN {}
+
 // MARK: - RepresentableByZero
 
 @available(anyAppleOS 26.0, *)

@@ -399,6 +399,54 @@ extension Decimal128ComparableTests {
     }
 }
 
+// MARK: - Signaling NaN
+
+extension Decimal128ComparableTests {
+    @Test("Signaling NaN is outside ordered bounds")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNIsOutsideOrderedBounds() {
+        let firstResult: Bool = Decimal128.signalingNaN.isWithin(1 ... 2)
+        #expect(firstResult == false)
+        let secondResult: Bool = Decimal128.signalingNaN.isWithin(1, 2)
+        #expect(secondResult == false)
+        let isBetweenResult: Bool = Decimal128.signalingNaN.isBetween(1, 2)
+        #expect(isBetweenResult == false)
+    }
+
+    @Test(
+        "Signaling NaN comparison follows floating-point rules",
+        arguments: [
+            ("snan", "1"),
+            ("1", "snan"),
+            ("snan", "snan")
+        ] as Array<(String, String)>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNComparisonFollowsFloatingPointRules(
+        lhs: String,
+        rhs: String
+    ) throws {
+        let lhs: Decimal128 = try #require(Decimal128(lhs))
+        let rhs: Decimal128 = try #require(Decimal128(rhs))
+        let lessThanResult: Bool = lhs < rhs
+        #expect(lessThanResult == false)
+        let greaterThanResult: Bool = lhs > rhs
+        #expect(greaterThanResult == false)
+        let lessThanOrEqualResult: Bool = lhs <= rhs
+        #expect(lessThanOrEqualResult == false)
+        let greaterThanOrEqualResult: Bool = lhs >= rhs
+        #expect(greaterThanOrEqualResult == false)
+        let isLessResult: Bool = Self.genericIsLess(lhs, rhs)
+        #expect(isLessResult == false)
+        let isLessThanOrEqualResult: Bool = lhs.isLessThanOrEqual(to: rhs)
+        #expect(isLessThanOrEqualResult == false)
+        let isGreaterResult: Bool = lhs.isGreater(than: rhs)
+        #expect(isGreaterResult == false)
+        let isGreaterThanOrEqualResult: Bool = lhs.isGreaterThanOrEqual(to: rhs)
+        #expect(isGreaterThanOrEqualResult == false)
+    }
+}
+
 extension Decimal128ComparableTests {
     private static func genericIsLess<Value>(
         _ lhs: Value,

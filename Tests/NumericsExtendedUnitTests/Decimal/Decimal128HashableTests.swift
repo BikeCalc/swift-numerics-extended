@@ -114,3 +114,14 @@ extension Decimal128HashableTests {
         #expect(Set([lhs, rhs]).count == 1)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension Decimal128HashableTests {
+    @Test("Signaling NaN values remain distinct hash keys")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNValuesRemainDistinctHashKeys() {
+        let value: Decimal128 = .signalingNaN
+        #expect(Set([value, value]).count == 2)
+    }
+}

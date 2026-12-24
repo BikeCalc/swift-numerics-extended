@@ -30,6 +30,16 @@ internal struct Decimal128RepresentableByZeroTests {
     }
 }
 
+// MARK: - NaN
+
+extension Decimal128RepresentableByZeroTests {
+    @Test("NaN is not zero")
+    @available(anyAppleOS 26.0, *)
+    internal func nanIsNotZero() {
+        #expect(Decimal128.nan.isZero == false)
+    }
+}
+
 // MARK: - Negative Zero
 
 extension Decimal128RepresentableByZeroTests {
@@ -49,5 +59,15 @@ extension Decimal128RepresentableByZeroTests {
     internal func positiveZeroIsZero() {
         #expect(Decimal128.zero.isZero == true)
         #expect(Decimal128.zero.sign == .plus)
+    }
+}
+
+// MARK: - Signaling NaN
+
+extension Decimal128RepresentableByZeroTests {
+    @Test("Signaling NaN is not zero")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNIsNotZero() {
+        #expect(Decimal128.signalingNaN.isZero == false)
     }
 }

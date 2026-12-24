@@ -189,19 +189,17 @@ extension DoubleRoundableTests {
 
 extension DoubleRoundableTests {
     @Test(
-        "Rounding signaling NaN returns NaN",
+        "Rounding preserves signaling NaN",
         arguments: [
             (.signalingNaN, .init(0)),
             (.signalingNaN, .init(2))
         ] as Array<(Double, Double.DecimalPlace)>
     )
-    internal func roundingSignalingNaNReturnsNaN(
+    internal func roundingPreservesSignalingNaN(
         value: Double,
         decimalPlace: Double.DecimalPlace
     ) {
         let result: Double = value.rounded(to: decimalPlace)
-        #expect(result.isNaN == true)
-        // TODO: Expect true once the BinaryFloatingPoint guard returns nonfinite inputs unchanged.
-        #expect(result.isSignalingNaN == false)
+        #expect(result.isSignalingNaN == true)
     }
 }

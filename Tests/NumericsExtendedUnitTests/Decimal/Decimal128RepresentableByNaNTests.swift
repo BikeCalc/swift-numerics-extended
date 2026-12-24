@@ -64,3 +64,13 @@ extension Decimal128RepresentableByNaNTests {
         #expect(Decimal128.zero.isNaN == false)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension Decimal128RepresentableByNaNTests {
+    @Test("Signaling NaN is NaN")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNIsNaN() {
+        #expect(Decimal128.signalingNaN.isNaN == true)
+    }
+}

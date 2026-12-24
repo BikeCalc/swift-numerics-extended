@@ -200,3 +200,20 @@ extension Decimal128InvertibleTests {
         #expect(Decimal128.zero.isInvertible == true)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension Decimal128InvertibleTests {
+    @Test("Reciprocal of signaling NaN returns NaN")
+    @available(anyAppleOS 26.0, *)
+    internal func reciprocalOfSignalingNaNReturnsNaN() {
+        #expect(Decimal128.signalingNaN.reciprocal?.isNaN == true)
+        #expect(Decimal128.signalingNaN.reciprocal?.isSignalingNaN == false)
+    }
+
+    @Test("Signaling NaN is invertible")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNIsInvertible() {
+        #expect(Decimal128.signalingNaN.isInvertible == true)
+    }
+}

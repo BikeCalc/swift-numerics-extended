@@ -190,6 +190,35 @@ extension Decimal128EquatableTests {
     }
 }
 
+// MARK: - Signaling NaN
+
+extension Decimal128EquatableTests {
+    @Test(
+        "Signaling NaN equality follows floating-point rules",
+        arguments: [
+            ("snan", "snan"),
+            ("snan", "1"),
+            ("1", "snan")
+        ] as Array<(String, String)>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNEqualityFollowsFloatingPointRules(
+        lhs: String,
+        rhs: String
+    ) throws {
+        let lhs: Decimal128 = try #require(Decimal128(lhs))
+        let rhs: Decimal128 = try #require(Decimal128(rhs))
+        let equalityResult: Bool = lhs == rhs
+        #expect(equalityResult == false)
+        let inequalityResult: Bool = lhs != rhs
+        #expect(inequalityResult == true)
+        let isEqualResult: Bool = Self.genericIsEqual(lhs, rhs)
+        #expect(isEqualResult == false)
+        let isUnequalResult: Bool = lhs.isUnequal(to: rhs)
+        #expect(isUnequalResult == true)
+    }
+}
+
 extension Decimal128EquatableTests {
     private static func genericIsEqual<Value>(
         _ lhs: Value,

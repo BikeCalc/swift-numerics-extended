@@ -91,3 +91,14 @@ extension Decimal128RepresentableByInfinityTests {
         #expect(Decimal128.zero.isInfinite == false)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension Decimal128RepresentableByInfinityTests {
+    @Test("Signaling NaN is neither finite nor infinite")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNIsNeitherFiniteNorInfinite() {
+        #expect(Decimal128.signalingNaN.isFinite == false)
+        #expect(Decimal128.signalingNaN.isInfinite == false)
+    }
+}

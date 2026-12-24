@@ -413,3 +413,46 @@ extension Decimal128NegateableTests {
         #expect(mutatingResult.sign == .minus)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension Decimal128NegateableTests {
+    @Test("Signaling NaN sign predicates follow floating-point rules")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNSignPredicatesFollowFloatingPointRules() {
+        #expect(Decimal128.signalingNaN.isNegative == false)
+        #expect(Decimal128.signalingNaN.isPositive == false)
+        #expect(Decimal128.signalingNaN.isSigned == true)
+    }
+
+    @Test(
+        "Signaling NaN opposite follows floating-point rules",
+        arguments: [
+            "0",
+            "-0",
+            "1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNOppositeFollowsFloatingPointRules(other: String) throws {
+        let other: Decimal128 = try #require(Decimal128(other))
+        let firstResult: Bool = Decimal128.signalingNaN.isOpposite(of: other)
+        #expect(firstResult == false)
+        let secondResult: Bool = other.isOpposite(of: .signalingNaN)
+        #expect(secondResult == false)
+    }
+
+    @Test("Negating signaling NaN returns signaling NaN")
+    @available(anyAppleOS 26.0, *)
+    internal func negatingSignalingNaNReturnsSignalingNaN() {
+        let operatorResult: Decimal128 = -Decimal128.signalingNaN
+        let methodResult: Decimal128 = Decimal128.signalingNaN.negating()
+        var mutatingResult: Decimal128 = Decimal128.signalingNaN
+        mutatingResult.negate()
+        #expect(operatorResult.isSignalingNaN == true)
+        #expect(methodResult.isSignalingNaN == true)
+        #expect(mutatingResult.isSignalingNaN == true)
+    }
+}

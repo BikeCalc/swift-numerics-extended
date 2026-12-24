@@ -681,3 +681,53 @@ extension Decimal128RaisableTests {
         #expect(result == power)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension Decimal128RaisableTests {
+    @Test("Signaling NaN power predicate follows floating-point rules")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNPowerPredicateFollowsFloatingPointRules() {
+        let firstResult: Bool = Decimal128(1).isPower(of: Decimal128.signalingNaN)
+        #expect(firstResult == true)
+        let secondResult: Bool = Decimal128(2).isPower(of: Decimal128.signalingNaN)
+        #expect(secondResult == false)
+        let thirdResult: Bool = Decimal128.signalingNaN.isPower(of: 2)
+        #expect(thirdResult == false)
+    }
+
+    @Test(
+        "Signaling NaN raised to nonzero exponent returns NaN",
+        arguments: [
+            ("snan", 1),
+            ("snan", 2),
+            ("snan", -1)
+        ] as Array<(String, Int)>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNRaisedToNonzeroExponentReturnsNaN(
+        base: String,
+        exponent: Int
+    ) throws {
+        let base: Decimal128 = try #require(Decimal128(base))
+        let result: Decimal128 = base ** exponent
+        #expect(result.isNaN == true)
+
+        // An exponent of 1 returns the base unchanged, preserving its signaling state.
+        #expect(result.isSignalingNaN == (exponent == 1))
+    }
+
+    @Test("Signaling NaN raised to positive zero returns one")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNRaisedToPositiveZeroReturnsOne() {
+        let result: Decimal128 = Decimal128.signalingNaN ** Decimal128.Exponent.zero
+        #expect(result == 1)
+    }
+
+    @Test("Signaling NaN raised to negative zero returns one")
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNRaisedToNegativeZeroReturnsOne() {
+        let result: Decimal128 = Decimal128.signalingNaN ** Decimal128.Exponent.negativeZero
+        #expect(result == 1)
+    }
+}

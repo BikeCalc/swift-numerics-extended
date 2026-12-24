@@ -85,6 +85,38 @@ extension Decimal128IncreasableTests {
     }
 }
 
+// MARK: - NaN
+
+extension Decimal128IncreasableTests {
+    @Test(
+        "Increasing by NaN returns NaN",
+        arguments: [
+            "10",
+            "-10"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func increasingByNaNReturnsNaN(value: String) throws {
+        let value: Decimal128 = try #require(Decimal128(value))
+        let result: Decimal128 = value.increasing(by: Decimal128.nan)
+        #expect(result.isNaN == true)
+    }
+
+    @Test(
+        "Increasing NaN returns NaN",
+        arguments: [
+            "2",
+            "-2"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func increasingNaNReturnsNaN(percentage: String) throws {
+        let percentage: Decimal128 = try #require(Decimal128(percentage))
+        let result: Decimal128 = Decimal128.nan.increasing(by: percentage)
+        #expect(result.isNaN == true)
+    }
+}
+
 // MARK: - Negative Zero
 
 extension Decimal128IncreasableTests {
@@ -167,5 +199,39 @@ extension Decimal128IncreasableTests {
         let result: Decimal128 = Decimal128.zero.increasing(by: percentage)
         #expect(result == Decimal128.zero)
         #expect(result.sign == .plus)
+    }
+}
+
+// MARK: - Signaling NaN
+
+extension Decimal128IncreasableTests {
+    @Test(
+        "Increasing by signaling NaN returns NaN",
+        arguments: [
+            "10",
+            "-10"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func increasingBySignalingNaNReturnsNaN(value: String) throws {
+        let value: Decimal128 = try #require(Decimal128(value))
+        let result: Decimal128 = value.increasing(by: Decimal128.signalingNaN)
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Increasing signaling NaN returns NaN",
+        arguments: [
+            "2",
+            "-2"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func increasingSignalingNaNReturnsNaN(percentage: String) throws {
+        let percentage: Decimal128 = try #require(Decimal128(percentage))
+        let result: Decimal128 = Decimal128.signalingNaN.increasing(by: percentage)
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
     }
 }

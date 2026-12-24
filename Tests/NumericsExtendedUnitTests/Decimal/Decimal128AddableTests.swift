@@ -300,3 +300,45 @@ extension Decimal128AddableTests {
         #expect(result.sign == sum.sign)
     }
 }
+
+// MARK: - Signaling NaN
+
+extension Decimal128AddableTests {
+    @Test(
+        "Adding to signaling NaN returns NaN",
+        arguments: [
+            "snan",
+            "0",
+            "-0",
+            "1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func addingToSignalingNaNReturnsNaN(addend: String) throws {
+        let addend: Decimal128.Addend = try #require(Decimal128(addend))
+        let result: Decimal128 = Decimal128.signalingNaN + addend
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+
+    @Test(
+        "Adding signaling NaN returns NaN",
+        arguments: [
+            "0",
+            "-0",
+            "1",
+            "-1",
+            "infinity",
+            "-infinity"
+        ] as Array<String>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func addingSignalingNaNReturnsNaN(augend: String) throws {
+        let augend: Decimal128 = try #require(Decimal128(augend))
+        let result: Decimal128 = augend + Decimal128.signalingNaN
+        #expect(result.isNaN == true)
+        #expect(result.isSignalingNaN == false)
+    }
+}

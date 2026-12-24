@@ -54,3 +54,59 @@ internal struct Decimal128ApproximatelyEquatableTests {
         )
     }
 }
+
+// MARK: - NaN
+
+extension Decimal128ApproximatelyEquatableTests {
+    @Test(
+        "NaN is not approximately equal to any value",
+        arguments: [
+            ("nan", "1", "0", "0"),
+            ("1", "nan", "0", "0"),
+            ("nan", "nan", "0", "0")
+        ] as Array<(String, String, String, String)>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func nanIsNotApproximatelyEqualToAnyValue(
+        lhs: String,
+        rhs: String,
+        absoluteTolerance: String,
+        relativeTolerance: String
+    ) throws {
+        let result: Bool = Self.genericApproximatelyEqual(
+            try #require(Decimal128(lhs)),
+            try #require(Decimal128(rhs)),
+            absoluteTolerance: try #require(Decimal128(absoluteTolerance)),
+            relativeTolerance: try #require(Decimal128(relativeTolerance))
+        )
+        #expect(result == false)
+    }
+}
+
+// MARK: - Signaling NaN
+
+extension Decimal128ApproximatelyEquatableTests {
+    @Test(
+        "Signaling NaN is not approximately equal to any value",
+        arguments: [
+            ("snan", "1", "0", "0"),
+            ("1", "snan", "0", "0"),
+            ("snan", "snan", "0", "0")
+        ] as Array<(String, String, String, String)>
+    )
+    @available(anyAppleOS 26.0, *)
+    internal func signalingNaNIsNotApproximatelyEqualToAnyValue(
+        lhs: String,
+        rhs: String,
+        absoluteTolerance: String,
+        relativeTolerance: String
+    ) throws {
+        let result: Bool = Self.genericApproximatelyEqual(
+            try #require(Decimal128(lhs)),
+            try #require(Decimal128(rhs)),
+            absoluteTolerance: try #require(Decimal128(absoluteTolerance)),
+            relativeTolerance: try #require(Decimal128(relativeTolerance))
+        )
+        #expect(result == false)
+    }
+}
