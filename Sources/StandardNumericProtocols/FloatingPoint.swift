@@ -9,6 +9,13 @@
 import CoreNumericOperators
 import CoreNumericProtocols
 
+extension FloatingPoint {
+    /// The decimal places needed to represent the smallest positive binary or decimal value exactly.
+    package static var maxDecimalPlaces: Self.Exponent.Magnitude {
+        return Self.leastNonzeroMagnitude.exponent.magnitude
+    }
+}
+
 extension FloatingPoint
 where Self: Decreasable {
     /// Returns this value decreased by the specified percentage.
@@ -223,49 +230,5 @@ where Self: Raisable, Self.Exponent: BinaryInteger, Self.Power == Self {
 
             return result
         }
-    }
-}
-
-extension FloatingPoint
-where Self: Roundable, Self.DecimalPlace: UnsignedInteger {
-    /// Returns this instance rounded to the specified approximate decimal precision.
-    ///
-    /// This operation uses the type's native floating-point representation. Values that cannot be represented exactly
-    /// may produce results that differ from exact decimal arithmetic.
-    ///
-    /// - Parameter decimalPlace: The number of decimal places.
-    /// - Returns: This instance rounded.
-    public func rounded(to decimalPlace: Self.DecimalPlace) -> Self {
-        var divisor: Self = 1
-        var remaining: Self.DecimalPlace = decimalPlace
-
-        while remaining > 0 {
-            divisor *= 10
-            remaining -= 1
-        }
-
-        return (self * divisor).rounded(.toNearestOrAwayFromZero) / divisor
-    }
-}
-
-extension FloatingPoint
-where Self: Truncatable, Self.DecimalPlace: UnsignedInteger {
-    /// Returns this instance truncated to the specified approximate decimal precision.
-    ///
-    /// This operation uses the type's native floating-point representation. Values that cannot be represented exactly
-    /// may produce results that differ from exact decimal arithmetic.
-    ///
-    /// - Parameter decimalPlace: The number of decimal places.
-    /// - Returns: This instance truncated.
-    public func truncated(to decimalPlace: Self.DecimalPlace) -> Self {
-        var divisor: Self = 1
-        var remaining: Self.DecimalPlace = decimalPlace
-
-        while remaining > 0 {
-            divisor *= 10
-            remaining -= 1
-        }
-
-        return (self * divisor).rounded(.towardZero) / divisor
     }
 }

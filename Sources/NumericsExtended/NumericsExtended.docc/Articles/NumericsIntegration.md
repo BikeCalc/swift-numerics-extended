@@ -5,7 +5,7 @@ Use Swift Numerics types with Numerics Extended protocols.
 ## Overview
 
 Numerics Integration adds Numerics Extended protocol conformances to Swift Numerics' `Complex` type and
-approximate-equality conformances to standard floating-point types. These conformances let values participate in generic
+approximate-equality conformances to floating-point types. These conformances let values participate in generic
 algorithms that require individual numeric capabilities.
 
 ## Using the Integration
@@ -19,8 +19,8 @@ Swift Numerics is included as a package dependency of Numerics Extended. Its API
 
 ## Supported Capabilities
 
-`Float16`, `Float32`, and `Float64` conform to ``/CoreNumericProtocols/ApproximatelyEquatable``, using Swift Numerics'
-existing comparison methods.
+`Decimal128`, `Float16`, `Float32`, and `Float64` conform to ``/CoreNumericProtocols/ApproximatelyEquatable`` using
+Swift Numerics' comparison methods.
 
 `Complex` conforms to the following protocols:
 

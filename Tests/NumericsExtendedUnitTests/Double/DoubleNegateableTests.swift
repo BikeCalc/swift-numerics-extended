@@ -174,6 +174,7 @@ extension DoubleNegateableTests {
             .zero,
             .negativeZero,
             1.0,
+            -1.0,
             .infinity,
             .negativeInfinity
         ] as Array<Double>
@@ -377,6 +378,7 @@ extension DoubleNegateableTests {
             .zero,
             .negativeZero,
             1.0,
+            -1.0,
             .infinity,
             .negativeInfinity
         ] as Array<Double>

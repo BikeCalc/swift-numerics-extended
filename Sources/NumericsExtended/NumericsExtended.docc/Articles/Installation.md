@@ -5,7 +5,7 @@ Add Numerics Extended to a Swift package and import the public product.
 ## Overview
 
 Numerics Extended is distributed as a Swift package. Add it as a dependency, attach the `NumericsExtended` product to
-your target, and import the module in source files that use the protocols or experimental numeric types.
+your target, and import the module in source files that use the protocols or numeric types.
 
 ### Add the Package Dependency
 
@@ -54,3 +54,6 @@ Import the package in your source code.
 ```swift
 import NumericsExtended
 ```
+
+This import makes `Decimal128`, `Fraction`, `Int4`, `UInt4`, and `Roman` available. If your app supports Apple OS
+versions earlier than 26, guard uses of `Decimal128` with `if #available(anyAppleOS 26.0, *)`.

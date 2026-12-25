@@ -141,6 +141,7 @@ fileprivate struct DocumentationBuilder {
             "--target", "ExperimentalNumericConstants",
             "--target", "ExperimentalNumericProtocols",
             "--target", "ExperimentalNumericTypes",
+            "--target", "ExternalNumericTypes",
             "--target", "StandardNumericProtocols",
             "--target", "StandardNumericTypes",
             "--target", "NumericsExtended",

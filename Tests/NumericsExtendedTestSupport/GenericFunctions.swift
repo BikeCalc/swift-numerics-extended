@@ -44,6 +44,29 @@ where Value: Comparable {
     return lhs.isLess(than: rhs)
 }
 
+// MARK: - DecimalFloatingPoint
+
+package func genericRadix<Value>(
+    _ type: Value.Type
+) -> Int
+where Value: DecimalFloatingPoint {
+    return type.radix
+}
+
+package func genericSignificandDigitCount<Value>(
+    _ type: Value.Type
+) -> Int
+where Value: DecimalFloatingPoint {
+    return type.significandDigitCount
+}
+
+package func genericSignificandWidth<Value>(
+    _ value: Value
+) -> Int
+where Value: DecimalFloatingPoint {
+    return value.significandWidth
+}
+
 // MARK: - Divisible
 
 package func genericDivisionEqual<Value>(
@@ -99,6 +122,33 @@ where Value: Multipliable, Value.Product == Value {
 package func genericNegate<Value>(_ value: inout Value)
 where Value: Negateable {
     value.negate()
+}
+
+// MARK: - Quantizable
+
+package func genericQuantized<Value>(
+    _ value: Value,
+    by other: Value
+) -> Value
+where Value: Quantizable {
+    return value.quantized(by: other)
+}
+
+package func genericQuantize<Value>(
+    _ value: inout Value,
+    by other: Value
+)
+where Value: Quantizable {
+    value.quantize(by: other)
+}
+
+package func genericQuantize<Value>(
+    _ value: inout Value,
+    by other: Value,
+    rounding rule: FloatingPointRoundingRule
+)
+where Value: Quantizable {
+    value.quantize(by: other, rounding: rule)
 }
 
 // MARK: - RepresentableByZero
