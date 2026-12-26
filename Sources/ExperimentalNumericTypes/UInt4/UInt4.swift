@@ -382,7 +382,7 @@ extension UInt4: Comparable {
 extension UInt4: CustomDebugStringConvertible {
     /// A textual representation of this value suitable for debugging.
     public var debugDescription: String {
-        return "UInt4(\(self.value))"
+        return "\(Self.self)(\(self.value))"
     }
 }
 

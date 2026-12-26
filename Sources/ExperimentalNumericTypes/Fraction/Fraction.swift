@@ -412,7 +412,7 @@ extension Fraction: CustomDebugStringConvertible {
     public var debugDescription: String {
         let numerator: String = .init(reflecting: self.numerator)
         let denominator: String = .init(reflecting: self.denominator)
-        return "Fraction<\(Term.self)>(\(numerator), \(denominator))"
+        return "\(Self.self)(\(numerator), \(denominator))"
     }
 }
 
