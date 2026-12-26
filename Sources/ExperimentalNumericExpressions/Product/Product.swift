@@ -59,6 +59,11 @@ extension Product: CustomStringConvertible {
     }
 }
 
+// MARK: - Equatable
+
+extension Product: Equatable
+where Multiplicand: Equatable, Multiplier: Equatable {}
+
 // MARK: - MathematicalExpression
 
 extension Product: MathematicalExpression {

@@ -59,6 +59,11 @@ extension Quotient: CustomStringConvertible {
     }
 }
 
+// MARK: - Equatable
+
+extension Quotient: Equatable
+where Dividend: Equatable, Divisor: Equatable {}
+
 // MARK: - MathematicalExpression
 
 extension Quotient: MathematicalExpression {

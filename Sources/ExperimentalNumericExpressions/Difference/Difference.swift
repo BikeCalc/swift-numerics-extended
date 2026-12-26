@@ -59,6 +59,11 @@ extension Difference: CustomStringConvertible {
     }
 }
 
+// MARK: - Equatable
+
+extension Difference: Equatable
+where Minuend: Equatable, Subtrahend: Equatable {}
+
 // MARK: - MathematicalExpression
 
 extension Difference: MathematicalExpression {

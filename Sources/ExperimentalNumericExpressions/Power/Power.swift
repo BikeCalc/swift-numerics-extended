@@ -60,6 +60,11 @@ extension Power: CustomStringConvertible {
     }
 }
 
+// MARK: - Equatable
+
+extension Power: Equatable
+where Base: Equatable {}
+
 // MARK: - MathematicalExpression
 
 extension Power: MathematicalExpression {
