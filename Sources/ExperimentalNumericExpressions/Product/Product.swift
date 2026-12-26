@@ -1,0 +1,51 @@
+// This source file is part of the Numerics Extended open source project
+//
+// Copyright (c) 2021-2026 A. H. de Quatre Ltd. and the Numerics Extended project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+//
+// See LICENSE.md for license information
+// See CONTRIBUTORS.txt for the list of Numerics Extended project authors
+
+import CoreNumericProtocols
+import ExperimentalNumericProtocols
+
+/// A product of two mathematical expressions stored without evaluating either factor.
+public struct Product<Multiplicand, Multiplier>
+where Multiplicand: MathematicalExpression, Multiplier: MathematicalExpression {
+    /// The value being multiplied.
+    public let multiplicand: Multiplicand
+
+    /// The value by which the multiplicand is multiplied.
+    public let multiplier: Multiplier
+
+    /// Creates a product with the specified factors.
+    ///
+    /// - Parameters:
+    ///   - multiplicand: The multiplicand.
+    ///   - multiplier: The multiplier.
+    public init(
+        _ multiplicand: Multiplicand,
+        _ multiplier: Multiplier
+    ) {
+        self.multiplicand = multiplicand
+        self.multiplier = multiplier
+    }
+}
+
+// MARK: - MathematicalExpression
+
+extension Product: MathematicalExpression {
+    /// Evaluates each factor independently and multiplies the results.
+    ///
+    /// - Parameter type: The floating-point type to use for both factors and their product.
+    /// - Returns: The evaluated product.
+    public func evaluated<Value>(as type: Value.Type) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return self.multiplicand.evaluated(as: type) * self.multiplier.evaluated(as: type)
+    }
+}
+
+// MARK: - Sendable
+
+extension Product: Sendable
+where Multiplicand: Sendable, Multiplier: Sendable {}
