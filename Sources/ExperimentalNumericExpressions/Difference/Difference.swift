@@ -1,0 +1,51 @@
+// This source file is part of the Numerics Extended open source project
+//
+// Copyright (c) 2021-2026 A. H. de Quatre Ltd. and the Numerics Extended project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+//
+// See LICENSE.md for license information
+// See CONTRIBUTORS.txt for the list of Numerics Extended project authors
+
+import CoreNumericProtocols
+import ExperimentalNumericProtocols
+
+/// A difference of two mathematical expressions stored without subtracting them.
+public struct Difference<Minuend, Subtrahend>
+where Minuend: MathematicalExpression, Subtrahend: MathematicalExpression {
+    /// The value from which the subtrahend is subtracted.
+    public let minuend: Minuend
+
+    /// The value subtracted from the minuend.
+    public let subtrahend: Subtrahend
+
+    /// Creates a difference with the specified operands.
+    ///
+    /// - Parameters:
+    ///   - minuend: The minuend.
+    ///   - subtrahend: The subtrahend.
+    public init(
+        _ minuend: Minuend,
+        _ subtrahend: Subtrahend
+    ) {
+        self.minuend = minuend
+        self.subtrahend = subtrahend
+    }
+}
+
+// MARK: - MathematicalExpression
+
+extension Difference: MathematicalExpression {
+    /// Evaluates each operand independently and subtracts the subtrahend from the minuend.
+    ///
+    /// - Parameter type: The floating-point type to use for both operands and their difference.
+    /// - Returns: The evaluated difference.
+    public func evaluated<Value>(as type: Value.Type) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return self.minuend.evaluated(as: type) - self.subtrahend.evaluated(as: type)
+    }
+}
+
+// MARK: - Sendable
+
+extension Difference: Sendable
+where Minuend: Sendable, Subtrahend: Sendable {}
