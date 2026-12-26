@@ -33,6 +33,11 @@ where Base: MathematicalExpression, Exponent: BinaryInteger {
     }
 }
 
+// MARK: - BitwiseCopyable
+
+extension Power: BitwiseCopyable
+where Base: BitwiseCopyable, Exponent: BitwiseCopyable {}
+
 // MARK: - MathematicalExpression
 
 extension Power: MathematicalExpression {

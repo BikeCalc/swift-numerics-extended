@@ -32,6 +32,11 @@ where Minuend: MathematicalExpression, Subtrahend: MathematicalExpression {
     }
 }
 
+// MARK: - BitwiseCopyable
+
+extension Difference: BitwiseCopyable
+where Minuend: BitwiseCopyable, Subtrahend: BitwiseCopyable {}
+
 // MARK: - MathematicalExpression
 
 extension Difference: MathematicalExpression {

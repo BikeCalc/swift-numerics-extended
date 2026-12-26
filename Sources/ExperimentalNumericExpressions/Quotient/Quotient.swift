@@ -32,6 +32,11 @@ where Dividend: MathematicalExpression, Divisor: MathematicalExpression {
     }
 }
 
+// MARK: - BitwiseCopyable
+
+extension Quotient: BitwiseCopyable
+where Dividend: BitwiseCopyable, Divisor: BitwiseCopyable {}
+
 // MARK: - MathematicalExpression
 
 extension Quotient: MathematicalExpression {

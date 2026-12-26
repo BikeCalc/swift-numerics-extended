@@ -32,6 +32,11 @@ where Augend: MathematicalExpression, Addend: MathematicalExpression {
     }
 }
 
+// MARK: - BitwiseCopyable
+
+extension Sum: BitwiseCopyable
+where Augend: BitwiseCopyable, Addend: BitwiseCopyable {}
+
 // MARK: - MathematicalExpression
 
 extension Sum: MathematicalExpression {

@@ -32,6 +32,11 @@ where Multiplicand: MathematicalExpression, Multiplier: MathematicalExpression {
     }
 }
 
+// MARK: - BitwiseCopyable
+
+extension Product: BitwiseCopyable
+where Multiplicand: BitwiseCopyable, Multiplier: BitwiseCopyable {}
+
 // MARK: - MathematicalExpression
 
 extension Product: MathematicalExpression {
