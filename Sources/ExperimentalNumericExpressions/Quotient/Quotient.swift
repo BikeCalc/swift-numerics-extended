@@ -48,6 +48,17 @@ extension Quotient: CustomDebugStringConvertible {
     }
 }
 
+// MARK: - CustomStringConvertible
+
+extension Quotient: CustomStringConvertible {
+    /// A textual representation of this quotient without evaluating it.
+    public var description: String {
+        let dividend: String = self.dividend.operandDescription
+        let divisor: String = self.divisor.operandDescription
+        return "\(dividend) / \(divisor)"
+    }
+}
+
 // MARK: - MathematicalExpression
 
 extension Quotient: MathematicalExpression {

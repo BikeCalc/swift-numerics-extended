@@ -48,6 +48,17 @@ extension Sum: CustomDebugStringConvertible {
     }
 }
 
+// MARK: - CustomStringConvertible
+
+extension Sum: CustomStringConvertible {
+    /// A textual representation of this sum without evaluating it.
+    public var description: String {
+        let augend: String = self.augend.operandDescription
+        let addend: String = self.addend.operandDescription
+        return "\(augend) + \(addend)"
+    }
+}
+
 // MARK: - MathematicalExpression
 
 extension Sum: MathematicalExpression {

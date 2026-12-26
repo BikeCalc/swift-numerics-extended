@@ -48,6 +48,17 @@ extension Difference: CustomDebugStringConvertible {
     }
 }
 
+// MARK: - CustomStringConvertible
+
+extension Difference: CustomStringConvertible {
+    /// A textual representation of this difference without evaluating it.
+    public var description: String {
+        let minuend: String = self.minuend.operandDescription
+        let subtrahend: String = self.subtrahend.operandDescription
+        return "\(minuend) - \(subtrahend)"
+    }
+}
+
 // MARK: - MathematicalExpression
 
 extension Difference: MathematicalExpression {

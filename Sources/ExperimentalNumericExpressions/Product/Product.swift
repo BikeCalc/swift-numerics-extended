@@ -48,6 +48,17 @@ extension Product: CustomDebugStringConvertible {
     }
 }
 
+// MARK: - CustomStringConvertible
+
+extension Product: CustomStringConvertible {
+    /// A textual representation of this product without evaluating it.
+    public var description: String {
+        let multiplicand: String = self.multiplicand.operandDescription
+        let multiplier: String = self.multiplier.operandDescription
+        return "\(multiplicand) * \(multiplier)"
+    }
+}
+
 // MARK: - MathematicalExpression
 
 extension Product: MathematicalExpression {

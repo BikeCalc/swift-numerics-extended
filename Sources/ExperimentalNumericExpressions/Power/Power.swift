@@ -49,6 +49,17 @@ extension Power: CustomDebugStringConvertible {
     }
 }
 
+// MARK: - CustomStringConvertible
+
+extension Power: CustomStringConvertible {
+    /// A textual representation of this power without evaluating it.
+    public var description: String {
+        let base: String = self.base.operandDescription
+        let exponent: String = self.exponent < 0 ? "(\(self.exponent.description))" : self.exponent.description
+        return "\(base)^\(exponent)"
+    }
+}
+
 // MARK: - MathematicalExpression
 
 extension Power: MathematicalExpression {
