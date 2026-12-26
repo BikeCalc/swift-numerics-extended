@@ -164,6 +164,7 @@ let package: Package = .init(
             name: "StandardNumericTypes",
             dependencies: [
                 "CoreNumericProtocols",
+                "ExperimentalNumericProtocols",
                 "StandardNumericProtocols"
             ]
         ),
