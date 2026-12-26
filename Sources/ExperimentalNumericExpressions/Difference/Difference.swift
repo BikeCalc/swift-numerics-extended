@@ -64,6 +64,11 @@ extension Difference: CustomStringConvertible {
 extension Difference: Equatable
 where Minuend: Equatable, Subtrahend: Equatable {}
 
+// MARK: - Hashable
+
+extension Difference: Hashable
+where Minuend: Hashable, Subtrahend: Hashable {}
+
 // MARK: - MathematicalExpression
 
 extension Difference: MathematicalExpression {

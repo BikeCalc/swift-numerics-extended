@@ -64,6 +64,11 @@ extension Quotient: CustomStringConvertible {
 extension Quotient: Equatable
 where Dividend: Equatable, Divisor: Equatable {}
 
+// MARK: - Hashable
+
+extension Quotient: Hashable
+where Dividend: Hashable, Divisor: Hashable {}
+
 // MARK: - MathematicalExpression
 
 extension Quotient: MathematicalExpression {

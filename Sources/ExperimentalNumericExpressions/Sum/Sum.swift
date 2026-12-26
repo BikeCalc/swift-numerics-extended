@@ -64,6 +64,11 @@ extension Sum: CustomStringConvertible {
 extension Sum: Equatable
 where Augend: Equatable, Addend: Equatable {}
 
+// MARK: - Hashable
+
+extension Sum: Hashable
+where Augend: Hashable, Addend: Hashable {}
+
 // MARK: - MathematicalExpression
 
 extension Sum: MathematicalExpression {

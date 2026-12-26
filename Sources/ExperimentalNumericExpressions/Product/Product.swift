@@ -64,6 +64,11 @@ extension Product: CustomStringConvertible {
 extension Product: Equatable
 where Multiplicand: Equatable, Multiplier: Equatable {}
 
+// MARK: - Hashable
+
+extension Product: Hashable
+where Multiplicand: Hashable, Multiplier: Hashable {}
+
 // MARK: - MathematicalExpression
 
 extension Product: MathematicalExpression {
