@@ -7,6 +7,7 @@
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
 import CoreNumericProtocols
+import ExperimentalNumericProtocols
 import StandardNumericProtocols
 
 // MARK: - Addable
@@ -34,6 +35,10 @@ extension Int: Divisible {
 extension Int: Invertible {
     public typealias Reciprocal = Self
 }
+
+// MARK: - MathematicalExpression
+
+extension Int: MathematicalExpression {}
 
 // MARK: - Multipliable
 

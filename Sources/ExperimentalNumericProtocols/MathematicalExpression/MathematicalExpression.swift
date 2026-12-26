@@ -19,3 +19,15 @@ public protocol MathematicalExpression {
     func evaluated<Value>(as type: Value.Type) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value
 }
+
+extension MathematicalExpression
+where Self: BinaryInteger {
+    /// Converts this integer to the specified floating-point type.
+    ///
+    /// - Parameter type: The floating-point type to use for evaluation.
+    /// - Returns: The floating-point representation of this integer.
+    public func evaluated<Value>(as type: Value.Type) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return Value(self)
+    }
+}

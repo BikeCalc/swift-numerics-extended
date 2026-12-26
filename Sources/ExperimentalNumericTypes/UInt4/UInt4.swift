@@ -8,6 +8,7 @@
 
 import CoreNumericOperators
 import CoreNumericProtocols
+import ExperimentalNumericProtocols
 import StandardNumericProtocols
 import StandardNumericTypes
 import Synchronization
@@ -660,6 +661,10 @@ extension UInt4: LosslessStringConvertible {
         self.init(value: value)
     }
 }
+
+// MARK: - MathematicalExpression
+
+extension UInt4: MathematicalExpression {}
 
 // MARK: - Multipliable
 
