@@ -37,6 +37,17 @@ where Dividend: MathematicalExpression, Divisor: MathematicalExpression {
 extension Quotient: BitwiseCopyable
 where Dividend: BitwiseCopyable, Divisor: BitwiseCopyable {}
 
+// MARK: - CustomDebugStringConvertible
+
+extension Quotient: CustomDebugStringConvertible {
+    /// A textual representation of this quotient suitable for debugging.
+    public var debugDescription: String {
+        let dividend: String = .init(reflecting: self.dividend)
+        let divisor: String = .init(reflecting: self.divisor)
+        return "\(Self.self)(\(dividend), \(divisor))"
+    }
+}
+
 // MARK: - MathematicalExpression
 
 extension Quotient: MathematicalExpression {

@@ -37,6 +37,17 @@ where Augend: MathematicalExpression, Addend: MathematicalExpression {
 extension Sum: BitwiseCopyable
 where Augend: BitwiseCopyable, Addend: BitwiseCopyable {}
 
+// MARK: - CustomDebugStringConvertible
+
+extension Sum: CustomDebugStringConvertible {
+    /// A textual representation of this sum suitable for debugging.
+    public var debugDescription: String {
+        let augend: String = .init(reflecting: self.augend)
+        let addend: String = .init(reflecting: self.addend)
+        return "\(Self.self)(\(augend), \(addend))"
+    }
+}
+
 // MARK: - MathematicalExpression
 
 extension Sum: MathematicalExpression {

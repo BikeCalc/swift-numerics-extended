@@ -38,6 +38,17 @@ where Base: MathematicalExpression, Exponent: BinaryInteger {
 extension Power: BitwiseCopyable
 where Base: BitwiseCopyable, Exponent: BitwiseCopyable {}
 
+// MARK: - CustomDebugStringConvertible
+
+extension Power: CustomDebugStringConvertible {
+    /// A textual representation of this power suitable for debugging.
+    public var debugDescription: String {
+        let base: String = .init(reflecting: self.base)
+        let exponent: String = .init(reflecting: self.exponent)
+        return "\(Self.self)(\(base), \(exponent))"
+    }
+}
+
 // MARK: - MathematicalExpression
 
 extension Power: MathematicalExpression {

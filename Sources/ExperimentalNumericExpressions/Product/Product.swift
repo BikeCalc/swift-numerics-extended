@@ -37,6 +37,17 @@ where Multiplicand: MathematicalExpression, Multiplier: MathematicalExpression {
 extension Product: BitwiseCopyable
 where Multiplicand: BitwiseCopyable, Multiplier: BitwiseCopyable {}
 
+// MARK: - CustomDebugStringConvertible
+
+extension Product: CustomDebugStringConvertible {
+    /// A textual representation of this product suitable for debugging.
+    public var debugDescription: String {
+        let multiplicand: String = .init(reflecting: self.multiplicand)
+        let multiplier: String = .init(reflecting: self.multiplier)
+        return "\(Self.self)(\(multiplicand), \(multiplier))"
+    }
+}
+
 // MARK: - MathematicalExpression
 
 extension Product: MathematicalExpression {

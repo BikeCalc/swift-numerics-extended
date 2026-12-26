@@ -37,6 +37,17 @@ where Minuend: MathematicalExpression, Subtrahend: MathematicalExpression {
 extension Difference: BitwiseCopyable
 where Minuend: BitwiseCopyable, Subtrahend: BitwiseCopyable {}
 
+// MARK: - CustomDebugStringConvertible
+
+extension Difference: CustomDebugStringConvertible {
+    /// A textual representation of this difference suitable for debugging.
+    public var debugDescription: String {
+        let minuend: String = .init(reflecting: self.minuend)
+        let subtrahend: String = .init(reflecting: self.subtrahend)
+        return "\(Self.self)(\(minuend), \(subtrahend))"
+    }
+}
+
 // MARK: - MathematicalExpression
 
 extension Difference: MathematicalExpression {
