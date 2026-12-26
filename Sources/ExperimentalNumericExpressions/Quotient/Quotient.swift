@@ -1,0 +1,51 @@
+// This source file is part of the Numerics Extended open source project
+//
+// Copyright (c) 2021-2026 A. H. de Quatre Ltd. and the Numerics Extended project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+//
+// See LICENSE.md for license information
+// See CONTRIBUTORS.txt for the list of Numerics Extended project authors
+
+import CoreNumericProtocols
+import ExperimentalNumericProtocols
+
+/// A quotient of two mathematical expressions stored without performing division.
+public struct Quotient<Dividend, Divisor>
+where Dividend: MathematicalExpression, Divisor: MathematicalExpression {
+    /// The value being divided.
+    public let dividend: Dividend
+
+    /// The value by which the dividend is divided.
+    public let divisor: Divisor
+
+    /// Creates a quotient with the specified operands.
+    ///
+    /// - Parameters:
+    ///   - dividend: The dividend.
+    ///   - divisor: The divisor.
+    public init(
+        _ dividend: Dividend,
+        _ divisor: Divisor
+    ) {
+        self.dividend = dividend
+        self.divisor = divisor
+    }
+}
+
+// MARK: - MathematicalExpression
+
+extension Quotient: MathematicalExpression {
+    /// Evaluates each operand independently and divides the dividend by the divisor.
+    ///
+    /// - Parameter type: The floating-point type to use for both operands and their quotient.
+    /// - Returns: The evaluated quotient.
+    public func evaluated<Value>(as type: Value.Type) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return self.dividend.evaluated(as: type) / self.divisor.evaluated(as: type)
+    }
+}
+
+// MARK: - Sendable
+
+extension Quotient: Sendable
+where Dividend: Sendable, Divisor: Sendable {}
