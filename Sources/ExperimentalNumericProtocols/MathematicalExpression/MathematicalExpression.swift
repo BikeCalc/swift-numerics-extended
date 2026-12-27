@@ -10,6 +10,9 @@ import CoreNumericProtocols
 
 /// A mathematical expression that can be evaluated in a chosen floating-point type.
 public protocol MathematicalExpression {
+    /// The precedence and associativity of the expression’s outermost operator.
+    static var precedenceGroup: PrecedenceGroup { get }
+
     /// Evaluates this expression using the specified floating-point type.
     ///
     /// Intermediate operations use the precision and range of the specified type.
@@ -22,6 +25,11 @@ public protocol MathematicalExpression {
 
 extension MathematicalExpression
 where Self: BinaryInteger {
+    /// An integer binds more tightly than any operator and has no associativity.
+    public static var precedenceGroup: PrecedenceGroup {
+        return .init(precedence: .max, associativity: .none)
+    }
+
     /// Converts this integer to the specified floating-point type.
     ///
     /// - Parameter type: The floating-point type to use for evaluation.

@@ -21,7 +21,7 @@ internal struct ProductCustomStringConvertibleTests {
             (Product(-1, 2), "(-1) * 2"),
             (Product(1, -2), "1 * (-2)"),
             (Product(-1, -2), "(-1) * (-2)"),
-            (Product(Product(1, 2), 3), "(1 * 2) * 3"),
+            (Product(Product(1, 2), 3), "1 * 2 * 3"),
             (Product(1, Product(3, 4)), "1 * (3 * 4)")
         ] as Array<(any CustomStringConvertible & MathematicalExpression & Sendable, String)>
     )

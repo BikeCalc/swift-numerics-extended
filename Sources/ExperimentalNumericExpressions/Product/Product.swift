@@ -53,8 +53,9 @@ extension Product: CustomDebugStringConvertible {
 extension Product: CustomStringConvertible {
     /// A textual representation of this product without evaluating it.
     public var description: String {
-        let multiplicand: String = self.multiplicand.operandDescription
-        let multiplier: String = self.multiplier.operandDescription
+        let precedenceGroup: PrecedenceGroup = Self.precedenceGroup
+        let multiplicand: String = self.multiplicand.operandDescription(in: precedenceGroup, position: .left)
+        let multiplier: String = self.multiplier.operandDescription(in: precedenceGroup, position: .right)
         return "\(multiplicand) * \(multiplier)"
     }
 }
@@ -72,6 +73,11 @@ where Multiplicand: Hashable, Multiplier: Hashable {}
 // MARK: - MathematicalExpression
 
 extension Product: MathematicalExpression {
+    /// The precedence and associativity of multiplication.
+    public static var precedenceGroup: PrecedenceGroup {
+        return .init(precedence: 20, associativity: .left)
+    }
+
     /// Evaluates each factor independently and multiplies the results.
     ///
     /// - Parameter type: The floating-point type to use for both factors and their product.

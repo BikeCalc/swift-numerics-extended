@@ -21,7 +21,7 @@ internal struct QuotientCustomStringConvertibleTests {
             (Quotient(-1, 2), "(-1) / 2"),
             (Quotient(1, -2), "1 / (-2)"),
             (Quotient(-1, -2), "(-1) / (-2)"),
-            (Quotient(Quotient(1, 2), 3), "(1 / 2) / 3"),
+            (Quotient(Quotient(1, 2), 3), "1 / 2 / 3"),
             (Quotient(1, Quotient(3, 4)), "1 / (3 / 4)")
         ] as Array<(any CustomStringConvertible & MathematicalExpression & Sendable, String)>
     )

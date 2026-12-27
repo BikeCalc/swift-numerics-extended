@@ -8,13 +8,44 @@
 
 import ExperimentalNumericProtocols
 
-extension MathematicalExpression {
-    /// The operand enclosed in parentheses unless it is a nonnegative binary integer.
-    internal var operandDescription: String {
-        let description: String = .init(describing: self)
+/// The position of an operand relative to its operator.
+internal enum OperandPosition {
+    /// The operand precedes the operator.
+    case left
 
-        if self is any BinaryInteger, description.hasPrefix("-") == false {
+    /// The operand follows the operator.
+    case right
+}
+
+extension MathematicalExpression {
+    /// Formats this operand relative to the enclosing operator.
+    ///
+    /// - Parameters:
+    ///   - parentPrecedenceGroup: The precedence group of the enclosing operator.
+    ///   - position: The position of this operand relative to the enclosing operator.
+    /// - Returns: The operand enclosed in parentheses when negative or when needed to preserve grouping.
+    internal func operandDescription(
+        in parentPrecedenceGroup: PrecedenceGroup,
+        position: OperandPosition
+    ) -> String {
+        let description: String = .init(describing: self)
+        let precedenceGroup: PrecedenceGroup = Self.precedenceGroup
+
+        if description.hasPrefix("-") {
+            return "(\(description))"
+        }
+
+        if precedenceGroup.precedence > parentPrecedenceGroup.precedence {
             return description
+        }
+
+        if precedenceGroup == parentPrecedenceGroup {
+            switch (precedenceGroup.associativity, position) {
+            case (.left, .left), (.right, .right):
+                return description
+            default:
+                break
+            }
         }
 
         return "(\(description))"

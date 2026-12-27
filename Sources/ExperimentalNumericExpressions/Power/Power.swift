@@ -54,7 +54,7 @@ extension Power: CustomDebugStringConvertible {
 extension Power: CustomStringConvertible {
     /// A textual representation of this power without evaluating it.
     public var description: String {
-        let base: String = self.base.operandDescription
+        let base: String = self.base.operandDescription(in: Self.precedenceGroup, position: .left)
         let exponent: String = self.exponent < 0 ? "(\(self.exponent.description))" : self.exponent.description
         return "\(base)^\(exponent)"
     }
@@ -73,6 +73,11 @@ where Base: Hashable {}
 // MARK: - MathematicalExpression
 
 extension Power: MathematicalExpression {
+    /// The precedence and associativity of exponentiation.
+    public static var precedenceGroup: PrecedenceGroup {
+        return .init(precedence: 30, associativity: .right)
+    }
+
     /// Evaluates the base in the specified floating-point type and raises it to the stored exponent.
     ///
     /// - Parameter type: The floating-point type to use for exponentiation.

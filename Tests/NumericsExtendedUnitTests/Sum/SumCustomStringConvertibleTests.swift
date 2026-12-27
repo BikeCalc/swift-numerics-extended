@@ -21,7 +21,7 @@ internal struct SumCustomStringConvertibleTests {
             (Sum(-1, 2), "(-1) + 2"),
             (Sum(1, -2), "1 + (-2)"),
             (Sum(-1, -2), "(-1) + (-2)"),
-            (Sum(Sum(1, 2), 3), "(1 + 2) + 3"),
+            (Sum(Sum(1, 2), 3), "1 + 2 + 3"),
             (Sum(1, Sum(3, 4)), "1 + (3 + 4)")
         ] as Array<(any CustomStringConvertible & MathematicalExpression & Sendable, String)>
     )

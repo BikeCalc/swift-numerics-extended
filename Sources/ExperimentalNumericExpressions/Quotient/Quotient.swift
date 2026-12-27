@@ -53,8 +53,9 @@ extension Quotient: CustomDebugStringConvertible {
 extension Quotient: CustomStringConvertible {
     /// A textual representation of this quotient without evaluating it.
     public var description: String {
-        let dividend: String = self.dividend.operandDescription
-        let divisor: String = self.divisor.operandDescription
+        let precedenceGroup: PrecedenceGroup = Self.precedenceGroup
+        let dividend: String = self.dividend.operandDescription(in: precedenceGroup, position: .left)
+        let divisor: String = self.divisor.operandDescription(in: precedenceGroup, position: .right)
         return "\(dividend) / \(divisor)"
     }
 }
@@ -72,6 +73,11 @@ where Dividend: Hashable, Divisor: Hashable {}
 // MARK: - MathematicalExpression
 
 extension Quotient: MathematicalExpression {
+    /// The precedence and associativity of division.
+    public static var precedenceGroup: PrecedenceGroup {
+        return .init(precedence: 20, associativity: .left)
+    }
+
     /// Evaluates each operand independently and divides the dividend by the divisor.
     ///
     /// - Parameter type: The floating-point type to use for both operands and their quotient.

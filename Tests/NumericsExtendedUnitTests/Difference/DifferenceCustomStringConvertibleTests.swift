@@ -21,7 +21,7 @@ internal struct DifferenceCustomStringConvertibleTests {
             (Difference(-1, 2), "(-1) - 2"),
             (Difference(1, -2), "1 - (-2)"),
             (Difference(-1, -2), "(-1) - (-2)"),
-            (Difference(Difference(1, 2), 3), "(1 - 2) - 3"),
+            (Difference(Difference(1, 2), 3), "1 - 2 - 3"),
             (Difference(1, Difference(3, 4)), "1 - (3 - 4)")
         ] as Array<(any CustomStringConvertible & MathematicalExpression & Sendable, String)>
     )

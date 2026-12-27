@@ -53,8 +53,9 @@ extension Difference: CustomDebugStringConvertible {
 extension Difference: CustomStringConvertible {
     /// A textual representation of this difference without evaluating it.
     public var description: String {
-        let minuend: String = self.minuend.operandDescription
-        let subtrahend: String = self.subtrahend.operandDescription
+        let precedenceGroup: PrecedenceGroup = Self.precedenceGroup
+        let minuend: String = self.minuend.operandDescription(in: precedenceGroup, position: .left)
+        let subtrahend: String = self.subtrahend.operandDescription(in: precedenceGroup, position: .right)
         return "\(minuend) - \(subtrahend)"
     }
 }
@@ -72,6 +73,11 @@ where Minuend: Hashable, Subtrahend: Hashable {}
 // MARK: - MathematicalExpression
 
 extension Difference: MathematicalExpression {
+    /// The precedence and associativity of subtraction.
+    public static var precedenceGroup: PrecedenceGroup {
+        return .init(precedence: 10, associativity: .left)
+    }
+
     /// Evaluates each operand independently and subtracts the subtrahend from the minuend.
     ///
     /// - Parameter type: The floating-point type to use for both operands and their difference.

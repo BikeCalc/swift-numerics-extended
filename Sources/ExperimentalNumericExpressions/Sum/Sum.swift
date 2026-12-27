@@ -53,8 +53,9 @@ extension Sum: CustomDebugStringConvertible {
 extension Sum: CustomStringConvertible {
     /// A textual representation of this sum without evaluating it.
     public var description: String {
-        let augend: String = self.augend.operandDescription
-        let addend: String = self.addend.operandDescription
+        let precedenceGroup: PrecedenceGroup = Self.precedenceGroup
+        let augend: String = self.augend.operandDescription(in: precedenceGroup, position: .left)
+        let addend: String = self.addend.operandDescription(in: precedenceGroup, position: .right)
         return "\(augend) + \(addend)"
     }
 }
@@ -72,6 +73,11 @@ where Augend: Hashable, Addend: Hashable {}
 // MARK: - MathematicalExpression
 
 extension Sum: MathematicalExpression {
+    /// The precedence and associativity of addition.
+    public static var precedenceGroup: PrecedenceGroup {
+        return .init(precedence: 10, associativity: .left)
+    }
+
     /// Evaluates each operand independently and adds the results.
     ///
     /// - Parameter type: The floating-point type to use for both operands and their sum.
