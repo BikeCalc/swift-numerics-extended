@@ -12,6 +12,12 @@ import ExperimentalNumericProtocols
 /// A product of two mathematical expressions stored without evaluating either factor.
 public struct Product<Multiplicand, Multiplier>
 where Multiplicand: MathematicalExpression, Multiplier: MathematicalExpression {
+    /// The keys used to encode and decode a product.
+    private enum CodingKeys: String, CodingKey {
+        case multiplicand = "muld"
+        case multiplier = "mulr"
+    }
+
     /// The value being multiplied.
     public let multiplicand: Multiplicand
 
@@ -59,6 +65,11 @@ extension Product: CustomStringConvertible {
         return "\(multiplicand) * \(multiplier)"
     }
 }
+
+// MARK: - Encodable
+
+extension Product: Encodable
+where Multiplicand: Encodable, Multiplier: Encodable {}
 
 // MARK: - Equatable
 

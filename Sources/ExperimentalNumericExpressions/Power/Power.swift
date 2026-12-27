@@ -13,6 +13,12 @@ import ExperimentalNumericProtocols
 /// A mathematical expression raised to an integer exponent, stored without evaluating the power.
 public struct Power<Base, Exponent>
 where Base: MathematicalExpression, Exponent: BinaryInteger {
+    /// The keys used to encode and decode a power.
+    private enum CodingKeys: String, CodingKey {
+        case base = "bas"
+        case exponent = "exp"
+    }
+
     /// The base of this power.
     public let base: Base
 
@@ -59,6 +65,11 @@ extension Power: CustomStringConvertible {
         return "\(base)^\(exponent)"
     }
 }
+
+// MARK: - Encodable
+
+extension Power: Encodable
+where Base: Encodable, Exponent: Encodable {}
 
 // MARK: - Equatable
 

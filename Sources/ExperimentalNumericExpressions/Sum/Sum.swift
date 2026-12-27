@@ -12,6 +12,12 @@ import ExperimentalNumericProtocols
 /// A sum of two mathematical expressions stored without adding them.
 public struct Sum<Augend, Addend>
 where Augend: MathematicalExpression, Addend: MathematicalExpression {
+    /// The keys used to encode and decode a sum.
+    private enum CodingKeys: String, CodingKey {
+        case augend = "aug"
+        case addend = "add"
+    }
+
     /// The value to which the addend is added.
     public let augend: Augend
 
@@ -59,6 +65,11 @@ extension Sum: CustomStringConvertible {
         return "\(augend) + \(addend)"
     }
 }
+
+// MARK: - Encodable
+
+extension Sum: Encodable
+where Augend: Encodable, Addend: Encodable {}
 
 // MARK: - Equatable
 

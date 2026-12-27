@@ -12,6 +12,12 @@ import ExperimentalNumericProtocols
 /// A quotient of two mathematical expressions stored without performing division.
 public struct Quotient<Dividend, Divisor>
 where Dividend: MathematicalExpression, Divisor: MathematicalExpression {
+    /// The keys used to encode and decode a quotient.
+    private enum CodingKeys: String, CodingKey {
+        case dividend = "divd"
+        case divisor = "divr"
+    }
+
     /// The value being divided.
     public let dividend: Dividend
 
@@ -59,6 +65,11 @@ extension Quotient: CustomStringConvertible {
         return "\(dividend) / \(divisor)"
     }
 }
+
+// MARK: - Encodable
+
+extension Quotient: Encodable
+where Dividend: Encodable, Divisor: Encodable {}
 
 // MARK: - Equatable
 

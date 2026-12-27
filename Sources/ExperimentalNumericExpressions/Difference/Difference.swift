@@ -12,6 +12,12 @@ import ExperimentalNumericProtocols
 /// A difference of two mathematical expressions stored without subtracting them.
 public struct Difference<Minuend, Subtrahend>
 where Minuend: MathematicalExpression, Subtrahend: MathematicalExpression {
+    /// The keys used to encode and decode a difference.
+    private enum CodingKeys: String, CodingKey {
+        case minuend = "min"
+        case subtrahend = "sub"
+    }
+
     /// The value from which the subtrahend is subtracted.
     public let minuend: Minuend
 
@@ -59,6 +65,11 @@ extension Difference: CustomStringConvertible {
         return "\(minuend) - \(subtrahend)"
     }
 }
+
+// MARK: - Encodable
+
+extension Difference: Encodable
+where Minuend: Encodable, Subtrahend: Encodable {}
 
 // MARK: - Equatable
 
