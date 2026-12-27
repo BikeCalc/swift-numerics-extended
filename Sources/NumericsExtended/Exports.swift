@@ -11,6 +11,7 @@
 @_exported import ExperimentalNumericConstants
 @_exported import ExperimentalNumericExpressions
 @_exported import ExperimentalNumericProtocols
+@_exported import ExperimentalNumericTransformations
 @_exported import ExperimentalNumericTypes
 @_exported import ExternalNumericTypes
 @_exported import NumericsIntegration
