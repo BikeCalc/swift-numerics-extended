@@ -66,6 +66,11 @@ extension Product: CustomStringConvertible {
     }
 }
 
+// MARK: - Decodable
+
+extension Product: Decodable
+where Multiplicand: Decodable, Multiplier: Decodable {}
+
 // MARK: - Encodable
 
 extension Product: Encodable

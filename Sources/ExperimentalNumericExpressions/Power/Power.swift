@@ -66,6 +66,11 @@ extension Power: CustomStringConvertible {
     }
 }
 
+// MARK: - Decodable
+
+extension Power: Decodable
+where Base: Decodable, Exponent: Decodable {}
+
 // MARK: - Encodable
 
 extension Power: Encodable

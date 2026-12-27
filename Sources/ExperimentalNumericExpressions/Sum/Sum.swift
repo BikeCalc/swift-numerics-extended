@@ -66,6 +66,11 @@ extension Sum: CustomStringConvertible {
     }
 }
 
+// MARK: - Decodable
+
+extension Sum: Decodable
+where Augend: Decodable, Addend: Decodable {}
+
 // MARK: - Encodable
 
 extension Sum: Encodable

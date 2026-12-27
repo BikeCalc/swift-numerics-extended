@@ -66,6 +66,11 @@ extension Difference: CustomStringConvertible {
     }
 }
 
+// MARK: - Decodable
+
+extension Difference: Decodable
+where Minuend: Decodable, Subtrahend: Decodable {}
+
 // MARK: - Encodable
 
 extension Difference: Encodable

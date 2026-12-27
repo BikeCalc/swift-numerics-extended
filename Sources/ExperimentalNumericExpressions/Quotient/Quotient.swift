@@ -66,6 +66,11 @@ extension Quotient: CustomStringConvertible {
     }
 }
 
+// MARK: - Decodable
+
+extension Quotient: Decodable
+where Dividend: Decodable, Divisor: Decodable {}
+
 // MARK: - Encodable
 
 extension Quotient: Encodable
