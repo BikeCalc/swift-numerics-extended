@@ -1,0 +1,84 @@
+// This source file is part of the Numerics Extended open source project
+//
+// Copyright (c) 2021-2026 A. H. de Quatre Ltd. and the Numerics Extended project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+//
+// See LICENSE.md for license information
+// See CONTRIBUTORS.txt for the list of Numerics Extended project authors
+
+import CoreNumericProtocols
+import ExperimentalNumericProtocols
+
+/// An identity transformation that returns its input unchanged.
+public struct IdentityTransformation {
+    /// Creates an identity transformation.
+    public init() {}
+}
+
+// MARK: - BitwiseCopyable
+
+extension IdentityTransformation: BitwiseCopyable {}
+
+// MARK: - CustomDebugStringConvertible
+
+extension IdentityTransformation: CustomDebugStringConvertible {
+    /// A textual representation of this transformation suitable for debugging.
+    public var debugDescription: String {
+        return "\(Self.self)()"
+    }
+}
+
+// MARK: - CustomStringConvertible
+
+extension IdentityTransformation: CustomStringConvertible {
+    /// A textual representation of this transformation in function notation.
+    public var description: String {
+        return "f(x) = x"
+    }
+}
+
+// MARK: - Decodable
+
+extension IdentityTransformation: Decodable {}
+
+// MARK: - Encodable
+
+extension IdentityTransformation: Encodable {}
+
+// MARK: - Equatable
+
+extension IdentityTransformation: Equatable {}
+
+// MARK: - Hashable
+
+extension IdentityTransformation: Hashable {}
+
+// MARK: - InvertibleTransformation
+
+extension IdentityTransformation: InvertibleTransformation {
+    /// Applies the inverse identity transformation to the specified input.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The input unchanged. This method never returns `nil`.
+    public func inverseApplied<Value>(at input: Value) -> Value?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return input
+    }
+}
+
+// MARK: - MathematicalTransformation
+
+extension IdentityTransformation: MathematicalTransformation {
+    /// Applies the identity transformation to the specified input.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The input unchanged.
+    public func applied<Value>(at input: Value) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return input
+    }
+}
+
+// MARK: - Sendable
+
+extension IdentityTransformation: Sendable {}

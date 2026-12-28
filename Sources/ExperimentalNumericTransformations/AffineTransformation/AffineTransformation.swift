@@ -1,0 +1,127 @@
+// This source file is part of the Numerics Extended open source project
+//
+// Copyright (c) 2021-2026 A. H. de Quatre Ltd. and the Numerics Extended project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+//
+// See LICENSE.md for license information
+// See CONTRIBUTORS.txt for the list of Numerics Extended project authors
+
+import CoreNumericProtocols
+import ExperimentalNumericProtocols
+
+/// An affine transformation that multiplies its input by a coefficient and adds a constant.
+public struct AffineTransformation<Coefficient, Constant>
+where Coefficient: MathematicalExpression, Constant: MathematicalExpression {
+    /// The keys used to encode and decode this transformation.
+    private enum CodingKeys: String, CodingKey {
+        case coefficient = "coef"
+        case constant = "cons"
+    }
+
+    /// The expression that scales the input.
+    public let coefficient: Coefficient
+
+    /// The expression added to the scaled input.
+    public let constant: Constant
+
+    /// Creates an affine transformation with the specified coefficient and constant.
+    ///
+    /// - Parameters:
+    ///   - coefficient: The expression that scales the input.
+    ///   - constant: The expression added to the scaled input.
+    public init(
+        coefficient: Coefficient,
+        constant: Constant
+    ) {
+        self.coefficient = coefficient
+        self.constant = constant
+    }
+}
+
+// MARK: - BitwiseCopyable
+
+extension AffineTransformation: BitwiseCopyable
+where Coefficient: BitwiseCopyable, Constant: BitwiseCopyable {}
+
+// MARK: - CustomDebugStringConvertible
+
+extension AffineTransformation: CustomDebugStringConvertible {
+    /// A textual representation of this transformation suitable for debugging.
+    public var debugDescription: String {
+        let coefficient: String = .init(reflecting: self.coefficient)
+        let constant: String = .init(reflecting: self.constant)
+        return "\(Self.self)(coefficient: \(coefficient), constant: \(constant))"
+    }
+}
+
+// MARK: - CustomStringConvertible
+
+extension AffineTransformation: CustomStringConvertible {
+    /// A textual representation of this transformation in function notation.
+    public var description: String {
+        let coefficient: String = self.coefficient.parameterDescription
+        let constant: String = self.constant.parameterDescription
+        return "f(x) = \(coefficient) * x + \(constant)"
+    }
+}
+
+// MARK: - Decodable
+
+extension AffineTransformation: Decodable
+where Coefficient: Decodable, Constant: Decodable {}
+
+// MARK: - Encodable
+
+extension AffineTransformation: Encodable
+where Coefficient: Encodable, Constant: Encodable {}
+
+// MARK: - Equatable
+
+extension AffineTransformation: Equatable
+where Coefficient: Equatable, Constant: Equatable {}
+
+// MARK: - Hashable
+
+extension AffineTransformation: Hashable
+where Coefficient: Hashable, Constant: Hashable {}
+
+// MARK: - InvertibleTransformation
+
+extension AffineTransformation: InvertibleTransformation {
+    /// Applies the inverse affine transformation to the specified input.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The difference between the input and the constant divided by the coefficient, or `nil` if the
+    ///   evaluated coefficient is zero or either evaluated parameter is nonfinite.
+    public func inverseApplied<Value>(at input: Value) -> Value?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        let coefficient: Value = self.coefficient.evaluated(as: Value.self)
+        let constant: Value = self.constant.evaluated(as: Value.self)
+
+        guard coefficient.isFinite, coefficient != 0, constant.isFinite else {
+            return nil
+        }
+
+        return (input - constant) / coefficient
+    }
+}
+
+// MARK: - MathematicalTransformation
+
+extension AffineTransformation: MathematicalTransformation {
+    /// Applies the affine transformation to the specified input.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The product of the coefficient and the input plus the constant.
+    public func applied<Value>(at input: Value) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        let coefficient: Value = self.coefficient.evaluated(as: Value.self)
+        let constant: Value = self.constant.evaluated(as: Value.self)
+        return coefficient * input + constant
+    }
+}
+
+// MARK: - Sendable
+
+extension AffineTransformation: Sendable
+where Coefficient: Sendable, Constant: Sendable {}
