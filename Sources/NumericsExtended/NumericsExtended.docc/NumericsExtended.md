@@ -8,11 +8,13 @@ transformations.
 Numerics Extended provides a layered set of numeric protocols and utilities for Swift. It includes core numeric
 operators, core numeric protocols, extensions for standard library numeric protocols, standard numeric type
 conformances, and experimental numeric constants. Experimental numeric protocols include `DecimalFloatingPoint`,
-`MathematicalExpression`, `MathematicalConstant`, `MathematicalTransformation`, `Rational`, and `SymbolicInteger`. Experimental numeric types
-include `Decimal128`, `Fraction`, `Roman`, `Int4`, and `UInt4`. Experimental numeric expressions include `Sum`,
-`Difference`, `Product`, `Quotient`, `Power`, `Pi`, `Phi`,
-`NaN`, and `AnyMathematicalExpression`. Experimental numeric transformations include `LinearTransformation`
-and `AffineTransformation`.
+`InvertibleTransformation`, `MathematicalExpression`, `MathematicalConstant`, `MathematicalTransformation`,
+`Rational`, and `SymbolicInteger`.
+Experimental numeric types include `Decimal128`, `Fraction`, `Roman`, `Int4`, and `UInt4`.
+Experimental numeric expressions include `Sum`, `Difference`, `Product`, `Quotient`, `Power`, `Pi`, `Phi`,
+`NaN`, and `AnyMathematicalExpression`.
+Experimental numeric transformations include `IdentityTransformation`, `LinearTransformation`, `AffineTransformation`,
+and `InverseTransformation`.
 
 Experimental APIs may evolve across major releases.
 
@@ -72,6 +74,7 @@ Experimental APIs may evolve across major releases.
 ### Experimental Numeric Protocols
 
 - ``/ExperimentalNumericProtocols/DecimalFloatingPoint``
+- ``/ExperimentalNumericProtocols/InvertibleTransformation``
 - ``/ExperimentalNumericProtocols/MathematicalExpression``
 - ``/ExperimentalNumericProtocols/MathematicalConstant``
 - ``/ExperimentalNumericProtocols/MathematicalTransformation``
@@ -97,6 +100,13 @@ Experimental APIs may evolve across major releases.
 - ``/ExperimentalNumericExpressions/Phi``
 - ``/ExperimentalNumericExpressions/NaN``
 - ``/ExperimentalNumericExpressions/AnyMathematicalExpression``
+
+### Experimental Numeric Transformations
+
+- ``/ExperimentalNumericTransformations/IdentityTransformation``
+- ``/ExperimentalNumericTransformations/LinearTransformation``
+- ``/ExperimentalNumericTransformations/AffineTransformation``
+- ``/ExperimentalNumericTransformations/InverseTransformation``
 
 ### Wrappers
 

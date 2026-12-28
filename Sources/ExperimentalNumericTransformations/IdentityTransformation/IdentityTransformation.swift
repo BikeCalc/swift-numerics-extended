@@ -28,6 +28,15 @@ extension IdentityTransformation: CustomDebugStringConvertible {
     }
 }
 
+// MARK: - CustomInverseStringConvertible
+
+extension IdentityTransformation: CustomInverseStringConvertible {
+    /// A textual representation of the inverse in function notation.
+    package var inverseDescription: String {
+        return "f⁻¹(x) = x"
+    }
+}
+
 // MARK: - CustomStringConvertible
 
 extension IdentityTransformation: CustomStringConvertible {
@@ -56,11 +65,18 @@ extension IdentityTransformation: Hashable {}
 // MARK: - InvertibleTransformation
 
 extension IdentityTransformation: InvertibleTransformation {
+    public typealias Inverse = Self
+
+    /// The identity transformation is its own inverse.
+    public var inverse: Self.Inverse {
+        return self
+    }
+
     /// Applies the inverse identity transformation to the specified input.
     ///
     /// - Parameter input: The floating-point value to transform.
-    /// - Returns: The input unchanged. This method never returns `nil`.
-    public func inverseApplied<Value>(at input: Value) -> Value?
+    /// - Returns: The input unchanged.
+    public func inverseApplied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         return input
     }

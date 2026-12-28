@@ -1,0 +1,127 @@
+// This source file is part of the Numerics Extended open source project
+//
+// Copyright (c) 2021-2026 A. H. de Quatre Ltd. and the Numerics Extended project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+//
+// See LICENSE.md for license information
+// See CONTRIBUTORS.txt for the list of Numerics Extended project authors
+
+import CoreNumericProtocols
+import ExperimentalNumericProtocols
+
+/// A deferred inverse that preserves the original transformation and its parameters.
+///
+/// Creating the inverse does not evaluate the parameters. The input type determines whether
+/// the inverse is defined when applied.
+public struct InverseTransformation<Transformation>
+where Transformation: InvertibleTransformation {
+    /// The key used to encode and decode the original transformation.
+    private enum CodingKeys: String, CodingKey {
+        case transformation = "tran"
+    }
+
+    /// The original transformation.
+    public let transformation: Transformation
+
+    /// Creates a deferred inverse of the specified transformation.
+    ///
+    /// - Parameter transformation: The transformation to invert.
+    public init(_ transformation: Transformation) {
+        self.transformation = transformation
+    }
+}
+
+// MARK: - BitwiseCopyable
+
+extension InverseTransformation: BitwiseCopyable
+where Transformation: BitwiseCopyable {}
+
+// MARK: - CustomDebugStringConvertible
+
+extension InverseTransformation: CustomDebugStringConvertible {
+    /// A textual representation of this inverse suitable for debugging.
+    public var debugDescription: String {
+        let transformation: String = .init(reflecting: self.transformation)
+        return "\(Self.self)(\(transformation))"
+    }
+}
+
+// MARK: - CustomInverseStringConvertible
+
+extension InverseTransformation: CustomInverseStringConvertible {
+    /// A textual representation of the original transformation.
+    package var inverseDescription: String {
+        return .init(describing: self.transformation)
+    }
+}
+
+// MARK: - CustomStringConvertible
+
+extension InverseTransformation: CustomStringConvertible {
+    /// A textual representation of this inverse in function notation.
+    public var description: String {
+        if let transformation = self.transformation as? any CustomInverseStringConvertible {
+            return transformation.inverseDescription
+        }
+
+        return "f⁻¹(x), where \(self.transformation)"
+    }
+}
+
+// MARK: - Decodable
+
+extension InverseTransformation: Decodable
+where Transformation: Decodable {}
+
+// MARK: - Encodable
+
+extension InverseTransformation: Encodable
+where Transformation: Encodable {}
+
+// MARK: - Equatable
+
+extension InverseTransformation: Equatable
+where Transformation: Equatable {}
+
+// MARK: - Hashable
+
+extension InverseTransformation: Hashable
+where Transformation: Hashable {}
+
+// MARK: - InvertibleTransformation
+
+extension InverseTransformation: InvertibleTransformation {
+    public typealias Inverse = Transformation
+
+    /// The original transformation, recovered without evaluating its parameters.
+    public var inverse: Self.Inverse {
+        return self.transformation
+    }
+
+    /// Applies the original transformation to the specified input.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The result of applying the original transformation.
+    public func inverseApplied<Value>(at input: Value) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return self.transformation.applied(at: input)
+    }
+}
+
+// MARK: - MathematicalTransformation
+
+extension InverseTransformation: MathematicalTransformation {
+    /// Applies the inverse of the original transformation to the specified input.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The transformed value, or `NaN` if the evaluated parameters admit no inverse.
+    public func applied<Value>(at input: Value) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return self.transformation.inverseApplied(at: input)
+    }
+}
+
+// MARK: - Sendable
+
+extension InverseTransformation: Sendable
+where Transformation: Sendable {}

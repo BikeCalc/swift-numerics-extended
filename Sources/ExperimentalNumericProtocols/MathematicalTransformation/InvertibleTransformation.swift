@@ -8,15 +8,21 @@
 
 import CoreNumericProtocols
 
-/// A mathematical transformation that supports inverse application.
+/// A mathematical transformation that supports deferred inversion and direct inverse application.
 public protocol InvertibleTransformation: MathematicalTransformation {
+    /// The type that represents the inverse direction.
+    associatedtype Inverse: InvertibleTransformation
+
+    /// The inverse transformation, with the original parameters preserved.
+    var inverse: Self.Inverse { get }
+
     /// Applies the inverse of this transformation to the specified input.
     ///
     /// The input type determines whether the evaluated parameters admit an inverse.
     /// Rounding can prevent inverse application from recovering the original value exactly.
     ///
     /// - Parameter input: The floating-point value to transform.
-    /// - Returns: The transformed value, or `nil` if the inverse is undefined for the evaluated parameters.
-    func inverseApplied<Value>(at input: Value) -> Value?
+    /// - Returns: The transformed value, or `NaN` if the inverse is undefined for the evaluated parameters.
+    func inverseApplied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value
 }

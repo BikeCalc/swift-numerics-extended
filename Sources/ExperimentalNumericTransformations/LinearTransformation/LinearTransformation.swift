@@ -43,6 +43,15 @@ extension LinearTransformation: CustomDebugStringConvertible {
     }
 }
 
+// MARK: - CustomInverseStringConvertible
+
+extension LinearTransformation: CustomInverseStringConvertible {
+    /// A textual representation of the inverse in function notation.
+    package var inverseDescription: String {
+        return "f⁻¹(x) = x / \(self.coefficient.parameterDescription)"
+    }
+}
+
 // MARK: - CustomStringConvertible
 
 extension LinearTransformation: CustomStringConvertible {
@@ -76,16 +85,23 @@ where Coefficient: Hashable {}
 // MARK: - InvertibleTransformation
 
 extension LinearTransformation: InvertibleTransformation {
+    public typealias Inverse = InverseTransformation<Self>
+
+    /// The inverse of this transformation without evaluating its parameters.
+    public var inverse: Self.Inverse {
+        return .init(self)
+    }
+
     /// Applies the inverse linear transformation to the specified input.
     ///
     /// - Parameter input: The floating-point value to transform.
-    /// - Returns: The input divided by the coefficient, or `nil` if the evaluated coefficient is zero or nonfinite.
-    public func inverseApplied<Value>(at input: Value) -> Value?
+    /// - Returns: The input divided by the coefficient, or `NaN` if the evaluated coefficient is zero or nonfinite.
+    public func inverseApplied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         let coefficient: Value = self.coefficient.evaluated(as: Value.self)
 
         guard coefficient.isFinite, coefficient != 0 else {
-            return nil
+            return .nan
         }
 
         return input / coefficient

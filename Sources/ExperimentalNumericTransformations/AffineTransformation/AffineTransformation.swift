@@ -54,6 +54,17 @@ extension AffineTransformation: CustomDebugStringConvertible {
     }
 }
 
+// MARK: - CustomInverseStringConvertible
+
+extension AffineTransformation: CustomInverseStringConvertible {
+    /// A textual representation of the inverse in function notation.
+    package var inverseDescription: String {
+        let coefficient: String = self.coefficient.parameterDescription
+        let constant: String = self.constant.parameterDescription
+        return "f⁻¹(x) = (x - \(constant)) / \(coefficient)"
+    }
+}
+
 // MARK: - CustomStringConvertible
 
 extension AffineTransformation: CustomStringConvertible {
@@ -88,18 +99,25 @@ where Coefficient: Hashable, Constant: Hashable {}
 // MARK: - InvertibleTransformation
 
 extension AffineTransformation: InvertibleTransformation {
+    public typealias Inverse = InverseTransformation<Self>
+
+    /// The inverse of this transformation without evaluating its parameters.
+    public var inverse: Self.Inverse {
+        return .init(self)
+    }
+
     /// Applies the inverse affine transformation to the specified input.
     ///
     /// - Parameter input: The floating-point value to transform.
-    /// - Returns: The difference between the input and the constant divided by the coefficient, or `nil` if the
+    /// - Returns: The difference between the input and the constant divided by the coefficient, or `NaN` if the
     ///   evaluated coefficient is zero or either evaluated parameter is nonfinite.
-    public func inverseApplied<Value>(at input: Value) -> Value?
+    public func inverseApplied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         let coefficient: Value = self.coefficient.evaluated(as: Value.self)
         let constant: Value = self.constant.evaluated(as: Value.self)
 
         guard coefficient.isFinite, coefficient != 0, constant.isFinite else {
-            return nil
+            return .nan
         }
 
         return (input - constant) / coefficient
