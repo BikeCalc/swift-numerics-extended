@@ -19,6 +19,13 @@ public protocol MathematicalTransformation {
     func applied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value
 
+    /// Classifies the linearity of the transformation after evaluating its parameters in the specified type.
+    ///
+    /// - Parameter type: The floating-point type used to evaluate the parameters.
+    /// - Returns: The most specific classification, or `nil` if the mapping is undefined or its linearity is unknown.
+    func linearity<Value>(as type: Value.Type) -> Linearity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value
+
     /// Classifies the transformation after evaluating its parameters in the specified type.
     ///
     /// The classification describes the mathematical function over its domain. Floating-point rounding during
@@ -31,6 +38,11 @@ public protocol MathematicalTransformation {
 }
 
 extension MathematicalTransformation {
+    public func linearity<Value>(as type: Value.Type) -> Linearity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return nil
+    }
+
     public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         return nil

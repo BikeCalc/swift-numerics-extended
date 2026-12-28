@@ -120,6 +120,15 @@ extension InverseTransformation: MathematicalTransformation {
         return self.transformation.inverseApplied(at: input)
     }
 
+    public func linearity<Value>(as type: Value.Type) -> Linearity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        guard self.monotonicity(as: type) != nil else {
+            return nil
+        }
+
+        return self.transformation.linearity(as: type)
+    }
+
     public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         guard let direction: Monotonicity = self.transformation.monotonicity(as: type),

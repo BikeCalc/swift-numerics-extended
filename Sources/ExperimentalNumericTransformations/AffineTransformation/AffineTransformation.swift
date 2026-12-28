@@ -147,6 +147,18 @@ extension AffineTransformation: MathematicalTransformation {
         return coefficient * input + constant
     }
 
+    public func linearity<Value>(as type: Value.Type) -> Linearity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        let coefficient: Value = self.coefficient.evaluated(as: type)
+        let constant: Value = self.constant.evaluated(as: type)
+
+        guard coefficient.isFinite == true, constant.isFinite == true else {
+            return nil
+        }
+
+        return constant == 0 ? .linear : .affine
+    }
+
     public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         let constant: Value = self.constant.evaluated(as: type)

@@ -94,6 +94,11 @@ extension IdentityTransformation: MathematicalTransformation {
         return input
     }
 
+    public func linearity<Value>(as type: Value.Type) -> Linearity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return .linear
+    }
+
     public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         return .strictlyIncreasing

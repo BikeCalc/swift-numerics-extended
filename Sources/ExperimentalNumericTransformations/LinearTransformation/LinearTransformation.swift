@@ -121,6 +121,12 @@ extension LinearTransformation: MathematicalTransformation {
         return coefficient * input
     }
 
+    public func linearity<Value>(as type: Value.Type) -> Linearity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        let coefficient: Value = self.coefficient.evaluated(as: type)
+        return coefficient.isFinite ? .linear : nil
+    }
+
     public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         let coefficient: Value = self.coefficient.evaluated(as: type)
