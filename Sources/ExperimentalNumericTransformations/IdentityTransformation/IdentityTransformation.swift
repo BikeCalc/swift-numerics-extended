@@ -93,6 +93,11 @@ extension IdentityTransformation: MathematicalTransformation {
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         return input
     }
+
+    public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return .strictlyIncreasing
+    }
 }
 
 // MARK: - Sendable

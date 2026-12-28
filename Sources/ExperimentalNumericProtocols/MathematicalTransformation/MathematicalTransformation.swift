@@ -18,4 +18,21 @@ public protocol MathematicalTransformation {
     /// - Returns: The transformed value.
     func applied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value
+
+    /// Classifies the transformation after evaluating its parameters in the specified type.
+    ///
+    /// The classification describes the mathematical function over its domain. Floating-point rounding during
+    /// application can still produce equal results for distinct inputs.
+    ///
+    /// - Parameter type: The floating-point type used to evaluate the parameters.
+    /// - Returns: The most specific classification, or `nil` if the function is undefined or its behavior is unknown.
+    func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value
+}
+
+extension MathematicalTransformation {
+    public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return nil
+    }
 }

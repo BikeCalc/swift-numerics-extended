@@ -119,6 +119,17 @@ extension InverseTransformation: MathematicalTransformation {
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         return self.transformation.inverseApplied(at: input)
     }
+
+    public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        guard let direction: Monotonicity = self.transformation.monotonicity(as: type),
+            direction.isStrict == true
+        else {
+            return nil
+        }
+
+        return direction
+    }
 }
 
 // MARK: - Sendable

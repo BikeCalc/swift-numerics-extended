@@ -120,6 +120,21 @@ extension LinearTransformation: MathematicalTransformation {
         let coefficient: Value = self.coefficient.evaluated(as: Value.self)
         return coefficient * input
     }
+
+    public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        let coefficient: Value = self.coefficient.evaluated(as: type)
+
+        guard coefficient.isFinite == true else {
+            return nil
+        }
+
+        if coefficient == 0 {
+            return .constant
+        }
+
+        return coefficient > 0 ? .strictlyIncreasing : .strictlyDecreasing
+    }
 }
 
 // MARK: - Sendable
