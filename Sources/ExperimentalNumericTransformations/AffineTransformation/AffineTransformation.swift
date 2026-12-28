@@ -8,6 +8,7 @@
 
 import CoreNumericProtocols
 import ExperimentalNumericProtocols
+import StandardNumericTypes
 
 /// An affine transformation that multiplies its input by a coefficient and adds a constant.
 public struct AffineTransformation<Coefficient, Constant>
@@ -35,6 +36,14 @@ where Coefficient: MathematicalExpression, Constant: MathematicalExpression {
     ) {
         self.coefficient = coefficient
         self.constant = constant
+    }
+
+    /// Creates an affine transformation with a coefficient of one and the specified constant.
+    ///
+    /// - Parameter constant: The expression added to the input.
+    public init(constant: Constant)
+    where Coefficient == Int {
+        self.init(coefficient: 1, constant: constant)
     }
 }
 

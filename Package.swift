@@ -106,7 +106,8 @@ let package: Package = .init(
             name: "ExperimentalNumericTransformations",
             dependencies: [
                 "CoreNumericProtocols",
-                "ExperimentalNumericProtocols"
+                "ExperimentalNumericProtocols",
+                "StandardNumericTypes"
             ]
         ),
         .target(
