@@ -120,9 +120,15 @@ extension InverseTransformation: MathematicalTransformation {
         return self.transformation.inverseApplied(at: input)
     }
 
+    public func isInjective<Value>(as type: Value.Type) -> Bool?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        // An inverse is injective on the original mapping's image whenever it exists.
+        return self.transformation.isInjective(as: type) == true ? true : nil
+    }
+
     public func linearity<Value>(as type: Value.Type) -> Linearity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        guard self.monotonicity(as: type) != nil else {
+        guard self.isInjective(as: type) == true else {
             return nil
         }
 

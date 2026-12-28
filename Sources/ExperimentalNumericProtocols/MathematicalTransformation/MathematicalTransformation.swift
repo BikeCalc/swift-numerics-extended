@@ -19,6 +19,20 @@ public protocol MathematicalTransformation {
     func applied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value
 
+    /// Indicates whether distinct inputs in the domain always have distinct mathematical outputs.
+    ///
+    /// Parameters are evaluated in the specified type. Rounding during application can still produce
+    /// equal floating-point results for distinct inputs.
+    ///
+    /// The default implementation infers injectivity from monotonicity. Nonmonotonic transformations
+    /// can provide their own classification.
+    ///
+    /// - Parameter type: The floating-point type used to evaluate the parameters.
+    /// - Returns: `true` if the mapping is injective, `false` if distinct inputs share an output,
+    ///   or `nil` if the mapping is undefined or its injectivity is unknown.
+    func isInjective<Value>(as type: Value.Type) -> Bool?
+    where Value: FloatingPoint & Raisable, Value.Power == Value
+
     /// Classifies the linearity of the transformation after evaluating its parameters in the specified type.
     ///
     /// - Parameter type: The floating-point type used to evaluate the parameters.
@@ -38,6 +52,18 @@ public protocol MathematicalTransformation {
 }
 
 extension MathematicalTransformation {
+    public func isInjective<Value>(as type: Value.Type) -> Bool?
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        switch self.monotonicity(as: type) {
+        case .strictlyIncreasing, .strictlyDecreasing:
+            return true
+        case .nondecreasing, .constant, .nonincreasing:
+            return false
+        case .nonmonotonic, nil:
+            return nil
+        }
+    }
+
     public func linearity<Value>(as type: Value.Type) -> Linearity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         return nil
