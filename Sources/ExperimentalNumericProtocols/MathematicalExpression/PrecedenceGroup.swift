@@ -7,8 +7,9 @@
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
 /// The precedence and associativity used to group mathematical expressions.
-public struct PrecedenceGroup: Equatable, Sendable {
+public struct PrecedenceGroup {
     /// The order in which operators of equal precedence group their operands.
+    @frozen
     public enum Associativity: Equatable, Sendable {
         /// Operators group from left to right.
         case left
@@ -39,3 +40,11 @@ public struct PrecedenceGroup: Equatable, Sendable {
         self.associativity = associativity
     }
 }
+
+// MARK: - Equatable
+
+extension PrecedenceGroup: Equatable {}
+
+// MARK: - Sendable
+
+extension PrecedenceGroup: Sendable {}
