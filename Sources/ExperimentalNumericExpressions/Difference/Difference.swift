@@ -14,7 +14,10 @@ public struct Difference<Minuend, Subtrahend>
 where Minuend: MathematicalExpression, Subtrahend: MathematicalExpression {
     /// The keys used to encode and decode a difference.
     private enum CodingKeys: String, CodingKey {
+        /// The value from which the subtrahend is subtracted.
         case minuend = "min"
+
+        /// The value subtracted from the minuend.
         case subtrahend = "sub"
     }
 

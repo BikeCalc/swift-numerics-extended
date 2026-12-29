@@ -14,7 +14,10 @@ public struct Sum<Augend, Addend>
 where Augend: MathematicalExpression, Addend: MathematicalExpression {
     /// The keys used to encode and decode a sum.
     private enum CodingKeys: String, CodingKey {
+        /// The value to which the addend is added.
         case augend = "aug"
+
+        /// The value added to the augend.
         case addend = "add"
     }
 

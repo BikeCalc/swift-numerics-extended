@@ -14,7 +14,10 @@ public struct Product<Multiplicand, Multiplier>
 where Multiplicand: MathematicalExpression, Multiplier: MathematicalExpression {
     /// The keys used to encode and decode a product.
     private enum CodingKeys: String, CodingKey {
+        /// The value being multiplied.
         case multiplicand = "muld"
+
+        /// The value by which the multiplicand is multiplied.
         case multiplier = "mulr"
     }
 

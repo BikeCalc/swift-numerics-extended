@@ -14,7 +14,10 @@ public struct Quotient<Dividend, Divisor>
 where Dividend: MathematicalExpression, Divisor: MathematicalExpression {
     /// The keys used to encode and decode a quotient.
     private enum CodingKeys: String, CodingKey {
+        /// The value being divided.
         case dividend = "divd"
+
+        /// The value by which the dividend is divided.
         case divisor = "divr"
     }
 

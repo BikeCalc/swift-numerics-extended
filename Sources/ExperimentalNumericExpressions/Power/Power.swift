@@ -15,7 +15,10 @@ public struct Power<Base, Exponent>
 where Base: MathematicalExpression, Exponent: BinaryInteger {
     /// The keys used to encode and decode a power.
     private enum CodingKeys: String, CodingKey {
+        /// The base of this power.
         case base = "bas"
+
+        /// The exponent of this power.
         case exponent = "exp"
     }
 
