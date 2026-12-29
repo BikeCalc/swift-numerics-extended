@@ -106,6 +106,7 @@ let package: Package = .init(
             name: "ExperimentalNumericTransformations",
             dependencies: [
                 "CoreNumericProtocols",
+                "ExperimentalNumericExpressions",
                 "ExperimentalNumericProtocols",
                 "StandardNumericTypes"
             ]
@@ -187,6 +188,7 @@ let package: Package = .init(
         .testTarget(
             name: "NumericsExtendedUnitTests",
             dependencies: [
+                "ExperimentalNumericTransformations",
                 "NumericsExtended",
                 "NumericsExtendedTestSupport"
             ]

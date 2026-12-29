@@ -6,11 +6,16 @@
 // See LICENSE.md for license information
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
+import ExperimentalNumericExpressions
 import ExperimentalNumericProtocols
 
 extension MathematicalExpression {
     /// A textual representation of this parameter for use in a transformation formula.
     internal var parameterDescription: String {
+        if let erased = self as? AnyMathematicalExpression {
+            return erased.expression.parameterDescription
+        }
+
         let description: String = .init(describing: self)
         let precedenceGroup: PrecedenceGroup = Self.precedenceGroup
 
