@@ -15,7 +15,10 @@ public struct AffineTransformation<Coefficient, Constant>
 where Coefficient: MathematicalExpression, Constant: MathematicalExpression {
     /// The keys used to encode and decode this transformation.
     private enum CodingKeys: String, CodingKey {
+        /// The coefficient that multiplies the input.
         case coefficient = "coef"
+
+        /// The constant added to the scaled input.
         case constant = "cons"
     }
 

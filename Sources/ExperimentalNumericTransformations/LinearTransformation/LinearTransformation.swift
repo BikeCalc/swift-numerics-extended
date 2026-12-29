@@ -14,6 +14,7 @@ public struct LinearTransformation<Coefficient>
 where Coefficient: MathematicalExpression {
     /// The keys used to encode and decode this transformation.
     private enum CodingKeys: String, CodingKey {
+        /// The coefficient that multiplies the input.
         case coefficient = "coef"
     }
 

@@ -17,6 +17,7 @@ public struct InverseTransformation<Transformation>
 where Transformation: InvertibleTransformation {
     /// The key used to encode and decode the original transformation.
     private enum CodingKeys: String, CodingKey {
+        /// The original transformation whose inverse is represented.
         case transformation = "tran"
     }
 
