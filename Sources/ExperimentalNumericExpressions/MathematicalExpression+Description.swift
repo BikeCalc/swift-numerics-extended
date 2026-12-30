@@ -8,15 +8,6 @@
 
 import ExperimentalNumericProtocols
 
-/// The position of an operand relative to its operator.
-internal enum OperandPosition {
-    /// The operand precedes the operator.
-    case left
-
-    /// The operand follows the operator.
-    case right
-}
-
 extension MathematicalExpression {
     /// Formats this operand relative to the enclosing operator.
     ///
@@ -28,6 +19,10 @@ extension MathematicalExpression {
         in parentPrecedenceGroup: PrecedenceGroup,
         position: OperandPosition
     ) -> String {
+        if let erased = self as? AnyMathematicalExpression {
+            return erased.expression.operandDescription(in: parentPrecedenceGroup, position: position)
+        }
+
         let description: String = .init(describing: self)
         let precedenceGroup: PrecedenceGroup = Self.precedenceGroup
 

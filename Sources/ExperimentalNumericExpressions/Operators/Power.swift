@@ -107,6 +107,26 @@ where Base: Decodable, Exponent: Decodable {
         let base: Base = try nestedContainer.decode(Base.self, forKey: .base)
         return (base, nestedContainer)
     }
+
+    /// Decodes a power while preserving exponents outside the range of `Int`.
+    ///
+    /// - Parameter decoder: The decoder containing the tagged power.
+    /// - Returns: A type-erased power with the decoded base and integer exponent.
+    /// - Throws: A decoding error if either operand is invalid.
+    internal static func decodeExpression(
+        from decoder: any Decoder
+    ) throws -> AnyMathematicalExpression
+    where Base == AnyMathematicalExpression, Exponent == Int {
+        let (base, nestedContainer) = try Self.decodeOperands(from: decoder)
+        let exponent: any BinaryInteger & Encodable & Sendable = try nestedContainer.decodeInteger(forKey: .exponent)
+
+        func power<Integer>(_ exponent: Integer) -> AnyMathematicalExpression
+        where Integer: BinaryInteger & Encodable & Sendable {
+            return .init(Power<Base, Integer>(base, exponent))
+        }
+
+        return power(exponent)
+    }
 }
 
 // MARK: - Encodable

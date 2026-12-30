@@ -27,6 +27,14 @@ extension Pi: CustomStringConvertible {
     }
 }
 
+// MARK: - Decodable
+
+extension Pi: Decodable {}
+
+// MARK: - Encodable
+
+extension Pi: Encodable {}
+
 // MARK: - MathematicalConstant
 
 extension Pi: MathematicalConstant {

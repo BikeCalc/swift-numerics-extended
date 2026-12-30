@@ -27,6 +27,14 @@ extension NaN: CustomStringConvertible {
     }
 }
 
+// MARK: - Decodable
+
+extension NaN: Decodable {}
+
+// MARK: - Encodable
+
+extension NaN: Encodable {}
+
 // MARK: - MathematicalConstant
 
 extension NaN: MathematicalConstant {

@@ -23,3 +23,34 @@ extension MathematicalConstant {
         return .init(precedence: .max, associativity: .none)
     }
 }
+
+extension MathematicalConstant
+where Self: Decodable {
+    /// Decodes the expression by its name.
+    ///
+    /// - Parameter decoder: The decoder containing the expression.
+    /// - Throws: A decoding error if the constant name is missing or incorrect.
+    public init(from decoder: any Decoder) throws {
+        let container: any SingleValueDecodingContainer = try decoder.singleValueContainer()
+        guard try container.decode(String.self) == Self.name else {
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Expected the expression named \(Self.name)."
+            )
+        }
+
+        self.init()
+    }
+}
+
+extension MathematicalConstant
+where Self: Encodable {
+    /// Encodes the expression's name without evaluating it.
+    ///
+    /// - Parameter encoder: The encoder receiving the expression.
+    /// - Throws: An encoding error if the name cannot be encoded.
+    public func encode(to encoder: any Encoder) throws {
+        var container: any SingleValueEncodingContainer = encoder.singleValueContainer()
+        try container.encode(Self.name)
+    }
+}
