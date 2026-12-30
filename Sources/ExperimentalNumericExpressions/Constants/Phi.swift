@@ -27,6 +27,14 @@ extension Phi: CustomStringConvertible {
     }
 }
 
+// MARK: - Decodable
+
+extension Phi: Decodable {}
+
+// MARK: - Encodable
+
+extension Phi: Encodable {}
+
 // MARK: - MathematicalConstant
 
 extension Phi: MathematicalConstant {
