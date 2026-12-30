@@ -19,10 +19,10 @@ internal struct SumEncodableTests {
     @Test(
         "Encode to JSON succeeds",
         arguments: [
-            (.init(1, 2), #"{"add":2,"aug":1}"#),
-            (.init(-1, 2), #"{"add":2,"aug":-1}"#),
-            (.init(1, -2), #"{"add":-2,"aug":1}"#),
-            (.init(-1, -2), #"{"add":-2,"aug":-1}"#)
+            (.init(1, 2), #"{"sum":{"add":2,"aug":1}}"#),
+            (.init(-1, 2), #"{"sum":{"add":2,"aug":-1}}"#),
+            (.init(1, -2), #"{"sum":{"add":-2,"aug":1}}"#),
+            (.init(-1, -2), #"{"sum":{"add":-2,"aug":-1}}"#)
         ] as Array<(Sum<Int, Int>, String)>
     )
     internal func encodeToJSONSucceeds(

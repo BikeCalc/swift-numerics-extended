@@ -13,8 +13,14 @@ import ExperimentalNumericProtocols
 /// A mathematical expression raised to an integer exponent, stored without evaluating the power.
 public struct Power<Base, Exponent>
 where Base: MathematicalExpression, Exponent: BinaryInteger {
-    /// The keys used to encode and decode a power.
-    private enum CodingKeys: String, CodingKey {
+    /// The key identifying a power.
+    internal enum CodingKeys: String, CodingKey {
+        /// The operands of this power.
+        case power = "pow"
+    }
+
+    /// The keys used to encode and decode the operands of a power.
+    private enum NestedCodingKeys: String, CodingKey {
         /// The base of this power.
         case base = "bas"
 
@@ -72,12 +78,44 @@ extension Power: CustomStringConvertible {
 // MARK: - Decodable
 
 extension Power: Decodable
-where Base: Decodable, Exponent: Decodable {}
+where Base: Decodable, Exponent: Decodable {
+    /// Decodes the operands of a tagged power.
+    ///
+    /// - Parameter decoder: The decoder containing the expression.
+    /// - Throws: A decoding error if the tag or either operand is invalid.
+    public init(from decoder: any Decoder) throws {
+        let container: KeyedDecodingContainer<Self.CodingKeys> = try decoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        let nestedContainer: KeyedDecodingContainer<Self.NestedCodingKeys> = try container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .power
+        )
+        self.base = try nestedContainer.decode(Base.self, forKey: .base)
+        self.exponent = try nestedContainer.decode(Exponent.self, forKey: .exponent)
+    }
+}
 
 // MARK: - Encodable
 
 extension Power: Encodable
-where Base: Encodable, Exponent: Encodable {}
+where Base: Encodable, Exponent: Encodable {
+    /// Encodes the operands under the power tag.
+    ///
+    /// - Parameter encoder: The encoder receiving the expression.
+    /// - Throws: An encoding error if either operand cannot be encoded.
+    public func encode(to encoder: any Encoder) throws {
+        var container: KeyedEncodingContainer<Self.CodingKeys> = encoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        var nestedContainer: KeyedEncodingContainer<Self.NestedCodingKeys> = container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .power
+        )
+        try nestedContainer.encode(self.base, forKey: .base)
+        try nestedContainer.encode(self.exponent, forKey: .exponent)
+    }
+}
 
 // MARK: - Equatable
 

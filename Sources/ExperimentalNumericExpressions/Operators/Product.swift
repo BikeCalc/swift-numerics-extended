@@ -12,8 +12,14 @@ import ExperimentalNumericProtocols
 /// A product of two mathematical expressions stored without evaluating either factor.
 public struct Product<Multiplicand, Multiplier>
 where Multiplicand: MathematicalExpression, Multiplier: MathematicalExpression {
-    /// The keys used to encode and decode a product.
-    private enum CodingKeys: String, CodingKey {
+    /// The key identifying a product.
+    internal enum CodingKeys: String, CodingKey {
+        /// The operands of this product.
+        case product = "pro"
+    }
+
+    /// The keys used to encode and decode the operands of a product.
+    private enum NestedCodingKeys: String, CodingKey {
         /// The value being multiplied.
         case multiplicand = "muld"
 
@@ -72,12 +78,44 @@ extension Product: CustomStringConvertible {
 // MARK: - Decodable
 
 extension Product: Decodable
-where Multiplicand: Decodable, Multiplier: Decodable {}
+where Multiplicand: Decodable, Multiplier: Decodable {
+    /// Decodes the operands of a tagged product.
+    ///
+    /// - Parameter decoder: The decoder containing the expression.
+    /// - Throws: A decoding error if the tag or either operand is invalid.
+    public init(from decoder: any Decoder) throws {
+        let container: KeyedDecodingContainer<Self.CodingKeys> = try decoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        let nestedContainer: KeyedDecodingContainer<Self.NestedCodingKeys> = try container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .product
+        )
+        self.multiplicand = try nestedContainer.decode(Multiplicand.self, forKey: .multiplicand)
+        self.multiplier = try nestedContainer.decode(Multiplier.self, forKey: .multiplier)
+    }
+}
 
 // MARK: - Encodable
 
 extension Product: Encodable
-where Multiplicand: Encodable, Multiplier: Encodable {}
+where Multiplicand: Encodable, Multiplier: Encodable {
+    /// Encodes the operands under the product tag.
+    ///
+    /// - Parameter encoder: The encoder receiving the expression.
+    /// - Throws: An encoding error if either operand cannot be encoded.
+    public func encode(to encoder: any Encoder) throws {
+        var container: KeyedEncodingContainer<Self.CodingKeys> = encoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        var nestedContainer: KeyedEncodingContainer<Self.NestedCodingKeys> = container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .product
+        )
+        try nestedContainer.encode(self.multiplicand, forKey: .multiplicand)
+        try nestedContainer.encode(self.multiplier, forKey: .multiplier)
+    }
+}
 
 // MARK: - Equatable
 

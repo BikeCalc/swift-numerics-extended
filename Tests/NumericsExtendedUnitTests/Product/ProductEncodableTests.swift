@@ -19,10 +19,10 @@ internal struct ProductEncodableTests {
     @Test(
         "Encode to JSON succeeds",
         arguments: [
-            (.init(1, 2), #"{"muld":1,"mulr":2}"#),
-            (.init(-1, 2), #"{"muld":-1,"mulr":2}"#),
-            (.init(1, -2), #"{"muld":1,"mulr":-2}"#),
-            (.init(-1, -2), #"{"muld":-1,"mulr":-2}"#)
+            (.init(1, 2), #"{"pro":{"muld":1,"mulr":2}}"#),
+            (.init(-1, 2), #"{"pro":{"muld":-1,"mulr":2}}"#),
+            (.init(1, -2), #"{"pro":{"muld":1,"mulr":-2}}"#),
+            (.init(-1, -2), #"{"pro":{"muld":-1,"mulr":-2}}"#)
         ] as Array<(Product<Int, Int>, String)>
     )
     internal func encodeToJSONSucceeds(

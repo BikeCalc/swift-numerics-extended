@@ -19,10 +19,10 @@ internal struct QuotientEncodableTests {
     @Test(
         "Encode to JSON succeeds",
         arguments: [
-            (.init(1, 2), #"{"divd":1,"divr":2}"#),
-            (.init(-1, 2), #"{"divd":-1,"divr":2}"#),
-            (.init(1, -2), #"{"divd":1,"divr":-2}"#),
-            (.init(-1, -2), #"{"divd":-1,"divr":-2}"#)
+            (.init(1, 2), #"{"quo":{"divd":1,"divr":2}}"#),
+            (.init(-1, 2), #"{"quo":{"divd":-1,"divr":2}}"#),
+            (.init(1, -2), #"{"quo":{"divd":1,"divr":-2}}"#),
+            (.init(-1, -2), #"{"quo":{"divd":-1,"divr":-2}}"#)
         ] as Array<(Quotient<Int, Int>, String)>
     )
     internal func encodeToJSONSucceeds(

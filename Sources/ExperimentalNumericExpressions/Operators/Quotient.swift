@@ -12,8 +12,14 @@ import ExperimentalNumericProtocols
 /// A quotient of two mathematical expressions stored without performing division.
 public struct Quotient<Dividend, Divisor>
 where Dividend: MathematicalExpression, Divisor: MathematicalExpression {
-    /// The keys used to encode and decode a quotient.
-    private enum CodingKeys: String, CodingKey {
+    /// The key identifying a quotient.
+    internal enum CodingKeys: String, CodingKey {
+        /// The operands of this quotient.
+        case quotient = "quo"
+    }
+
+    /// The keys used to encode and decode the operands of a quotient.
+    private enum NestedCodingKeys: String, CodingKey {
         /// The value being divided.
         case dividend = "divd"
 
@@ -72,12 +78,44 @@ extension Quotient: CustomStringConvertible {
 // MARK: - Decodable
 
 extension Quotient: Decodable
-where Dividend: Decodable, Divisor: Decodable {}
+where Dividend: Decodable, Divisor: Decodable {
+    /// Decodes the operands of a tagged quotient.
+    ///
+    /// - Parameter decoder: The decoder containing the expression.
+    /// - Throws: A decoding error if the tag or either operand is invalid.
+    public init(from decoder: any Decoder) throws {
+        let container: KeyedDecodingContainer<Self.CodingKeys> = try decoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        let nestedContainer: KeyedDecodingContainer<Self.NestedCodingKeys> = try container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .quotient
+        )
+        self.dividend = try nestedContainer.decode(Dividend.self, forKey: .dividend)
+        self.divisor = try nestedContainer.decode(Divisor.self, forKey: .divisor)
+    }
+}
 
 // MARK: - Encodable
 
 extension Quotient: Encodable
-where Dividend: Encodable, Divisor: Encodable {}
+where Dividend: Encodable, Divisor: Encodable {
+    /// Encodes the operands under the quotient tag.
+    ///
+    /// - Parameter encoder: The encoder receiving the expression.
+    /// - Throws: An encoding error if either operand cannot be encoded.
+    public func encode(to encoder: any Encoder) throws {
+        var container: KeyedEncodingContainer<Self.CodingKeys> = encoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        var nestedContainer: KeyedEncodingContainer<Self.NestedCodingKeys> = container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .quotient
+        )
+        try nestedContainer.encode(self.dividend, forKey: .dividend)
+        try nestedContainer.encode(self.divisor, forKey: .divisor)
+    }
+}
 
 // MARK: - Equatable
 

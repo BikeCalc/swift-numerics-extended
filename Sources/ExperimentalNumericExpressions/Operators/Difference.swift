@@ -12,8 +12,14 @@ import ExperimentalNumericProtocols
 /// A difference of two mathematical expressions stored without subtracting them.
 public struct Difference<Minuend, Subtrahend>
 where Minuend: MathematicalExpression, Subtrahend: MathematicalExpression {
-    /// The keys used to encode and decode a difference.
-    private enum CodingKeys: String, CodingKey {
+    /// The key identifying a difference.
+    internal enum CodingKeys: String, CodingKey {
+        /// The operands of this difference.
+        case difference = "dif"
+    }
+
+    /// The keys used to encode and decode the operands of a difference.
+    private enum NestedCodingKeys: String, CodingKey {
         /// The value from which the subtrahend is subtracted.
         case minuend = "min"
 
@@ -72,12 +78,44 @@ extension Difference: CustomStringConvertible {
 // MARK: - Decodable
 
 extension Difference: Decodable
-where Minuend: Decodable, Subtrahend: Decodable {}
+where Minuend: Decodable, Subtrahend: Decodable {
+    /// Decodes the operands of a tagged difference.
+    ///
+    /// - Parameter decoder: The decoder containing the expression.
+    /// - Throws: A decoding error if the tag or either operand is invalid.
+    public init(from decoder: any Decoder) throws {
+        let container: KeyedDecodingContainer<Self.CodingKeys> = try decoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        let nestedContainer: KeyedDecodingContainer<Self.NestedCodingKeys> = try container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .difference
+        )
+        self.minuend = try nestedContainer.decode(Minuend.self, forKey: .minuend)
+        self.subtrahend = try nestedContainer.decode(Subtrahend.self, forKey: .subtrahend)
+    }
+}
 
 // MARK: - Encodable
 
 extension Difference: Encodable
-where Minuend: Encodable, Subtrahend: Encodable {}
+where Minuend: Encodable, Subtrahend: Encodable {
+    /// Encodes the operands under the difference tag.
+    ///
+    /// - Parameter encoder: The encoder receiving the expression.
+    /// - Throws: An encoding error if either operand cannot be encoded.
+    public func encode(to encoder: any Encoder) throws {
+        var container: KeyedEncodingContainer<Self.CodingKeys> = encoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        var nestedContainer: KeyedEncodingContainer<Self.NestedCodingKeys> = container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .difference
+        )
+        try nestedContainer.encode(self.minuend, forKey: .minuend)
+        try nestedContainer.encode(self.subtrahend, forKey: .subtrahend)
+    }
+}
 
 // MARK: - Equatable
 

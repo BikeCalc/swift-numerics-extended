@@ -19,10 +19,11 @@ internal struct QuotientDecodableTests {
     @Test(
         "Decode from JSON succeeds",
         arguments: [
-            (#"{"divd":1,"divr":2}"#, .init(1, 2)),
-            (#"{"divd":-1,"divr":2}"#, .init(-1, 2)),
-            (#"{"divd":1,"divr":-2}"#, .init(1, -2)),
-            (#"{"divd":-1,"divr":-2}"#, .init(-1, -2))
+            (#"{"quo":{"divd":1,"divr":2}}"#, .init(1, 2)),
+            (#"{"quo":{"divd":-1,"divr":2}}"#, .init(-1, 2)),
+            (#"{"quo":{"divd":1,"divr":-2}}"#, .init(1, -2)),
+            (#"{"quo":{"divd":-1,"divr":-2}}"#, .init(-1, -2)),
+            (#"{"quo":{"divd":1,"divr":2},"other":1}"#, .init(1, 2))
         ] as Array<(String, Quotient<Int, Int>)>
     )
     internal func decodeFromJSONSucceeds(
@@ -40,10 +41,10 @@ internal struct QuotientDecodableTests {
     @Test(
         "Decode from JSON throws",
         arguments: [
-            #"{"divd":1}"#,
-            #"{"divr":2}"#,
-            #"{"divd":"1","divr":2}"#,
-            #"{"divd":1,"divr":"2"}"#,
+            #"{"quo":{"divd":1}}"#,
+            #"{"quo":{"divr":2}}"#,
+            #"{"quo":{"divd":"1","divr":2}}"#,
+            #"{"quo":{"divd":1,"divr":"2"}}"#,
             #"[1,2]"#,
             #"true"#
         ] as Array<String>

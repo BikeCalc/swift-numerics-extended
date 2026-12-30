@@ -19,10 +19,11 @@ internal struct SumDecodableTests {
     @Test(
         "Decode from JSON succeeds",
         arguments: [
-            (#"{"aug":1,"add":2}"#, .init(1, 2)),
-            (#"{"aug":-1,"add":2}"#, .init(-1, 2)),
-            (#"{"aug":1,"add":-2}"#, .init(1, -2)),
-            (#"{"aug":-1,"add":-2}"#, .init(-1, -2))
+            (#"{"sum":{"aug":1,"add":2}}"#, .init(1, 2)),
+            (#"{"sum":{"aug":-1,"add":2}}"#, .init(-1, 2)),
+            (#"{"sum":{"aug":1,"add":-2}}"#, .init(1, -2)),
+            (#"{"sum":{"aug":-1,"add":-2}}"#, .init(-1, -2)),
+            (#"{"sum":{"aug":1,"add":2},"other":1}"#, .init(1, 2))
         ] as Array<(String, Sum<Int, Int>)>
     )
     internal func decodeFromJSONSucceeds(
@@ -40,10 +41,10 @@ internal struct SumDecodableTests {
     @Test(
         "Decode from JSON throws",
         arguments: [
-            #"{"aug":1}"#,
-            #"{"add":2}"#,
-            #"{"aug":"1","add":2}"#,
-            #"{"aug":1,"add":"2"}"#,
+            #"{"sum":{"aug":1}}"#,
+            #"{"sum":{"add":2}}"#,
+            #"{"sum":{"aug":"1","add":2}}"#,
+            #"{"sum":{"aug":1,"add":"2"}}"#,
             #"[1,2]"#,
             #"true"#
         ] as Array<String>

@@ -12,8 +12,14 @@ import ExperimentalNumericProtocols
 /// A sum of two mathematical expressions stored without adding them.
 public struct Sum<Augend, Addend>
 where Augend: MathematicalExpression, Addend: MathematicalExpression {
-    /// The keys used to encode and decode a sum.
-    private enum CodingKeys: String, CodingKey {
+    /// The key identifying a sum.
+    internal enum CodingKeys: String, CodingKey {
+        /// The operands of this sum.
+        case sum = "sum"
+    }
+
+    /// The keys used to encode and decode the operands of a sum.
+    private enum NestedCodingKeys: String, CodingKey {
         /// The value to which the addend is added.
         case augend = "aug"
 
@@ -72,12 +78,44 @@ extension Sum: CustomStringConvertible {
 // MARK: - Decodable
 
 extension Sum: Decodable
-where Augend: Decodable, Addend: Decodable {}
+where Augend: Decodable, Addend: Decodable {
+    /// Decodes the operands of a tagged sum.
+    ///
+    /// - Parameter decoder: The decoder containing the expression.
+    /// - Throws: A decoding error if the tag or either operand is invalid.
+    public init(from decoder: any Decoder) throws {
+        let container: KeyedDecodingContainer<Self.CodingKeys> = try decoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        let nestedContainer: KeyedDecodingContainer<Self.NestedCodingKeys> = try container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .sum
+        )
+        self.augend = try nestedContainer.decode(Augend.self, forKey: .augend)
+        self.addend = try nestedContainer.decode(Addend.self, forKey: .addend)
+    }
+}
 
 // MARK: - Encodable
 
 extension Sum: Encodable
-where Augend: Encodable, Addend: Encodable {}
+where Augend: Encodable, Addend: Encodable {
+    /// Encodes the operands under the sum tag.
+    ///
+    /// - Parameter encoder: The encoder receiving the expression.
+    /// - Throws: An encoding error if either operand cannot be encoded.
+    public func encode(to encoder: any Encoder) throws {
+        var container: KeyedEncodingContainer<Self.CodingKeys> = encoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        var nestedContainer: KeyedEncodingContainer<Self.NestedCodingKeys> = container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .sum
+        )
+        try nestedContainer.encode(self.augend, forKey: .augend)
+        try nestedContainer.encode(self.addend, forKey: .addend)
+    }
+}
 
 // MARK: - Equatable
 

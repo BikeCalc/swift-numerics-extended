@@ -19,10 +19,10 @@ internal struct DifferenceEncodableTests {
     @Test(
         "Encode to JSON succeeds",
         arguments: [
-            (.init(1, 2), #"{"min":1,"sub":2}"#),
-            (.init(-1, 2), #"{"min":-1,"sub":2}"#),
-            (.init(1, -2), #"{"min":1,"sub":-2}"#),
-            (.init(-1, -2), #"{"min":-1,"sub":-2}"#)
+            (.init(1, 2), #"{"dif":{"min":1,"sub":2}}"#),
+            (.init(-1, 2), #"{"dif":{"min":-1,"sub":2}}"#),
+            (.init(1, -2), #"{"dif":{"min":1,"sub":-2}}"#),
+            (.init(-1, -2), #"{"dif":{"min":-1,"sub":-2}}"#)
         ] as Array<(Difference<Int, Int>, String)>
     )
     internal func encodeToJSONSucceeds(
