@@ -132,6 +132,10 @@ extension AffineTransformation: InvertibleTransformation {
             return .nan
         }
 
+        if constant.isZero == true {
+            return input / coefficient
+        }
+
         return (input - constant) / coefficient
     }
 }
@@ -147,6 +151,11 @@ extension AffineTransformation: MathematicalTransformation {
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         let coefficient: Value = self.coefficient.evaluated(as: Value.self)
         let constant: Value = self.constant.evaluated(as: Value.self)
+
+        if constant.isZero == true {
+            return coefficient * input
+        }
+
         return coefficient * input + constant
     }
 
