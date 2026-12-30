@@ -19,11 +19,11 @@ internal struct PowerDecodableTests {
     @Test(
         "Decode from JSON succeeds",
         arguments: [
-            (#"{"pow":{"bas":1,"exp":2}}"#, .init(1, 2)),
-            (#"{"pow":{"bas":-1,"exp":2}}"#, .init(-1, 2)),
-            (#"{"pow":{"bas":1,"exp":-2}}"#, .init(1, -2)),
-            (#"{"pow":{"bas":-1,"exp":-2}}"#, .init(-1, -2)),
-            (#"{"pow":{"bas":1,"exp":2},"other":1}"#, .init(1, 2))
+            (#"{"pow":{"base":1,"exp":2}}"#, .init(1, 2)),
+            (#"{"pow":{"base":-1,"exp":2}}"#, .init(-1, 2)),
+            (#"{"pow":{"base":1,"exp":-2}}"#, .init(1, -2)),
+            (#"{"pow":{"base":-1,"exp":-2}}"#, .init(-1, -2)),
+            (#"{"pow":{"base":1,"exp":2},"other":1}"#, .init(1, 2))
         ] as Array<(String, Power<Int, Int>)>
     )
     internal func decodeFromJSONSucceeds(
@@ -41,10 +41,10 @@ internal struct PowerDecodableTests {
     @Test(
         "Decode from JSON throws",
         arguments: [
-            #"{"pow":{"bas":1}}"#,
+            #"{"pow":{"base":1}}"#,
             #"{"pow":{"exp":2}}"#,
-            #"{"pow":{"bas":"1","exp":2}}"#,
-            #"{"pow":{"bas":1,"exp":"2"}}"#,
+            #"{"pow":{"base":"1","exp":2}}"#,
+            #"{"pow":{"base":1,"exp":"2"}}"#,
             #"[1,2]"#,
             #"true"#
         ] as Array<String>

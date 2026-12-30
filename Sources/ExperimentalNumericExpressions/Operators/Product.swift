@@ -15,7 +15,7 @@ where Multiplicand: MathematicalExpression, Multiplier: MathematicalExpression {
     /// The key identifying a product.
     internal enum CodingKeys: String, CodingKey {
         /// The operands of this product.
-        case product = "pro"
+        case product = "prod"
     }
 
     /// The keys used to encode and decode the operands of a product.

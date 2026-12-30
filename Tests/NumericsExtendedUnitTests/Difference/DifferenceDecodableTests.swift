@@ -19,11 +19,11 @@ internal struct DifferenceDecodableTests {
     @Test(
         "Decode from JSON succeeds",
         arguments: [
-            (#"{"dif":{"min":1,"sub":2}}"#, .init(1, 2)),
-            (#"{"dif":{"min":-1,"sub":2}}"#, .init(-1, 2)),
-            (#"{"dif":{"min":1,"sub":-2}}"#, .init(1, -2)),
-            (#"{"dif":{"min":-1,"sub":-2}}"#, .init(-1, -2)),
-            (#"{"dif":{"min":1,"sub":2},"other":1}"#, .init(1, 2))
+            (#"{"diff":{"min":1,"sub":2}}"#, .init(1, 2)),
+            (#"{"diff":{"min":-1,"sub":2}}"#, .init(-1, 2)),
+            (#"{"diff":{"min":1,"sub":-2}}"#, .init(1, -2)),
+            (#"{"diff":{"min":-1,"sub":-2}}"#, .init(-1, -2)),
+            (#"{"diff":{"min":1,"sub":2},"other":1}"#, .init(1, 2))
         ] as Array<(String, Difference<Int, Int>)>
     )
     internal func decodeFromJSONSucceeds(
@@ -41,10 +41,10 @@ internal struct DifferenceDecodableTests {
     @Test(
         "Decode from JSON throws",
         arguments: [
-            #"{"dif":{"min":1}}"#,
-            #"{"dif":{"sub":2}}"#,
-            #"{"dif":{"min":"1","sub":2}}"#,
-            #"{"dif":{"min":1,"sub":"2"}}"#,
+            #"{"diff":{"min":1}}"#,
+            #"{"diff":{"sub":2}}"#,
+            #"{"diff":{"min":"1","sub":2}}"#,
+            #"{"diff":{"min":1,"sub":"2"}}"#,
             #"[1,2]"#,
             #"true"#
         ] as Array<String>

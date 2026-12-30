@@ -19,10 +19,10 @@ internal struct PowerEncodableTests {
     @Test(
         "Encode to JSON succeeds",
         arguments: [
-            (.init(1, 2), #"{"pow":{"bas":1,"exp":2}}"#),
-            (.init(-1, 2), #"{"pow":{"bas":-1,"exp":2}}"#),
-            (.init(1, -2), #"{"pow":{"bas":1,"exp":-2}}"#),
-            (.init(-1, -2), #"{"pow":{"bas":-1,"exp":-2}}"#)
+            (.init(1, 2), #"{"pow":{"base":1,"exp":2}}"#),
+            (.init(-1, 2), #"{"pow":{"base":-1,"exp":2}}"#),
+            (.init(1, -2), #"{"pow":{"base":1,"exp":-2}}"#),
+            (.init(-1, -2), #"{"pow":{"base":-1,"exp":-2}}"#)
         ] as Array<(Power<Int, Int>, String)>
     )
     internal func encodeToJSONSucceeds(

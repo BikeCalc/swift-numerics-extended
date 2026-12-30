@@ -22,7 +22,7 @@ where Base: MathematicalExpression, Exponent: BinaryInteger {
     /// The keys used to encode and decode the operands of a power.
     private enum NestedCodingKeys: String, CodingKey {
         /// The base of this power.
-        case base = "bas"
+        case base = "base"
 
         /// The exponent of this power.
         case exponent = "exp"

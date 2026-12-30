@@ -19,11 +19,11 @@ internal struct ProductDecodableTests {
     @Test(
         "Decode from JSON succeeds",
         arguments: [
-            (#"{"pro":{"muld":1,"mulr":2}}"#, .init(1, 2)),
-            (#"{"pro":{"muld":-1,"mulr":2}}"#, .init(-1, 2)),
-            (#"{"pro":{"muld":1,"mulr":-2}}"#, .init(1, -2)),
-            (#"{"pro":{"muld":-1,"mulr":-2}}"#, .init(-1, -2)),
-            (#"{"pro":{"muld":1,"mulr":2},"other":1}"#, .init(1, 2))
+            (#"{"prod":{"muld":1,"mulr":2}}"#, .init(1, 2)),
+            (#"{"prod":{"muld":-1,"mulr":2}}"#, .init(-1, 2)),
+            (#"{"prod":{"muld":1,"mulr":-2}}"#, .init(1, -2)),
+            (#"{"prod":{"muld":-1,"mulr":-2}}"#, .init(-1, -2)),
+            (#"{"prod":{"muld":1,"mulr":2},"other":1}"#, .init(1, 2))
         ] as Array<(String, Product<Int, Int>)>
     )
     internal func decodeFromJSONSucceeds(
@@ -41,10 +41,10 @@ internal struct ProductDecodableTests {
     @Test(
         "Decode from JSON throws",
         arguments: [
-            #"{"pro":{"muld":1}}"#,
-            #"{"pro":{"mulr":2}}"#,
-            #"{"pro":{"muld":"1","mulr":2}}"#,
-            #"{"pro":{"muld":1,"mulr":"2"}}"#,
+            #"{"prod":{"muld":1}}"#,
+            #"{"prod":{"mulr":2}}"#,
+            #"{"prod":{"muld":"1","mulr":2}}"#,
+            #"{"prod":{"muld":1,"mulr":"2"}}"#,
             #"[1,2]"#,
             #"true"#
         ] as Array<String>

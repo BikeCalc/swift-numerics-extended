@@ -15,7 +15,7 @@ where Dividend: MathematicalExpression, Divisor: MathematicalExpression {
     /// The key identifying a quotient.
     internal enum CodingKeys: String, CodingKey {
         /// The operands of this quotient.
-        case quotient = "quo"
+        case quotient = "quot"
     }
 
     /// The keys used to encode and decode the operands of a quotient.

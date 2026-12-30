@@ -15,7 +15,7 @@ where Minuend: MathematicalExpression, Subtrahend: MathematicalExpression {
     /// The key identifying a difference.
     internal enum CodingKeys: String, CodingKey {
         /// The operands of this difference.
-        case difference = "dif"
+        case difference = "diff"
     }
 
     /// The keys used to encode and decode the operands of a difference.
