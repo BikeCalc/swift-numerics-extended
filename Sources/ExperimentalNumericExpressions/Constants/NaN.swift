@@ -1,0 +1,47 @@
+// This source file is part of the Numerics Extended open source project
+//
+// Copyright (c) 2021-2026 A. H. de Quatre Ltd. and the Numerics Extended project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+//
+// See LICENSE.md for license information
+// See CONTRIBUTORS.txt for the list of Numerics Extended project authors
+
+import CoreNumericProtocols
+import ExperimentalNumericProtocols
+
+/// A mathematical expression representing a not-a-number value in the chosen floating-point type.
+public struct NaN {
+    /// Creates an expression for NaN.
+    public init() {}
+}
+
+// MARK: - BitwiseCopyable
+
+extension NaN: BitwiseCopyable {}
+
+// MARK: - CustomStringConvertible
+
+extension NaN: CustomStringConvertible {
+    public var description: String {
+        return "NaN"
+    }
+}
+
+// MARK: - MathematicalConstant
+
+extension NaN: MathematicalConstant {
+    public static let name: String = "nan"
+}
+
+// MARK: - MathematicalExpression
+
+extension NaN: MathematicalExpression {
+    /// Evaluates NaN in the chosen floating-point type.
+    ///
+    /// - Parameter type: The floating-point type to use for evaluation.
+    /// - Returns: The value of NaN in the specified type.
+    public func evaluated<Value>(as type: Value.Type) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return .nan
+    }
+}
