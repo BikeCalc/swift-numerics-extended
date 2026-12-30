@@ -84,6 +84,19 @@ where Base: Decodable, Exponent: Decodable {
     /// - Parameter decoder: The decoder containing the expression.
     /// - Throws: A decoding error if the tag or either operand is invalid.
     public init(from decoder: any Decoder) throws {
+        let (base, nestedContainer) = try Self.decodeOperands(from: decoder)
+        self.base = base
+        self.exponent = try nestedContainer.decode(Exponent.self, forKey: .exponent)
+    }
+
+    /// Decodes the base and leaves the exponent in its keyed container.
+    ///
+    /// - Parameter decoder: The decoder containing the tagged power.
+    /// - Returns: The decoded base and the container from which to decode the exponent.
+    /// - Throws: A decoding error if the power tag, operand container, or base is invalid.
+    private static func decodeOperands(
+        from decoder: any Decoder
+    ) throws -> (base: Base, nestedContainer: KeyedDecodingContainer<Self.NestedCodingKeys>) {
         let container: KeyedDecodingContainer<Self.CodingKeys> = try decoder.container(
             keyedBy: Self.CodingKeys.self
         )
@@ -91,8 +104,8 @@ where Base: Decodable, Exponent: Decodable {
             keyedBy: Self.NestedCodingKeys.self,
             forKey: .power
         )
-        self.base = try nestedContainer.decode(Base.self, forKey: .base)
-        self.exponent = try nestedContainer.decode(Exponent.self, forKey: .exponent)
+        let base: Base = try nestedContainer.decode(Base.self, forKey: .base)
+        return (base, nestedContainer)
     }
 }
 
