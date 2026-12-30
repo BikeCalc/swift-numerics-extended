@@ -149,3 +149,14 @@ extension Sum: MathematicalExpression {
 
 extension Sum: Sendable
 where Augend: Sendable, Addend: Sendable {}
+
+// MARK: - StructurableExpression
+
+extension Sum: StructurableExpression
+where Augend: Hashable, Addend: Hashable {
+    internal func structured(
+        using operand: (any Hashable) -> StructuredExpression
+    ) -> StructuredExpression {
+        return .sum(operand(self.augend), operand(self.addend))
+    }
+}

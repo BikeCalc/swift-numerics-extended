@@ -205,3 +205,14 @@ extension Power: MathematicalExpression {
 
 extension Power: Sendable
 where Base: Sendable, Exponent: Sendable {}
+
+// MARK: - StructurableExpression
+
+extension Power: StructurableExpression
+where Base: Hashable {
+    internal func structured(
+        using operand: (any Hashable) -> StructuredExpression
+    ) -> StructuredExpression {
+        return .power(operand(self.base), operand(self.exponent))
+    }
+}

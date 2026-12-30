@@ -149,3 +149,14 @@ extension Quotient: MathematicalExpression {
 
 extension Quotient: Sendable
 where Dividend: Sendable, Divisor: Sendable {}
+
+// MARK: - StructurableExpression
+
+extension Quotient: StructurableExpression
+where Dividend: Hashable, Divisor: Hashable {
+    internal func structured(
+        using operand: (any Hashable) -> StructuredExpression
+    ) -> StructuredExpression {
+        return .quotient(operand(self.dividend), operand(self.divisor))
+    }
+}

@@ -9,6 +9,11 @@
 /// A mathematical expression representing a predefined named value.
 ///
 /// The name identifies the expression independently of its display symbol and numeric representation.
+///
+/// You can use `MathematicalConstant` as a generic constraint.
+///
+/// - Warning: Do not declare new conformances to `MathematicalConstant`. Only conformances provided by Numerics
+/// Extended are supported.
 public protocol MathematicalConstant: MathematicalExpression, Hashable, Sendable {
     /// Creates the constant without evaluating it.
     init()
