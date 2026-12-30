@@ -149,3 +149,14 @@ extension Product: MathematicalExpression {
 
 extension Product: Sendable
 where Multiplicand: Sendable, Multiplier: Sendable {}
+
+// MARK: - StructurableExpression
+
+extension Product: StructurableExpression
+where Multiplicand: Hashable, Multiplier: Hashable {
+    internal func structured(
+        using operand: (any Hashable) -> StructuredExpression
+    ) -> StructuredExpression {
+        return .product(operand(self.multiplicand), operand(self.multiplier))
+    }
+}

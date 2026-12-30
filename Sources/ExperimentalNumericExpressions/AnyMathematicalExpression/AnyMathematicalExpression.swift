@@ -12,12 +12,16 @@ import StandardNumericTypes
 
 /// A mathematical expression that hides its concrete type and defers evaluation.
 ///
-/// Encoding preserves the wrapped expression's representation. Decoding supports integer leaves, sums, differences,
-/// products, quotients, powers, pi, the golden ratio, and NaN. Integer values retain their magnitude and sign, but
-/// their original Swift integer types are not stored.
+/// Encoding preserves the wrapped expression's representation. Decoding supports integers, sums, differences,
+/// products, quotients, powers, pi, phi, and nan. Integer values retain their magnitude and sign, but their original
+/// Swift integer types are not stored.
+///
+/// Equality and hashing preserve operators, grouping, and operand order without evaluating the expression.
+/// Integers compare by value across integer types. Opaque operands use their concrete type and value.
 public struct AnyMathematicalExpression {
-    /// An expression that supports textual representation, encoding, and safe transfer across concurrency domains.
-    public typealias Expression = any MathematicalExpression & CustomStringConvertible & Encodable & Sendable
+    /// An expression that supports textual representation, encoding, hashing, and safe transfer across concurrency
+    /// domains.
+    public typealias Expression = any MathematicalExpression & CustomStringConvertible & Encodable & Hashable & Sendable
 
     /// The keys identifying supported mathematical expressions.
     private struct CodingKeys: CodingKey {
@@ -59,11 +63,22 @@ public struct AnyMathematicalExpression {
     /// The original expression, retained without evaluation.
     package let expression: Self.Expression
 
+    /// The structure captured at initialization and reused for equality and hashing.
+    internal let structuredExpression: StructuredExpression
+
     /// Creates an expression that forwards evaluation and encoding to the supplied expression.
+    ///
+    /// Wrapping an existing `AnyMathematicalExpression` reuses its expression and stored structure.
     ///
     /// - Parameter expression: The expression to wrap.
     public init(_ expression: Self.Expression) {
-        self.expression = (expression as? Self)?.expression ?? expression
+        if let erasedExpression = expression as? Self {
+            self = erasedExpression
+            return
+        }
+
+        self.expression = expression
+        self.structuredExpression = .init(expression)
     }
 }
 
@@ -145,6 +160,25 @@ extension AnyMathematicalExpression: Encodable {
     /// - Throws: An encoding error if the wrapped expression cannot be encoded.
     public func encode(to encoder: any Encoder) throws {
         try self.expression.encode(to: encoder)
+    }
+}
+
+// MARK: - Equatable
+
+extension AnyMathematicalExpression: Equatable {
+    public static func == (
+        _ lhs: Self,
+        _ rhs: Self
+    ) -> Bool {
+        return lhs.structuredExpression == rhs.structuredExpression
+    }
+}
+
+// MARK: - Hashable
+
+extension AnyMathematicalExpression: Hashable {
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(self.structuredExpression)
     }
 }
 

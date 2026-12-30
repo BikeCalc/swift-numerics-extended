@@ -149,3 +149,14 @@ extension Difference: MathematicalExpression {
 
 extension Difference: Sendable
 where Minuend: Sendable, Subtrahend: Sendable {}
+
+// MARK: - StructurableExpression
+
+extension Difference: StructurableExpression
+where Minuend: Hashable, Subtrahend: Hashable {
+    internal func structured(
+        using operand: (any Hashable) -> StructuredExpression
+    ) -> StructuredExpression {
+        return .difference(operand(self.minuend), operand(self.subtrahend))
+    }
+}
