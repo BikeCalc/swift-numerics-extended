@@ -143,22 +143,6 @@ extension AffineTransformation: InvertibleTransformation {
 // MARK: - MathematicalTransformation
 
 extension AffineTransformation: MathematicalTransformation {
-    /// Applies the affine transformation to the specified input.
-    ///
-    /// - Parameter input: The floating-point value to transform.
-    /// - Returns: The product of the coefficient and the input plus the constant.
-    public func applied<Value>(at input: Value) -> Value
-    where Value: FloatingPoint & Raisable, Value.Power == Value {
-        let coefficient: Value = self.coefficient.evaluated(as: Value.self)
-        let constant: Value = self.constant.evaluated(as: Value.self)
-
-        if constant.isZero == true {
-            return coefficient * input
-        }
-
-        return coefficient * input + constant
-    }
-
     public func linearity<Value>(as type: Value.Type) -> Linearity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         let coefficient: Value = self.coefficient.evaluated(as: type)
@@ -181,6 +165,22 @@ extension AffineTransformation: MathematicalTransformation {
 
         let linear: LinearTransformation<Coefficient> = .init(coefficient: self.coefficient)
         return linear.monotonicity(as: type)
+    }
+
+    /// Applies the affine transformation to the specified input.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The product of the coefficient and the input plus the constant.
+    public func applied<Value>(at input: Value) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        let coefficient: Value = self.coefficient.evaluated(as: Value.self)
+        let constant: Value = self.constant.evaluated(as: Value.self)
+
+        if constant.isZero == true {
+            return coefficient * input
+        }
+
+        return coefficient * input + constant
     }
 }
 

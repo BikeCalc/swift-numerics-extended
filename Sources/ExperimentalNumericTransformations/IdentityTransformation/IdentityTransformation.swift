@@ -85,15 +85,6 @@ extension IdentityTransformation: InvertibleTransformation {
 // MARK: - MathematicalTransformation
 
 extension IdentityTransformation: MathematicalTransformation {
-    /// Applies the identity transformation to the specified input.
-    ///
-    /// - Parameter input: The floating-point value to transform.
-    /// - Returns: The input unchanged.
-    public func applied<Value>(at input: Value) -> Value
-    where Value: FloatingPoint & Raisable, Value.Power == Value {
-        return input
-    }
-
     public func linearity<Value>(as type: Value.Type) -> Linearity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         return .linear
@@ -102,6 +93,15 @@ extension IdentityTransformation: MathematicalTransformation {
     public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         return .strictlyIncreasing
+    }
+
+    /// Applies the identity transformation to the specified input.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The input unchanged.
+    public func applied<Value>(at input: Value) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return input
     }
 }
 

@@ -112,24 +112,15 @@ extension InverseTransformation: InvertibleTransformation {
 // MARK: - MathematicalTransformation
 
 extension InverseTransformation: MathematicalTransformation {
-    /// Applies the inverse of the original transformation to the specified input.
-    ///
-    /// - Parameter input: The floating-point value to transform.
-    /// - Returns: The transformed value, or `NaN` if the evaluated parameters admit no inverse.
-    public func applied<Value>(at input: Value) -> Value
-    where Value: FloatingPoint & Raisable, Value.Power == Value {
-        return self.transformation.inverseApplied(at: input)
-    }
-
-    public func isInjective<Value>(as type: Value.Type) -> Bool?
+    public func injectivity<Value>(as type: Value.Type) -> Injectivity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         // An inverse is injective on the original mapping's image whenever it exists.
-        return self.transformation.isInjective(as: type) == true ? true : nil
+        return self.transformation.injectivity(as: type) == .injective ? .injective : nil
     }
 
     public func linearity<Value>(as type: Value.Type) -> Linearity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        guard self.isInjective(as: type) == true else {
+        guard self.injectivity(as: type) == .injective else {
             return nil
         }
 
@@ -145,6 +136,15 @@ extension InverseTransformation: MathematicalTransformation {
         }
 
         return direction
+    }
+
+    /// Applies the inverse of the original transformation to the specified input.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The transformed value, or `NaN` if the evaluated parameters admit no inverse.
+    public func applied<Value>(at input: Value) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return self.transformation.inverseApplied(at: input)
     }
 }
 

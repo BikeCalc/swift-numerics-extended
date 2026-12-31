@@ -132,39 +132,30 @@ where Inner: InvertibleTransformation, Outer: InvertibleTransformation {
 // MARK: - MathematicalTransformation
 
 extension CompositeTransformation: MathematicalTransformation {
-    /// Applies the two transformations in order using the input type throughout.
-    ///
-    /// - Parameter input: The floating-point value to transform.
-    /// - Returns: The result of applying the outer transformation to the result of the inner transformation.
-    internal func applied<Value>(at input: Value) -> Value
-    where Value: FloatingPoint & Raisable, Value.Power == Value {
-        return self.outer.applied(at: self.inner.applied(at: input))
-    }
-
-    internal func isInjective<Value>(as type: Value.Type) -> Bool?
+    internal func injectivity<Value>(as type: Value.Type) -> Injectivity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         if self.inner is IdentityTransformation {
-            return self.outer.isInjective(as: type)
+            return self.outer.injectivity(as: type)
         }
 
         if self.outer is IdentityTransformation {
-            return self.inner.isInjective(as: type)
+            return self.inner.injectivity(as: type)
         }
 
-        guard let inner: Bool = self.inner.isInjective(as: type) else {
+        guard let inner: Injectivity = self.inner.injectivity(as: type) else {
             return nil
         }
 
-        if inner == false {
-            return false
+        if inner == .noninjective {
+            return .noninjective
         }
 
         // A noninjective outer mapping can still be injective on the image of the inner mapping.
-        if self.outer.isInjective(as: type) == true {
-            return true
+        if self.outer.injectivity(as: type) == .injective {
+            return .injective
         }
 
-        return self.outer.monotonicity(as: type) == .constant ? false : nil
+        return self.outer.monotonicity(as: type) == .constant ? .noninjective : nil
     }
 
     internal func linearity<Value>(as type: Value.Type) -> Linearity?
@@ -231,6 +222,15 @@ extension CompositeTransformation: MathematicalTransformation {
         default:
             return nil
         }
+    }
+
+    /// Applies the two transformations in order using the input type throughout.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The result of applying the outer transformation to the result of the inner transformation.
+    internal func applied<Value>(at input: Value) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return self.outer.applied(at: self.inner.applied(at: input))
     }
 }
 

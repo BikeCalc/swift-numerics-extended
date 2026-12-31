@@ -112,16 +112,6 @@ extension LinearTransformation: InvertibleTransformation {
 // MARK: - MathematicalTransformation
 
 extension LinearTransformation: MathematicalTransformation {
-    /// Applies the linear transformation to the specified input.
-    ///
-    /// - Parameter input: The floating-point value to transform.
-    /// - Returns: The product of the coefficient and the input.
-    public func applied<Value>(at input: Value) -> Value
-    where Value: FloatingPoint & Raisable, Value.Power == Value {
-        let coefficient: Value = self.coefficient.evaluated(as: Value.self)
-        return coefficient * input
-    }
-
     public func linearity<Value>(as type: Value.Type) -> Linearity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         let coefficient: Value = self.coefficient.evaluated(as: type)
@@ -141,6 +131,16 @@ extension LinearTransformation: MathematicalTransformation {
         }
 
         return coefficient > 0 ? .strictlyIncreasing : .strictlyDecreasing
+    }
+
+    /// Applies the linear transformation to the specified input.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The product of the coefficient and the input.
+    public func applied<Value>(at input: Value) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        let coefficient: Value = self.coefficient.evaluated(as: Value.self)
+        return coefficient * input
     }
 }
 

@@ -27,6 +27,19 @@ public enum Monotonicity {
     /// Some increases in input raise the output and others lower it.
     case nonmonotonic
 
+    /// The injectivity implied by this classification, or `nil` when monotonicity alone is inconclusive.
+    @inlinable
+    package var inferredInjectivity: Injectivity? {
+        switch self {
+        case .strictlyIncreasing, .strictlyDecreasing:
+            return .injective
+        case .nondecreasing, .constant, .nonincreasing:
+            return .noninjective
+        case .nonmonotonic:
+            return nil
+        }
+    }
+
     /// A Boolean value indicating whether the function is strictly increasing or strictly decreasing.
     public var isStrict: Bool {
         switch self {

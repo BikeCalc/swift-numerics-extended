@@ -9,17 +9,13 @@
 import CoreNumericProtocols
 
 /// A mathematical transformation that can be applied to a floating-point value.
+///
+/// You can use `MathematicalTransformation` as a generic constraint.
+///
+/// - Warning: Do not declare new conformances to `MathematicalTransformation`. Only conformances provided by Numerics
+/// Extended are supported.
 public protocol MathematicalTransformation {
-    /// Applies this transformation to the specified input.
-    ///
-    /// Intermediate operations use the precision and range of the input type.
-    ///
-    /// - Parameter input: The floating-point value to transform.
-    /// - Returns: The transformed value.
-    func applied<Value>(at input: Value) -> Value
-    where Value: FloatingPoint & Raisable, Value.Power == Value
-
-    /// Indicates whether distinct inputs in the domain always have distinct mathematical outputs.
+    /// Classifies the injectivity of the transformation after evaluating its parameters in the specified type.
     ///
     /// Parameters are evaluated in the specified type. Rounding during application can still produce
     /// equal floating-point results for distinct inputs.
@@ -28,9 +24,8 @@ public protocol MathematicalTransformation {
     /// can provide their own classification.
     ///
     /// - Parameter type: The floating-point type used to evaluate the parameters.
-    /// - Returns: `true` if the mapping is injective, `false` if distinct inputs share an output,
-    ///   or `nil` if the mapping is undefined or its injectivity is unknown.
-    func isInjective<Value>(as type: Value.Type) -> Bool?
+    /// - Returns: The injectivity of the mapping, or `nil` if the mapping is undefined or its injectivity is unknown.
+    func injectivity<Value>(as type: Value.Type) -> Injectivity?
     where Value: FloatingPoint & Raisable, Value.Power == Value
 
     /// Classifies the linearity of the transformation after evaluating its parameters in the specified type.
@@ -49,19 +44,21 @@ public protocol MathematicalTransformation {
     /// - Returns: The most specific classification, or `nil` if the function is undefined or its behavior is unknown.
     func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
     where Value: FloatingPoint & Raisable, Value.Power == Value
+
+    /// Applies this transformation to the specified input.
+    ///
+    /// Intermediate operations use the precision and range of the input type.
+    ///
+    /// - Parameter input: The floating-point value to transform.
+    /// - Returns: The transformed value.
+    func applied<Value>(at input: Value) -> Value
+    where Value: FloatingPoint & Raisable, Value.Power == Value
 }
 
 extension MathematicalTransformation {
-    public func isInjective<Value>(as type: Value.Type) -> Bool?
+    public func injectivity<Value>(as type: Value.Type) -> Injectivity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        switch self.monotonicity(as: type) {
-        case .strictlyIncreasing, .strictlyDecreasing:
-            return true
-        case .nondecreasing, .constant, .nonincreasing:
-            return false
-        case .nonmonotonic, nil:
-            return nil
-        }
+        return self.monotonicity(as: type)?.inferredInjectivity
     }
 
     public func linearity<Value>(as type: Value.Type) -> Linearity?
