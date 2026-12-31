@@ -82,7 +82,17 @@ where Value: FloatingPoint {
 extension ResolvedTransformation: CustomDebugStringConvertible {
     /// A textual representation of the transformation suitable for debugging.
     public var debugDescription: String {
-        return "\(Self.self)(\(self.structuredTransformation))"
+        let transformation: String = .init(reflecting: self.structuredTransformation)
+        return "\(Self.self)(\(transformation))"
+    }
+}
+
+// MARK: - CustomStringConvertible
+
+extension ResolvedTransformation: CustomStringConvertible {
+    /// A textual representation of the transformation using its evaluated parameters.
+    public var description: String {
+        return self.structuredTransformation.description
     }
 }
 

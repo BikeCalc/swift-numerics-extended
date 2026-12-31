@@ -234,6 +234,83 @@ where Value: FloatingPoint {
     }
 }
 
+// MARK: - CustomDebugStringConvertible
+
+extension StructuredTransformation: CustomDebugStringConvertible {
+    /// A textual representation of the operations and evaluated parameters suitable for debugging.
+    @usableFromInline
+    internal var debugDescription: String {
+        switch self {
+        case .identity:
+            return ".identity"
+        case .linear(let coefficient):
+            return ".linear(coefficient: \(String(reflecting: coefficient)))"
+        case .affine(let coefficient, let constant):
+            let coefficient: String = .init(reflecting: coefficient)
+            let constant: String = .init(reflecting: constant)
+            return ".affine(coefficient: \(coefficient), constant: \(constant))"
+        case .inverse(let forward):
+            return ".inverse(\(forward.debugDescription))"
+        case .composite(let inner, let outer):
+            return ".composite(inner: \(inner.debugDescription), outer: \(outer.debugDescription))"
+        }
+    }
+}
+
+// MARK: - CustomInverseStringConvertible
+
+extension StructuredTransformation: CustomInverseStringConvertible {
+    /// A textual representation of the inverse in function notation.
+    internal var inverseDescription: String {
+        switch self {
+        case .identity:
+            return "f⁻¹(x) = x"
+        case .linear(let coefficient):
+            return "f⁻¹(x) = x / \(Self.parameterDescription(coefficient))"
+        case .affine(let coefficient, let constant):
+            let coefficient: String = Self.parameterDescription(coefficient)
+            let constant: String = Self.parameterDescription(constant)
+            return "f⁻¹(x) = (x - \(constant)) / \(coefficient)"
+        case .inverse(let forward):
+            return forward.description
+        case .composite(let inner, let outer):
+            return "\(outer.inverseDescription) → \(inner.inverseDescription)"
+        }
+    }
+}
+
+// MARK: - CustomStringConvertible
+
+extension StructuredTransformation: CustomStringConvertible {
+    /// A textual representation of the evaluated operations in application order.
+    @usableFromInline
+    internal var description: String {
+        switch self {
+        case .identity:
+            return "f(x) = x"
+        case .linear(let coefficient):
+            return "f(x) = \(Self.parameterDescription(coefficient)) * x"
+        case .affine(let coefficient, let constant):
+            let coefficient: String = Self.parameterDescription(coefficient)
+            let constant: String = Self.parameterDescription(constant)
+            return "f(x) = \(coefficient) * x + \(constant)"
+        case .inverse(let forward):
+            return forward.inverseDescription
+        case .composite(let inner, let outer):
+            return "\(inner) → \(outer)"
+        }
+    }
+
+    /// Formats an evaluated parameter for use in a transformation formula.
+    ///
+    /// - Parameter value: The evaluated coefficient or constant.
+    /// - Returns: The parameter's description, enclosed in parentheses if it has a leading minus sign.
+    private static func parameterDescription(_ value: Value) -> String {
+        let description: String = .init(describing: value)
+        return description.hasPrefix("-") ? "(\(description))" : description
+    }
+}
+
 // MARK: - Equatable
 
 extension StructuredTransformation: Equatable {
