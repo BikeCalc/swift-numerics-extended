@@ -139,6 +139,7 @@ fileprivate struct DocumentationBuilder {
             "--target", "CoreNumericOperators",
             "--target", "CoreNumericProtocols",
             "--target", "ExperimentalNumericConstants",
+            "--target", "ExperimentalNumericExpressions",
             "--target", "ExperimentalNumericProtocols",
             "--target", "ExperimentalNumericTypes",
             "--target", "ExternalNumericTypes",

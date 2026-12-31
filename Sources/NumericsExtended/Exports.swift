@@ -9,6 +9,7 @@
 @_exported import CoreNumericOperators
 @_exported import CoreNumericProtocols
 @_exported import ExperimentalNumericConstants
+@_exported import ExperimentalNumericExpressions
 @_exported import ExperimentalNumericProtocols
 @_exported import ExperimentalNumericTypes
 @_exported import ExternalNumericTypes
