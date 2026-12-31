@@ -41,11 +41,13 @@ where Value: FloatingPoint {
     }
 
     /// The injectivity of the transformation, if known.
+    @inlinable
     public var injectivity: Injectivity? {
         return self.structuredTransformation.injectivity
     }
 
     /// The linearity of the transformation, if known.
+    @inlinable
     public var linearity: Linearity? {
         return self.structuredTransformation.linearity
     }

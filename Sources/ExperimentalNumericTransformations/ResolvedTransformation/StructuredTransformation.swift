@@ -43,6 +43,7 @@ where Value: FloatingPoint {
     indirect case composite(inner: Self, outer: Self)
 
     /// The injectivity implied by the operations and their parameters, if known.
+    @inlinable
     internal var injectivity: Injectivity? {
         switch self {
         case .identity, .linear, .affine:
@@ -76,6 +77,7 @@ where Value: FloatingPoint {
     }
 
     /// The linearity implied by the operations and their parameters, if known.
+    @inlinable
     internal var linearity: Linearity? {
         switch self {
         case .identity:
