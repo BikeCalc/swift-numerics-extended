@@ -82,6 +82,16 @@ public struct AnyMathematicalExpression {
     }
 }
 
+// MARK: - CustomDebugStringConvertible
+
+extension AnyMathematicalExpression: CustomDebugStringConvertible {
+    /// A debugging representation that includes the wrapper and the underlying expression.
+    public var debugDescription: String {
+        let expression: String = .init(reflecting: self.expression)
+        return "\(Self.self)(\(expression))"
+    }
+}
+
 // MARK: - CustomStringConvertible
 
 extension AnyMathematicalExpression: CustomStringConvertible {
