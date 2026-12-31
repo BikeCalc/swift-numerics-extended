@@ -27,4 +27,11 @@ internal struct PhiMathematicalExpressionTests {
         let expected: Decimal128 = try #require(Decimal128("1.618033988749894848204586834365638"))
         #expect(result == expected)
     }
+
+    @Test("Precedence group")
+    internal func precedenceGroup() {
+        let result: PrecedenceGroup = Phi.precedenceGroup
+        let expected: PrecedenceGroup = .init(precedence: .max, associativity: .none)
+        #expect(result == expected)
+    }
 }

@@ -23,13 +23,6 @@ internal struct PowerMathematicalExpressionTests {
         (Power(Power(2, 3), 4), 4096.0, "4096")
     ]
 
-    @Test("Precedence group")
-    internal func precedenceGroup() {
-        let result: PrecedenceGroup = Power<Int, Int>.precedenceGroup
-        let expected: PrecedenceGroup = .init(precedence: 30, associativity: .right)
-        #expect(result == expected)
-    }
-
     @Test(
         "Evaluation as Double succeeds",
         arguments: Self.evaluationArguments.map { ($0.0, $0.1) }
@@ -53,6 +46,13 @@ internal struct PowerMathematicalExpressionTests {
     ) throws {
         let result: Decimal128 = value.evaluated(as: Decimal128.self)
         let expected: Decimal128 = try #require(Decimal128(expected))
+        #expect(result == expected)
+    }
+
+    @Test("Precedence group")
+    internal func precedenceGroup() {
+        let result: PrecedenceGroup = Power<Int, Int>.precedenceGroup
+        let expected: PrecedenceGroup = .init(precedence: 30, associativity: .right)
         #expect(result == expected)
     }
 }

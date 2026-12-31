@@ -26,4 +26,11 @@ internal struct NaNMathematicalExpressionTests {
         let result: Decimal128 = NaN().evaluated(as: Decimal128.self)
         #expect(result.isNaN == true)
     }
+
+    @Test("Precedence group")
+    internal func precedenceGroup() {
+        let result: PrecedenceGroup = NaN.precedenceGroup
+        let expected: PrecedenceGroup = .init(precedence: .max, associativity: .none)
+        #expect(result == expected)
+    }
 }

@@ -23,13 +23,6 @@ internal struct ProductMathematicalExpressionTests {
         (Product(1, Product(3, 4)), 12.0, "12")
     ]
 
-    @Test("Precedence group")
-    internal func precedenceGroup() {
-        let result: PrecedenceGroup = Product<Int, Int>.precedenceGroup
-        let expected: PrecedenceGroup = .init(precedence: 20, associativity: .left)
-        #expect(result == expected)
-    }
-
     @Test(
         "Evaluation as Double succeeds",
         arguments: Self.evaluationArguments.map { ($0.0, $0.1) }
@@ -53,6 +46,13 @@ internal struct ProductMathematicalExpressionTests {
     ) throws {
         let result: Decimal128 = value.evaluated(as: Decimal128.self)
         let expected: Decimal128 = try #require(Decimal128(expected))
+        #expect(result == expected)
+    }
+
+    @Test("Precedence group")
+    internal func precedenceGroup() {
+        let result: PrecedenceGroup = Product<Int, Int>.precedenceGroup
+        let expected: PrecedenceGroup = .init(precedence: 20, associativity: .left)
         #expect(result == expected)
     }
 }

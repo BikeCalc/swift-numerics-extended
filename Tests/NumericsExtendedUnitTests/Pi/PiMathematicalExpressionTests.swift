@@ -26,4 +26,11 @@ internal struct PiMathematicalExpressionTests {
         let result: Decimal128 = Pi().evaluated(as: Decimal128.self)
         #expect(result == Decimal128.pi)
     }
+
+    @Test("Precedence group")
+    internal func precedenceGroup() {
+        let result: PrecedenceGroup = Pi.precedenceGroup
+        let expected: PrecedenceGroup = .init(precedence: .max, associativity: .none)
+        #expect(result == expected)
+    }
 }
