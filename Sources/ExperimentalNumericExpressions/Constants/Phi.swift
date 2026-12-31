@@ -35,11 +35,19 @@ extension Phi: Decodable {}
 
 extension Phi: Encodable {}
 
+// MARK: - Identifiable
+
+extension Phi: Identifiable {
+    public typealias ID = String
+
+    public var id: Self.ID {
+        return "phi"
+    }
+}
+
 // MARK: - MathematicalConstant
 
-extension Phi: MathematicalConstant {
-    public static let name: String = "phi"
-}
+extension Phi: MathematicalConstant {}
 
 // MARK: - MathematicalExpression
 

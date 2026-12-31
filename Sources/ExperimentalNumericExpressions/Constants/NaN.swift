@@ -35,11 +35,19 @@ extension NaN: Decodable {}
 
 extension NaN: Encodable {}
 
+// MARK: - Identifiable
+
+extension NaN: Identifiable {
+    public typealias ID = String
+
+    public var id: Self.ID {
+        return "nan"
+    }
+}
+
 // MARK: - MathematicalConstant
 
-extension NaN: MathematicalConstant {
-    public static let name: String = "nan"
-}
+extension NaN: MathematicalConstant {}
 
 // MARK: - MathematicalExpression
 

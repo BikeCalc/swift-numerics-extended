@@ -35,11 +35,19 @@ extension Pi: Decodable {}
 
 extension Pi: Encodable {}
 
+// MARK: - Identifiable
+
+extension Pi: Identifiable {
+    public typealias ID = String
+
+    public var id: Self.ID {
+        return "pi"
+    }
+}
+
 // MARK: - MathematicalConstant
 
-extension Pi: MathematicalConstant {
-    public static let name: String = "pi"
-}
+extension Pi: MathematicalConstant {}
 
 // MARK: - MathematicalExpression
 

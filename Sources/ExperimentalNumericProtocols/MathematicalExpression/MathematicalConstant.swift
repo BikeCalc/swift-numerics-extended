@@ -8,18 +8,16 @@
 
 /// A mathematical expression representing a predefined named value.
 ///
-/// The name identifies the expression independently of its display symbol and numeric representation.
+/// The string identifier is stable across instances and independent of the display symbol and numeric representation.
 ///
 /// You can use `MathematicalConstant` as a generic constraint.
 ///
 /// - Warning: Do not declare new conformances to `MathematicalConstant`. Only conformances provided by Numerics
 /// Extended are supported.
-public protocol MathematicalConstant: MathematicalExpression, Hashable, Sendable {
+public protocol MathematicalConstant: MathematicalExpression, Hashable, Identifiable, Sendable
+where ID == String {
     /// Creates the constant without evaluating it.
     init()
-
-    /// The stable name that identifies this constant.
-    static var name: String { get }
 }
 
 extension MathematicalConstant {
@@ -30,32 +28,41 @@ extension MathematicalConstant {
 }
 
 extension MathematicalConstant
+where Self: CustomStringConvertible {
+    /// The constant's identifier, used when the constant supplies no mathematical symbol.
+    public var description: String {
+        return self.id
+    }
+}
+
+extension MathematicalConstant
 where Self: Decodable {
-    /// Decodes the expression by its name.
+    /// Decodes the expression by its identifier.
     ///
     /// - Parameter decoder: The decoder containing the expression.
-    /// - Throws: A decoding error if the constant name is missing or incorrect.
+    /// - Throws: A decoding error if the constant identifier is missing or incorrect.
     public init(from decoder: any Decoder) throws {
         let container: any SingleValueDecodingContainer = try decoder.singleValueContainer()
-        guard try container.decode(String.self) == Self.name else {
+        let identifier: Self.ID = try container.decode(Self.ID.self)
+        self.init()
+
+        guard identifier == self.id else {
             throw DecodingError.dataCorruptedError(
                 in: container,
-                debugDescription: "Expected the expression named \(Self.name)."
+                debugDescription: "Expected the mathematical constant with identifier \(self.id)."
             )
         }
-
-        self.init()
     }
 }
 
 extension MathematicalConstant
 where Self: Encodable {
-    /// Encodes the expression's name without evaluating it.
+    /// Encodes the expression's identifier without evaluating it.
     ///
     /// - Parameter encoder: The encoder receiving the expression.
-    /// - Throws: An encoding error if the name cannot be encoded.
+    /// - Throws: An encoding error if the identifier cannot be encoded.
     public func encode(to encoder: any Encoder) throws {
         var container: any SingleValueEncodingContainer = encoder.singleValueContainer()
-        try container.encode(Self.name)
+        try container.encode(self.id)
     }
 }

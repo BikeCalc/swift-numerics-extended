@@ -104,13 +104,13 @@ extension AnyMathematicalExpression: Decodable {
             return
         }
 
-        if let name = try? value.decode(String.self) {
-            switch name {
-            case Pi.name:
+        if let identifier = try? value.decode(String.self) {
+            switch identifier {
+            case Pi().id:
                 self.init(Pi())
-            case Phi.name:
+            case Phi().id:
                 self.init(Phi())
-            case NaN.name:
+            case NaN().id:
                 self.init(NaN())
             default:
                 throw DecodingError.dataCorruptedError(
