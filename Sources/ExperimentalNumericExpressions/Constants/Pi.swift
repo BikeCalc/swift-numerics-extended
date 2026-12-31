@@ -19,6 +19,15 @@ public struct Pi {
 
 extension Pi: BitwiseCopyable {}
 
+// MARK: - CustomDebugStringConvertible
+
+extension Pi: CustomDebugStringConvertible {
+    /// A textual representation of this constant suitable for debugging.
+    public var debugDescription: String {
+        return "\(Self.self)()"
+    }
+}
+
 // MARK: - CustomStringConvertible
 
 extension Pi: CustomStringConvertible {

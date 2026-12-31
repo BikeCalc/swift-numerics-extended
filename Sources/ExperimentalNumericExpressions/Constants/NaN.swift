@@ -19,6 +19,15 @@ public struct NaN {
 
 extension NaN: BitwiseCopyable {}
 
+// MARK: - CustomDebugStringConvertible
+
+extension NaN: CustomDebugStringConvertible {
+    /// A textual representation of this constant suitable for debugging.
+    public var debugDescription: String {
+        return "\(Self.self)()"
+    }
+}
+
 // MARK: - CustomStringConvertible
 
 extension NaN: CustomStringConvertible {

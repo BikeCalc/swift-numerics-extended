@@ -19,6 +19,15 @@ public struct Phi {
 
 extension Phi: BitwiseCopyable {}
 
+// MARK: - CustomDebugStringConvertible
+
+extension Phi: CustomDebugStringConvertible {
+    /// A textual representation of this constant suitable for debugging.
+    public var debugDescription: String {
+        return "\(Self.self)()"
+    }
+}
+
 // MARK: - CustomStringConvertible
 
 extension Phi: CustomStringConvertible {
