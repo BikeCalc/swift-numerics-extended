@@ -105,6 +105,20 @@ extension IdentityTransformation: MathematicalTransformation {
     }
 }
 
+// MARK: - ResolvableTransformation
+
+extension IdentityTransformation: ResolvableTransformation {
+    /// Resolves this identity transformation in the specified floating-point type.
+    ///
+    /// - Parameter type: The floating-point type used for application.
+    /// - Returns: A transformation that reuses its resolved parameters.
+    @inlinable
+    public func resolved<Value>(as type: Value.Type) -> ResolvedTransformation<Value>
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return .init(.identity)
+    }
+}
+
 // MARK: - Sendable
 
 extension IdentityTransformation: Sendable {}

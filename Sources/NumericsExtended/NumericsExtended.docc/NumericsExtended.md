@@ -107,6 +107,8 @@ Experimental APIs may evolve across major releases.
 - ``/ExperimentalNumericTransformations/LinearTransformation``
 - ``/ExperimentalNumericTransformations/AffineTransformation``
 - ``/ExperimentalNumericTransformations/InverseTransformation``
+- ``/ExperimentalNumericTransformations/ResolvableTransformation``
+- ``/ExperimentalNumericTransformations/ResolvedTransformation``
 - ``/ExperimentalNumericProtocols/Injectivity``
 - ``/ExperimentalNumericProtocols/Linearity``
 - ``/ExperimentalNumericProtocols/Monotonicity``

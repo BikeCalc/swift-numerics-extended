@@ -125,18 +125,7 @@ extension AffineTransformation: InvertibleTransformation {
     ///   evaluated coefficient is zero or either evaluated parameter is nonfinite.
     public func inverseApplied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        let coefficient: Value = self.coefficient.evaluated(as: Value.self)
-        let constant: Value = self.constant.evaluated(as: Value.self)
-
-        guard coefficient.isFinite, coefficient != 0, constant.isFinite else {
-            return .nan
-        }
-
-        if constant.isZero == true {
-            return input / coefficient
-        }
-
-        return (input - constant) / coefficient
+        return self.resolved(as: Value.self).inverseApplied(at: input)
     }
 }
 
@@ -145,26 +134,12 @@ extension AffineTransformation: InvertibleTransformation {
 extension AffineTransformation: MathematicalTransformation {
     public func linearity<Value>(as type: Value.Type) -> Linearity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        let coefficient: Value = self.coefficient.evaluated(as: type)
-        let constant: Value = self.constant.evaluated(as: type)
-
-        guard coefficient.isFinite == true, constant.isFinite == true else {
-            return nil
-        }
-
-        return constant == 0 ? .linear : .affine
+        return self.resolved(as: type).linearity
     }
 
     public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        let constant: Value = self.constant.evaluated(as: type)
-
-        guard constant.isFinite == true else {
-            return nil
-        }
-
-        let linear: LinearTransformation<Coefficient> = .init(coefficient: self.coefficient)
-        return linear.monotonicity(as: type)
+        return self.resolved(as: type).monotonicity
     }
 
     /// Applies the affine transformation to the specified input.
@@ -173,14 +148,26 @@ extension AffineTransformation: MathematicalTransformation {
     /// - Returns: The product of the coefficient and the input plus the constant.
     public func applied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        let coefficient: Value = self.coefficient.evaluated(as: Value.self)
-        let constant: Value = self.constant.evaluated(as: Value.self)
+        return self.resolved(as: Value.self).applied(at: input)
+    }
+}
 
-        if constant.isZero == true {
-            return coefficient * input
-        }
+// MARK: - ResolvableTransformation
 
-        return coefficient * input + constant
+extension AffineTransformation: ResolvableTransformation {
+    /// Evaluates both parameters once in the specified floating-point type.
+    ///
+    /// - Parameter type: The floating-point type used to evaluate the coefficient and constant.
+    /// - Returns: An affine transformation that reuses the evaluated parameters.
+    @inlinable
+    public func resolved<Value>(as type: Value.Type) -> ResolvedTransformation<Value>
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return .init(
+            .affine(
+                coefficient: self.coefficient.evaluated(as: type),
+                constant: self.constant.evaluated(as: type)
+            )
+        )
     }
 }
 

@@ -99,13 +99,7 @@ extension LinearTransformation: InvertibleTransformation {
     /// - Returns: The input divided by the coefficient, or `NaN` if the evaluated coefficient is zero or nonfinite.
     public func inverseApplied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        let coefficient: Value = self.coefficient.evaluated(as: Value.self)
-
-        guard coefficient.isFinite, coefficient != 0 else {
-            return .nan
-        }
-
-        return input / coefficient
+        return self.resolved(as: Value.self).inverseApplied(at: input)
     }
 }
 
@@ -114,23 +108,12 @@ extension LinearTransformation: InvertibleTransformation {
 extension LinearTransformation: MathematicalTransformation {
     public func linearity<Value>(as type: Value.Type) -> Linearity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        let coefficient: Value = self.coefficient.evaluated(as: type)
-        return coefficient.isFinite ? .linear : nil
+        return self.resolved(as: type).linearity
     }
 
     public func monotonicity<Value>(as type: Value.Type) -> Monotonicity?
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        let coefficient: Value = self.coefficient.evaluated(as: type)
-
-        guard coefficient.isFinite == true else {
-            return nil
-        }
-
-        if coefficient == 0 {
-            return .constant
-        }
-
-        return coefficient > 0 ? .strictlyIncreasing : .strictlyDecreasing
+        return self.resolved(as: type).monotonicity
     }
 
     /// Applies the linear transformation to the specified input.
@@ -139,8 +122,21 @@ extension LinearTransformation: MathematicalTransformation {
     /// - Returns: The product of the coefficient and the input.
     public func applied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value {
-        let coefficient: Value = self.coefficient.evaluated(as: Value.self)
-        return coefficient * input
+        return self.resolved(as: Value.self).applied(at: input)
+    }
+}
+
+// MARK: - ResolvableTransformation
+
+extension LinearTransformation: ResolvableTransformation {
+    /// Resolves this linear transformation in the specified floating-point type.
+    ///
+    /// - Parameter type: The floating-point type used for application.
+    /// - Returns: A transformation that reuses its resolved parameters.
+    @inlinable
+    public func resolved<Value>(as type: Value.Type) -> ResolvedTransformation<Value>
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return .init(.linear(coefficient: self.coefficient.evaluated(as: type)))
     }
 }
 

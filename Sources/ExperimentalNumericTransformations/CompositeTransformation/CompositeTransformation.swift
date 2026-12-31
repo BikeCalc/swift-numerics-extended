@@ -234,6 +234,25 @@ extension CompositeTransformation: MathematicalTransformation {
     }
 }
 
+// MARK: - ResolvableTransformation
+
+extension CompositeTransformation: ResolvableTransformation
+where Inner: ResolvableTransformation, Outer: ResolvableTransformation {
+    /// Resolves this composite transformation in the specified floating-point type.
+    ///
+    /// - Parameter type: The floating-point type used for application.
+    /// - Returns: A transformation that reuses its resolved parameters.
+    internal func resolved<Value>(as type: Value.Type) -> ResolvedTransformation<Value>
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return .init(
+            .composite(
+                inner: self.inner.resolved(as: type).structuredTransformation,
+                outer: self.outer.resolved(as: type).structuredTransformation
+            )
+        )
+    }
+}
+
 // MARK: - Sendable
 
 extension CompositeTransformation: Sendable

@@ -22,12 +22,12 @@ where Transformation: InvertibleTransformation {
     }
 
     /// The original transformation.
-    public let transformation: Transformation
+    private let transformation: Transformation
 
     /// Creates a deferred inverse of the specified transformation.
     ///
     /// - Parameter transformation: The transformation to invert.
-    public init(_ transformation: Transformation) {
+    internal init(_ transformation: Transformation) {
         self.transformation = transformation
     }
 }
@@ -145,6 +145,20 @@ extension InverseTransformation: MathematicalTransformation {
     public func applied<Value>(at input: Value) -> Value
     where Value: FloatingPoint & Raisable, Value.Power == Value {
         return self.transformation.inverseApplied(at: input)
+    }
+}
+
+// MARK: - ResolvableTransformation
+
+extension InverseTransformation: ResolvableTransformation
+where Transformation: ResolvableTransformation {
+    /// Resolves this inverse transformation in the specified floating-point type.
+    ///
+    /// - Parameter type: The floating-point type used for application.
+    /// - Returns: A transformation that reuses its resolved parameters.
+    public func resolved<Value>(as type: Value.Type) -> ResolvedTransformation<Value>
+    where Value: FloatingPoint & Raisable, Value.Power == Value {
+        return self.transformation.resolved(as: type).inverse
     }
 }
 
