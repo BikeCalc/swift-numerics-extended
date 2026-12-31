@@ -15,24 +15,50 @@
 /// structure of any operand that has already been type-erased.
 internal enum StructuredExpression: Equatable, Hashable, Sendable {
     /// A sum, with the augend followed by the addend.
+    ///
+    /// - Parameters:
+    ///   - augend: The expression to which the addend is added.
+    ///   - addend: The expression added to the augend.
     indirect case sum(Self, Self)
 
     /// A difference, with the minuend followed by the subtrahend.
+    ///
+    /// - Parameters:
+    ///   - minuend: The expression from which the subtrahend is subtracted.
+    ///   - subtrahend: The expression subtracted from the minuend.
     indirect case difference(Self, Self)
 
     /// A product, with the multiplicand followed by the multiplier.
+    ///
+    /// - Parameters:
+    ///   - multiplicand: The expression multiplied by the multiplier.
+    ///   - multiplier: The expression by which the multiplicand is multiplied.
     indirect case product(Self, Self)
 
     /// A quotient, with the dividend followed by the divisor.
+    ///
+    /// - Parameters:
+    ///   - dividend: The expression divided by the divisor.
+    ///   - divisor: The expression by which the dividend is divided.
     indirect case quotient(Self, Self)
 
     /// A power, with the base followed by the exponent.
+    ///
+    /// - Parameters:
+    ///   - base: The expression raised to the specified power.
+    ///   - exponent: The integer exponent applied to the base.
     indirect case power(Self, Self)
 
     /// An integer that fits exactly in `Int64`, stored inline.
+    ///
+    /// - Parameter value: The exact signed integer value.
     case integer(Int64)
 
     /// An integer outside the range of `Int64`, stored as a sign and magnitude in least-significant-word order.
+    ///
+    /// - Parameters:
+    ///   - negative: A Boolean value indicating whether the integer is negative.
+    ///   - magnitude: The words of the absolute value, starting with the least significant word.
     indirect case wideInteger(negative: Bool, magnitude: Array<UInt>)
 
     /// The constant representing pi.
@@ -45,6 +71,8 @@ internal enum StructuredExpression: Equatable, Hashable, Sendable {
     case nan
 
     /// An operand whose internal structure is unknown.
+    ///
+    /// - Parameter operand: The operand identified by its concrete type and value.
     indirect case opaque(Self.Opaque)
 
     /// An opaque operand identified by its concrete type and value.
