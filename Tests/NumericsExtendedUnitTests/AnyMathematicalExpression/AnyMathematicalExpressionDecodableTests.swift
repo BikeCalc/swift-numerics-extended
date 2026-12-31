@@ -66,4 +66,21 @@ internal struct AnyMathematicalExpressionDecodableTests {
         }
     }
 }
+
+// MARK: - Wide Integers
+
+extension AnyMathematicalExpressionDecodableTests {
+    @Test("Decoding preserves wide integer operands and exponents")
+    @available(iOS 18.0, macCatalyst 18.0, macOS 15.0, tvOS 18.0, visionOS 2.0, watchOS 11.0, *)
+    internal func decodingPreservesWideIntegers() throws {
+        let json: String = #"{"pow":{"base":\#(Int128.min),"exp":\#(UInt128.max)}}"#
+        let value: AnyMathematicalExpression = .init(Power(Int128.min, UInt128.max))
+        let data: Data = try #require(json.data(using: .utf8))
+        let result: AnyMathematicalExpression = try JSONDecoder().decode(
+            AnyMathematicalExpression.self,
+            from: data
+        )
+        #expect(result == value)
+    }
+}
 #endif

@@ -44,4 +44,20 @@ internal struct AnyMathematicalExpressionEncodableTests {
         #expect(result == expected)
     }
 }
+
+// MARK: - Wide Integers
+
+extension AnyMathematicalExpressionEncodableTests {
+    @Test("Encoding preserves wide integer operands and exponents")
+    @available(iOS 18.0, macCatalyst 18.0, macOS 15.0, tvOS 18.0, visionOS 2.0, watchOS 11.0, *)
+    internal func encodingPreservesWideIntegers() throws {
+        let value: AnyMathematicalExpression = .init(Power(Int128.min, UInt128.max))
+        let json: String = #"{"pow":{"base":\#(Int128.min),"exp":\#(UInt128.max)}}"#
+        let encoder: JSONEncoder = .init()
+        encoder.outputFormatting = .sortedKeys
+        let result: Data = try encoder.encode(value)
+        let expected: Data = try #require(json.data(using: .utf8))
+        #expect(result == expected)
+    }
+}
 #endif

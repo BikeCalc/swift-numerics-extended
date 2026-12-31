@@ -65,3 +65,14 @@ internal struct AnyMathematicalExpressionHashableTests {
         #expect(Set([lhs, rhs]).count == 2)
     }
 }
+
+// MARK: - Any
+
+extension AnyMathematicalExpressionHashableTests {
+    @Test("Repeated type erasure preserves hash keys")
+    internal func repeatedTypeErasurePreservesHashKeys() {
+        let value: AnyMathematicalExpression = .init(AnyMathematicalExpression(Sum(1, 2)))
+        #expect(value.hashValue == AnyMathematicalExpression(Sum(1, 2)).hashValue)
+        #expect(Set([value, AnyMathematicalExpression(Sum(1, 2))]).count == 1)
+    }
+}

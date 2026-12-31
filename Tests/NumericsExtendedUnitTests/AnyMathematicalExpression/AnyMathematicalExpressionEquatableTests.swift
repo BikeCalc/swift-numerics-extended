@@ -81,3 +81,30 @@ internal struct AnyMathematicalExpressionEquatableTests {
         #expect(result == !expected)
     }
 }
+
+// MARK: - Any
+
+extension AnyMathematicalExpressionEquatableTests {
+    @Test("Repeated type erasure preserves structural equality")
+    internal func repeatedTypeErasurePreservesEquality() {
+        let value: AnyMathematicalExpression = .init(AnyMathematicalExpression(Sum(1, 2)))
+        #expect(value == AnyMathematicalExpression(Sum(1, 2)))
+        #expect(value != AnyMathematicalExpression(3))
+    }
+}
+
+// MARK: - Wide Integers
+
+extension AnyMathematicalExpressionEquatableTests {
+    @Test("Equality preserves the sign and magnitude of wide integers")
+    @available(iOS 18.0, macCatalyst 18.0, macOS 15.0, tvOS 18.0, visionOS 2.0, watchOS 11.0, *)
+    internal func equalityPreservesWideIntegers() {
+        let value: AnyMathematicalExpression = .init(UInt64.max)
+        let wider: AnyMathematicalExpression = .init(UInt128(UInt64.max))
+        let negative: AnyMathematicalExpression = .init(-Int128(UInt64.max))
+        let maximum: AnyMathematicalExpression = .init(UInt128.max)
+        #expect(value == wider)
+        #expect(value != negative)
+        #expect(value != maximum)
+    }
+}

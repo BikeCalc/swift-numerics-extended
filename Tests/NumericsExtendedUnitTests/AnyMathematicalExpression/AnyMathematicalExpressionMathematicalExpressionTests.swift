@@ -70,3 +70,21 @@ internal struct AnyMathematicalExpressionMathematicalExpressionTests {
         #expect(result == expected)
     }
 }
+
+extension AnyMathematicalExpressionMathematicalExpressionTests {
+    @Test("Evaluation uses the precision of the selected floating-point type")
+    @available(anyAppleOS 26.0, *)
+    internal func evaluationPreservesPrecision() {
+        let value: AnyMathematicalExpression = .init(Difference(9_007_199_254_740_993, 9_007_199_254_740_992))
+        #expect(value.evaluated(as: Double.self) == 0)
+        #expect(value.evaluated(as: Decimal128.self) == Decimal128(1))
+    }
+
+    @Test("Evaluation uses the range of the selected floating-point type")
+    @available(anyAppleOS 26.0, *)
+    internal func evaluationPreservesRange() throws {
+        let value: AnyMathematicalExpression = .init(Power(10, 400))
+        #expect(value.evaluated(as: Double.self) == .infinity)
+        #expect(value.evaluated(as: Decimal128.self) == (try #require(Decimal128("1e400"))))
+    }
+}

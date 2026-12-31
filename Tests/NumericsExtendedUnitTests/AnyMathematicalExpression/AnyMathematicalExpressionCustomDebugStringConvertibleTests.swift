@@ -38,3 +38,13 @@ internal struct AnyMathematicalExpressionCustomDebugStringConvertibleTests {
         #expect(value.debugDescription == debugDescription)
     }
 }
+
+// MARK: - Any
+
+extension AnyMathematicalExpressionCustomDebugStringConvertibleTests {
+    @Test("Repeated type erasure preserves the description")
+    internal func repeatedTypeErasurePreservesDescription() {
+        let value: AnyMathematicalExpression = .init(AnyMathematicalExpression(Sum(1, 2)))
+        #expect(value.debugDescription == "AnyMathematicalExpression(Sum<Int, Int>(1, 2))")
+    }
+}
