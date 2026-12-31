@@ -12,8 +12,14 @@ import ExperimentalNumericProtocols
 /// A linear transformation that multiplies its input by a coefficient.
 public struct LinearTransformation<Coefficient>
 where Coefficient: MathematicalExpression {
-    /// The keys used to encode and decode this transformation.
-    private enum CodingKeys: String, CodingKey {
+    /// The key identifying a linear transformation.
+    internal enum CodingKeys: String, CodingKey {
+        /// The parameters of this transformation.
+        case linear = "lin"
+    }
+
+    /// The coefficient used to encode and decode this transformation.
+    private enum NestedCodingKeys: String, CodingKey {
         /// The coefficient that multiplies the input.
         case coefficient = "coef"
     }
@@ -66,12 +72,42 @@ extension LinearTransformation: CustomStringConvertible {
 // MARK: - Decodable
 
 extension LinearTransformation: Decodable
-where Coefficient: Decodable {}
+where Coefficient: Decodable {
+    /// Decodes a linear transformation from its tagged representation.
+    ///
+    /// - Parameter decoder: The decoder containing the transformation.
+    /// - Throws: A decoding error if the tag or a required parameter is missing or invalid.
+    public init(from decoder: any Decoder) throws {
+        let container: KeyedDecodingContainer<Self.CodingKeys> = try decoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        let nestedContainer: KeyedDecodingContainer<Self.NestedCodingKeys> = try container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .linear
+        )
+        self.coefficient = try nestedContainer.decode(Coefficient.self, forKey: .coefficient)
+    }
+}
 
 // MARK: - Encodable
 
 extension LinearTransformation: Encodable
-where Coefficient: Encodable {}
+where Coefficient: Encodable {
+    /// Encodes the parameters under the linear transformation tag.
+    ///
+    /// - Parameter encoder: The encoder receiving the transformation.
+    /// - Throws: An encoding error if a parameter cannot be encoded.
+    public func encode(to encoder: any Encoder) throws {
+        var container: KeyedEncodingContainer<Self.CodingKeys> = encoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        var nestedContainer: KeyedEncodingContainer<Self.NestedCodingKeys> = container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .linear
+        )
+        try nestedContainer.encode(self.coefficient, forKey: .coefficient)
+    }
+}
 
 // MARK: - Equatable
 

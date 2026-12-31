@@ -28,13 +28,13 @@ where Value: FloatingPoint {
 
     /// The transformation that applies the inverse mapping.
     ///
-    /// Inverting an inverse restores the original transformation.
+    /// Inverting an inverse restores the forward transformation.
     public var inverse: Self {
         switch self.structuredTransformation {
         case .identity:
             return self
-        case .inverse(let original):
-            return .init(original)
+        case .inverse(let forward):
+            return .init(forward)
         default:
             return .init(.inverse(self.structuredTransformation))
         }

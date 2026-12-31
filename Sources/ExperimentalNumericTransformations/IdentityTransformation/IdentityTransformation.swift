@@ -11,6 +11,12 @@ import ExperimentalNumericProtocols
 
 /// An identity transformation that returns its input unchanged.
 public struct IdentityTransformation {
+    /// The identifier used to encode and decode the identity transformation.
+    private enum Name: String, Codable {
+        /// The identity mapping.
+        case identity = "id"
+    }
+
     /// Creates an identity transformation.
     public init() {}
 }
@@ -48,11 +54,29 @@ extension IdentityTransformation: CustomStringConvertible {
 
 // MARK: - Decodable
 
-extension IdentityTransformation: Decodable {}
+extension IdentityTransformation: Decodable {
+    /// Decodes an identity transformation from its identifier.
+    ///
+    /// - Parameter decoder: The decoder containing the identifier.
+    /// - Throws: A decoding error if the value is not the string `"id"`.
+    public init(from decoder: any Decoder) throws {
+        let container: any SingleValueDecodingContainer = try decoder.singleValueContainer()
+        _ = try container.decode(Self.Name.self)
+    }
+}
 
 // MARK: - Encodable
 
-extension IdentityTransformation: Encodable {}
+extension IdentityTransformation: Encodable {
+    /// Encodes the identity transformation as the string `"id"`.
+    ///
+    /// - Parameter encoder: The encoder receiving the identifier.
+    /// - Throws: An encoding error if the identifier cannot be encoded.
+    public func encode(to encoder: any Encoder) throws {
+        var container: any SingleValueEncodingContainer = encoder.singleValueContainer()
+        try container.encode(Self.Name.identity)
+    }
+}
 
 // MARK: - Equatable
 

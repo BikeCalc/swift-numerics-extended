@@ -13,8 +13,14 @@ import StandardNumericTypes
 /// An affine transformation that multiplies its input by a coefficient and adds a constant.
 public struct AffineTransformation<Coefficient, Constant>
 where Coefficient: MathematicalExpression, Constant: MathematicalExpression {
-    /// The keys used to encode and decode this transformation.
-    private enum CodingKeys: String, CodingKey {
+    /// The key identifying an affine transformation.
+    internal enum CodingKeys: String, CodingKey {
+        /// The parameters of this transformation.
+        case affine = "aff"
+    }
+
+    /// The coefficient and constant used to encode and decode this transformation.
+    private enum NestedCodingKeys: String, CodingKey {
         /// The coefficient that multiplies the input.
         case coefficient = "coef"
 
@@ -91,12 +97,44 @@ extension AffineTransformation: CustomStringConvertible {
 // MARK: - Decodable
 
 extension AffineTransformation: Decodable
-where Coefficient: Decodable, Constant: Decodable {}
+where Coefficient: Decodable, Constant: Decodable {
+    /// Decodes an affine transformation from its tagged representation.
+    ///
+    /// - Parameter decoder: The decoder containing the transformation.
+    /// - Throws: A decoding error if the tag or a required parameter is missing or invalid.
+    public init(from decoder: any Decoder) throws {
+        let container: KeyedDecodingContainer<Self.CodingKeys> = try decoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        let nestedContainer: KeyedDecodingContainer<Self.NestedCodingKeys> = try container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .affine
+        )
+        self.coefficient = try nestedContainer.decode(Coefficient.self, forKey: .coefficient)
+        self.constant = try nestedContainer.decode(Constant.self, forKey: .constant)
+    }
+}
 
 // MARK: - Encodable
 
 extension AffineTransformation: Encodable
-where Coefficient: Encodable, Constant: Encodable {}
+where Coefficient: Encodable, Constant: Encodable {
+    /// Encodes the parameters under the affine transformation tag.
+    ///
+    /// - Parameter encoder: The encoder receiving the transformation.
+    /// - Throws: An encoding error if a parameter cannot be encoded.
+    public func encode(to encoder: any Encoder) throws {
+        var container: KeyedEncodingContainer<Self.CodingKeys> = encoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        var nestedContainer: KeyedEncodingContainer<Self.NestedCodingKeys> = container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .affine
+        )
+        try nestedContainer.encode(self.coefficient, forKey: .coefficient)
+        try nestedContainer.encode(self.constant, forKey: .constant)
+    }
+}
 
 // MARK: - Equatable
 

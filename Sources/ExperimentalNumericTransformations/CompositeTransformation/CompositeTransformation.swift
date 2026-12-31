@@ -24,8 +24,14 @@ import ExperimentalNumericProtocols
 /// ```
 internal struct CompositeTransformation<Inner, Outer>
 where Inner: MathematicalTransformation, Outer: MathematicalTransformation {
-    /// The keys used to encode and decode the two transformations.
-    private enum CodingKeys: String, CodingKey {
+    /// The key identifying a composite transformation.
+    internal enum CodingKeys: String, CodingKey {
+        /// The parameters of this transformation.
+        case composite = "comp"
+    }
+
+    /// The inner and outer transformations used to encode and decode this transformation.
+    private enum NestedCodingKeys: String, CodingKey {
         /// The transformation applied to the original input.
         case inner = "inn"
 
@@ -91,12 +97,44 @@ extension CompositeTransformation: CustomStringConvertible {
 // MARK: - Decodable
 
 extension CompositeTransformation: Decodable
-where Inner: Decodable, Outer: Decodable {}
+where Inner: Decodable, Outer: Decodable {
+    /// Decodes a composite transformation from its tagged representation.
+    ///
+    /// - Parameter decoder: The decoder containing the transformation.
+    /// - Throws: A decoding error if the tag or a required parameter is missing or invalid.
+    internal init(from decoder: any Decoder) throws {
+        let container: KeyedDecodingContainer<Self.CodingKeys> = try decoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        let nestedContainer: KeyedDecodingContainer<Self.NestedCodingKeys> = try container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .composite
+        )
+        self.inner = try nestedContainer.decode(Inner.self, forKey: .inner)
+        self.outer = try nestedContainer.decode(Outer.self, forKey: .outer)
+    }
+}
 
 // MARK: - Encodable
 
 extension CompositeTransformation: Encodable
-where Inner: Encodable, Outer: Encodable {}
+where Inner: Encodable, Outer: Encodable {
+    /// Encodes the parameters under the composite transformation tag.
+    ///
+    /// - Parameter encoder: The encoder receiving the transformation.
+    /// - Throws: An encoding error if a parameter cannot be encoded.
+    internal func encode(to encoder: any Encoder) throws {
+        var container: KeyedEncodingContainer<Self.CodingKeys> = encoder.container(
+            keyedBy: Self.CodingKeys.self
+        )
+        var nestedContainer: KeyedEncodingContainer<Self.NestedCodingKeys> = container.nestedContainer(
+            keyedBy: Self.NestedCodingKeys.self,
+            forKey: .composite
+        )
+        try nestedContainer.encode(self.inner, forKey: .inner)
+        try nestedContainer.encode(self.outer, forKey: .outer)
+    }
+}
 
 // MARK: - Equatable
 

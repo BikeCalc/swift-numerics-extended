@@ -32,7 +32,7 @@ where Value: FloatingPoint {
 
     /// A mapping applied in reverse.
     ///
-    /// - Parameter original: The transformation whose inverse is applied.
+    /// - Parameter forward: The transformation whose inverse is applied.
     indirect case inverse(Self)
 
     /// Two mappings applied in sequence.
@@ -47,8 +47,8 @@ where Value: FloatingPoint {
         switch self {
         case .identity, .linear, .affine:
             return self.monotonicity?.inferredInjectivity
-        case .inverse(let original):
-            return original.injectivity == .injective ? .injective : nil
+        case .inverse(let forward):
+            return forward.injectivity == .injective ? .injective : nil
         case .composite(let first, let second):
             if case .identity = first {
                 return second.injectivity
@@ -88,8 +88,8 @@ where Value: FloatingPoint {
             }
 
             return constant.isZero ? .linear : .affine
-        case .inverse(let original):
-            return original.injectivity == .injective ? original.linearity : nil
+        case .inverse(let forward):
+            return forward.injectivity == .injective ? forward.linearity : nil
         case .composite(let first, let second):
             if case .identity = first {
                 return second.linearity
@@ -140,8 +140,8 @@ where Value: FloatingPoint {
             }
 
             return coefficient > 0 ? .strictlyIncreasing : .strictlyDecreasing
-        case .inverse(let original):
-            guard let direction: Monotonicity = original.monotonicity, direction.isStrict == true else {
+        case .inverse(let forward):
+            guard let direction: Monotonicity = forward.monotonicity, direction.isStrict == true else {
                 return nil
             }
 
@@ -196,8 +196,8 @@ where Value: FloatingPoint {
         case .affine(let coefficient, let constant):
             // Adding zero can change the sign of a negative zero.
             return constant.isZero ? coefficient * input : coefficient * input + constant
-        case .inverse(let original):
-            return original.inverseApplied(at: input)
+        case .inverse(let forward):
+            return forward.inverseApplied(at: input)
         case .composite(let inner, let outer):
             return outer.applied(at: inner.applied(at: input))
         }
@@ -224,8 +224,8 @@ where Value: FloatingPoint {
             }
 
             return constant.isZero ? input / coefficient : (input - constant) / coefficient
-        case .inverse(let original):
-            return original.applied(at: input)
+        case .inverse(let forward):
+            return forward.applied(at: input)
         case .composite(let inner, let outer):
             return inner.inverseApplied(at: outer.inverseApplied(at: input))
         }
