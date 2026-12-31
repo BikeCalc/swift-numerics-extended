@@ -112,8 +112,8 @@ internal enum RomanSymbol: String, RawRepresentable, CaseIterable {
     /// Concatenates this case with the specified value.
     ///
     /// - Parameter rhs: The value on the right hand side.
-    /// - Throws: `RomanSymbolError.isUnconcatenable` if the symbols cannot be concatenated.
     /// - Returns: A concatenated value.
+    /// - Throws: `RomanSymbolError.isUnconcatenable` if the symbols cannot be concatenated.
     internal func concatenate(with rhs: Self) throws(RomanSymbolError) -> Self {
         switch (self, rhs) {
         case (.i, .v):
@@ -135,8 +135,8 @@ internal enum RomanSymbol: String, RawRepresentable, CaseIterable {
 
     /// Separates this case into an array of cases.
     ///
-    /// - Throws: `RomanSymbolError.isInseparable` if the symbol cannot be separated.
     /// - Returns: An array of separated values.
+    /// - Throws: `RomanSymbolError.isInseparable` if the symbol cannot be separated.
     internal func separate() throws(RomanSymbolError) -> Array<Self> {
         switch self {
         case .iv:

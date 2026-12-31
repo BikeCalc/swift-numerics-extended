@@ -67,7 +67,10 @@ public struct Fraction<Term>
 where Term: BinaryInteger {
     /// The keys used to encode and decode a fraction.
     private enum CodingKeys: String, CodingKey {
+        /// The numerator of this value.
         case numerator = "num"
+
+        /// The denominator of this value.
         case denominator = "den"
     }
 
@@ -412,7 +415,7 @@ extension Fraction: CustomDebugStringConvertible {
     public var debugDescription: String {
         let numerator: String = .init(reflecting: self.numerator)
         let denominator: String = .init(reflecting: self.denominator)
-        return "Fraction<\(Term.self)>(\(numerator), \(denominator))"
+        return "\(Self.self)(\(numerator), \(denominator))"
     }
 }
 

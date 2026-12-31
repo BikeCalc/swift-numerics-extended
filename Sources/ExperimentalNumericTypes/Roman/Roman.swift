@@ -254,7 +254,7 @@ extension Roman: Comparable {
 extension Roman: CustomDebugStringConvertible {
     /// A textual representation of this value suitable for debugging.
     public var debugDescription: String {
-        return "Roman(\(self.value))"
+        return "\(Self.self)(\(self.value))"
     }
 }
 

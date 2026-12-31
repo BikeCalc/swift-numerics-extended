@@ -163,6 +163,13 @@ where Value: Equatable, Value: RepresentableByZero {
     return value.isZero
 }
 
+// MARK: - Sendable
+
+package func genericTransfer<Value>(_ value: Value) async -> Value
+where Value: Sendable {
+    return await Task.detached { value }.value
+}
+
 // MARK: - Subtractable
 
 package func genericSubtractionEqual<Value>(
