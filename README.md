@@ -9,9 +9,10 @@ A Swift package that extends standard numeric types, and adds experimental proto
 Numerics Extended provides a layered set of numeric protocols and utilities for Swift. It includes core numeric
 operators, core numeric protocols, extensions for standard library numeric protocols, standard numeric type
 conformances, and experimental numeric constants. Experimental numeric protocols include `DecimalFloatingPoint`,
-`MathematicalExpression`, `Rational`, and `SymbolicInteger`. Experimental numeric types include `Decimal128`, `Fraction`,
-`Roman`, `Int4`, and `UInt4`. Experimental numeric expressions include `Sum`, `Difference`, `Product`, `Quotient`,
-and `Power`.
+`MathematicalExpression`, `MathematicalConstant`, `Rational`, and `SymbolicInteger`.
+Experimental numeric types include `Decimal128`, `Fraction`, `Roman`, `Int4`, and `UInt4`.
+Experimental numeric expressions include `Sum`, `Difference`, `Product`, `Quotient`, `Power`, `Pi`, `Phi`,
+`NaN`, and `AnyMathematicalExpression`.
 
 Experimental APIs may evolve across major releases.
 

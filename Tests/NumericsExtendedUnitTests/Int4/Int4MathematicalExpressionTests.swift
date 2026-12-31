@@ -21,13 +21,6 @@ internal struct Int4MathematicalExpressionTests {
         (-2, "-2")
     ]
 
-    @Test("Precedence group")
-    internal func precedenceGroup() {
-        let result: PrecedenceGroup = Int4.precedenceGroup
-        let expected: PrecedenceGroup = .init(precedence: .max, associativity: .none)
-        #expect(result == expected)
-    }
-
     @Test(
         "Evaluation as Double succeeds",
         arguments: Self.evaluationArguments
@@ -52,6 +45,13 @@ internal struct Int4MathematicalExpressionTests {
     ) throws {
         let result: Decimal128 = value.evaluated(as: Decimal128.self)
         let expected: Decimal128 = try #require(Decimal128(expected))
+        #expect(result == expected)
+    }
+
+    @Test("Precedence group")
+    internal func precedenceGroup() {
+        let result: PrecedenceGroup = Int4.precedenceGroup
+        let expected: PrecedenceGroup = .init(precedence: .max, associativity: .none)
         #expect(result == expected)
     }
 }

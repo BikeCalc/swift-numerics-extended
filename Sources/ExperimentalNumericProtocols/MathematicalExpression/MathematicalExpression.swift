@@ -9,6 +9,11 @@
 import CoreNumericProtocols
 
 /// A mathematical expression that can be evaluated in a chosen floating-point type.
+///
+/// You can use `MathematicalExpression` as a generic constraint.
+///
+/// - Warning: Do not declare new conformances to `MathematicalExpression`. Only conformances provided by Numerics
+/// Extended are supported.
 public protocol MathematicalExpression {
     /// The precedence and associativity of the expression’s outermost operator.
     static var precedenceGroup: PrecedenceGroup { get }

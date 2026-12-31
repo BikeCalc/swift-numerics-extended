@@ -84,6 +84,19 @@ where Base: Decodable, Exponent: Decodable {
     /// - Parameter decoder: The decoder containing the expression.
     /// - Throws: A decoding error if the tag or either operand is invalid.
     public init(from decoder: any Decoder) throws {
+        let (base, nestedContainer) = try Self.decodeOperands(from: decoder)
+        self.base = base
+        self.exponent = try nestedContainer.decode(Exponent.self, forKey: .exponent)
+    }
+
+    /// Decodes the base and leaves the exponent in its keyed container.
+    ///
+    /// - Parameter decoder: The decoder containing the tagged power.
+    /// - Returns: The decoded base and the container from which to decode the exponent.
+    /// - Throws: A decoding error if the power tag, operand container, or base is invalid.
+    private static func decodeOperands(
+        from decoder: any Decoder
+    ) throws -> (base: Base, nestedContainer: KeyedDecodingContainer<Self.NestedCodingKeys>) {
         let container: KeyedDecodingContainer<Self.CodingKeys> = try decoder.container(
             keyedBy: Self.CodingKeys.self
         )
@@ -91,8 +104,28 @@ where Base: Decodable, Exponent: Decodable {
             keyedBy: Self.NestedCodingKeys.self,
             forKey: .power
         )
-        self.base = try nestedContainer.decode(Base.self, forKey: .base)
-        self.exponent = try nestedContainer.decode(Exponent.self, forKey: .exponent)
+        let base: Base = try nestedContainer.decode(Base.self, forKey: .base)
+        return (base, nestedContainer)
+    }
+
+    /// Decodes a power while preserving exponents outside the range of `Int`.
+    ///
+    /// - Parameter decoder: The decoder containing the tagged power.
+    /// - Returns: A type-erased power with the decoded base and integer exponent.
+    /// - Throws: A decoding error if either operand is invalid.
+    internal static func decodeExpression(
+        from decoder: any Decoder
+    ) throws -> AnyMathematicalExpression
+    where Base == AnyMathematicalExpression, Exponent == Int {
+        let (base, nestedContainer) = try Self.decodeOperands(from: decoder)
+        let exponent: any BinaryInteger & Encodable & Sendable = try nestedContainer.decodeInteger(forKey: .exponent)
+
+        func power<Integer>(_ exponent: Integer) -> AnyMathematicalExpression
+        where Integer: BinaryInteger & Encodable & Sendable {
+            return .init(Power<Base, Integer>(base, exponent))
+        }
+
+        return power(exponent)
     }
 }
 
@@ -172,3 +205,14 @@ extension Power: MathematicalExpression {
 
 extension Power: Sendable
 where Base: Sendable, Exponent: Sendable {}
+
+// MARK: - StructurableExpression
+
+extension Power: StructurableExpression
+where Base: Hashable {
+    internal func structured(
+        using operand: (any Hashable) -> StructuredExpression
+    ) -> StructuredExpression {
+        return .power(operand(self.base), operand(self.exponent))
+    }
+}

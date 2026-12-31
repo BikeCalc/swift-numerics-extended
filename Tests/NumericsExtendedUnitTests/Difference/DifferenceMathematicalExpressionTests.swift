@@ -23,13 +23,6 @@ internal struct DifferenceMathematicalExpressionTests {
         (Difference(1, Difference(3, 4)), 2.0, "2")
     ]
 
-    @Test("Precedence group")
-    internal func precedenceGroup() {
-        let result: PrecedenceGroup = Difference<Int, Int>.precedenceGroup
-        let expected: PrecedenceGroup = .init(precedence: 10, associativity: .left)
-        #expect(result == expected)
-    }
-
     @Test(
         "Evaluation as Double succeeds",
         arguments: Self.evaluationArguments.map { ($0.0, $0.1) }
@@ -53,6 +46,13 @@ internal struct DifferenceMathematicalExpressionTests {
     ) throws {
         let result: Decimal128 = value.evaluated(as: Decimal128.self)
         let expected: Decimal128 = try #require(Decimal128(expected))
+        #expect(result == expected)
+    }
+
+    @Test("Precedence group")
+    internal func precedenceGroup() {
+        let result: PrecedenceGroup = Difference<Int, Int>.precedenceGroup
+        let expected: PrecedenceGroup = .init(precedence: 10, associativity: .left)
         #expect(result == expected)
     }
 }

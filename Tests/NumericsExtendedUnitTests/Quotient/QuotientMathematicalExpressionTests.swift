@@ -23,13 +23,6 @@ internal struct QuotientMathematicalExpressionTests {
         (Quotient(1, Quotient(2, 4)), 2.0, "2")
     ]
 
-    @Test("Precedence group")
-    internal func precedenceGroup() {
-        let result: PrecedenceGroup = Quotient<Int, Int>.precedenceGroup
-        let expected: PrecedenceGroup = .init(precedence: 20, associativity: .left)
-        #expect(result == expected)
-    }
-
     @Test(
         "Evaluation as Double succeeds",
         arguments: Self.evaluationArguments.map { ($0.0, $0.1) }
@@ -53,6 +46,13 @@ internal struct QuotientMathematicalExpressionTests {
     ) throws {
         let result: Decimal128 = value.evaluated(as: Decimal128.self)
         let expected: Decimal128 = try #require(Decimal128(expected))
+        #expect(result == expected)
+    }
+
+    @Test("Precedence group")
+    internal func precedenceGroup() {
+        let result: PrecedenceGroup = Quotient<Int, Int>.precedenceGroup
+        let expected: PrecedenceGroup = .init(precedence: 20, associativity: .left)
         #expect(result == expected)
     }
 }
