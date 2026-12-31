@@ -74,7 +74,6 @@ Experimental APIs may evolve across major releases.
 ### Experimental Numeric Protocols
 
 - ``/ExperimentalNumericProtocols/DecimalFloatingPoint``
-- ``/ExperimentalNumericProtocols/InvertibleTransformation``
 - ``/ExperimentalNumericProtocols/MathematicalExpression``
 - ``/ExperimentalNumericProtocols/MathematicalConstant``
 - ``/ExperimentalNumericProtocols/MathematicalTransformation``
@@ -107,6 +106,7 @@ Experimental APIs may evolve across major releases.
 - ``/ExperimentalNumericTransformations/LinearTransformation``
 - ``/ExperimentalNumericTransformations/AffineTransformation``
 - ``/ExperimentalNumericTransformations/InverseTransformation``
+- ``/ExperimentalNumericTransformations/InvertibleTransformation``
 - ``/ExperimentalNumericTransformations/ResolvableTransformation``
 - ``/ExperimentalNumericTransformations/ResolvedTransformation``
 - ``/ExperimentalNumericProtocols/Injectivity``

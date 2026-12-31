@@ -7,7 +7,7 @@
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
 /// A transformation that supplies a formula for its inverse.
-package protocol CustomInverseStringConvertible: CustomStringConvertible {
+internal protocol CustomInverseStringConvertible: CustomStringConvertible {
     /// A textual representation of the inverse in function notation.
     var inverseDescription: String { get }
 }

@@ -54,7 +54,7 @@ extension LinearTransformation: CustomDebugStringConvertible {
 
 extension LinearTransformation: CustomInverseStringConvertible {
     /// A textual representation of the inverse in function notation.
-    package var inverseDescription: String {
+    internal var inverseDescription: String {
         return "f⁻¹(x) = x / \(self.coefficient.parameterDescription)"
     }
 }

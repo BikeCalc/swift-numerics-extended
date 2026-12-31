@@ -7,8 +7,14 @@
 // See CONTRIBUTORS.txt for the list of Numerics Extended project authors
 
 import CoreNumericProtocols
+import ExperimentalNumericProtocols
 
 /// A mathematical transformation that supports deferred inversion and direct inverse application.
+///
+/// You can use `InvertibleTransformation` as a generic constraint.
+///
+/// - Warning: Do not declare new conformances to `InvertibleTransformation`. Only conformances provided by Numerics
+/// Extended are supported.
 public protocol InvertibleTransformation: MathematicalTransformation {
     /// The type that represents the inverse direction.
     associatedtype Inverse: InvertibleTransformation

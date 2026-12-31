@@ -76,7 +76,7 @@ extension AffineTransformation: CustomDebugStringConvertible {
 
 extension AffineTransformation: CustomInverseStringConvertible {
     /// A textual representation of the inverse in function notation.
-    package var inverseDescription: String {
+    internal var inverseDescription: String {
         let coefficient: String = self.coefficient.parameterDescription
         let constant: String = self.constant.parameterDescription
         return "f⁻¹(x) = (x - \(constant)) / \(coefficient)"

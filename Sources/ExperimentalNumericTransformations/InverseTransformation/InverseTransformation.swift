@@ -57,7 +57,7 @@ extension InverseTransformation: CustomDebugStringConvertible {
 
 extension InverseTransformation: CustomInverseStringConvertible {
     /// A textual representation of the forward transformation.
-    package var inverseDescription: String {
+    internal var inverseDescription: String {
         return .init(describing: self.forward)
     }
 }
