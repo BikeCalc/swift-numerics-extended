@@ -266,7 +266,8 @@ extension StructuredTransformation: CustomInverseStringConvertible {
         case .identity:
             return "f⁻¹(x) = x"
         case .linear(let coefficient):
-            return "f⁻¹(x) = x / \(Self.parameterDescription(coefficient))"
+            let coefficient: String = Self.parameterDescription(coefficient)
+            return "f⁻¹(x) = x / \(coefficient)"
         case .affine(let coefficient, let constant):
             let coefficient: String = Self.parameterDescription(coefficient)
             let constant: String = Self.parameterDescription(constant)
