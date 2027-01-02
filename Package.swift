@@ -103,6 +103,15 @@ let package: Package = .init(
             ]
         ),
         .target(
+            name: "ExperimentalNumericTransformations",
+            dependencies: [
+                "CoreNumericProtocols",
+                "ExperimentalNumericExpressions",
+                "ExperimentalNumericProtocols",
+                "StandardNumericTypes"
+            ]
+        ),
+        .target(
             name: "ExperimentalNumericTypes",
             dependencies: [
                 "CoreNumericOperators",
@@ -132,6 +141,7 @@ let package: Package = .init(
                 "ExperimentalNumericConstants",
                 "ExperimentalNumericExpressions",
                 "ExperimentalNumericProtocols",
+                "ExperimentalNumericTransformations",
                 "ExperimentalNumericTypes",
                 "ExternalNumericTypes",
                 "NumericsIntegration",
@@ -178,6 +188,7 @@ let package: Package = .init(
         .testTarget(
             name: "NumericsExtendedUnitTests",
             dependencies: [
+                "ExperimentalNumericTransformations",
                 "NumericsExtended",
                 "NumericsExtendedTestSupport"
             ]
