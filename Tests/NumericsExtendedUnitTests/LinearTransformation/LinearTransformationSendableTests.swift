@@ -1,0 +1,31 @@
+// This source file is part of the Numerics Extended open source project
+//
+// Copyright (c) 2021-2026 A. H. de Quatre Ltd. and the Numerics Extended project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+//
+// See LICENSE.md for license information
+// See CONTRIBUTORS.txt for the list of Numerics Extended project authors
+
+import NumericsExtendedTestSupport
+import Testing
+
+@testable import NumericsExtended
+
+@Suite("LinearTransformation Sendable Tests")
+internal struct LinearTransformationSendableTests {
+    internal init() {}
+
+    @Test(
+        "Transferring between tasks preserves the value",
+        arguments: [
+            .init(coefficient: 1),
+            .init(coefficient: -1),
+            .init(coefficient: 2),
+            .init(coefficient: -2)
+        ] as Array<LinearTransformation<Int>>
+    )
+    internal func transferPreservesValue(value: LinearTransformation<Int>) async {
+        let result: LinearTransformation<Int> = await genericTransfer(value)
+        #expect(result.coefficient == value.coefficient)
+    }
+}
